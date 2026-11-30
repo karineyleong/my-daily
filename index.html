@@ -436,8 +436,15 @@ dialog.full{height:93dvh;max-height:93dvh}
 .pdet{font-size:var(--fs5);color:var(--mut);margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
 /* Item 5: plan-card milestone timeline. */
 .pcard{position:relative}
-.pcard .tt{padding-right:62px}
-.pst{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+/* v50 (item 1): the status pill is NO LONGER absolutely positioned over
+   the title (the old fixed 62px right reserve was narrower than the
+   English pills — "Not started" / "In progress" — so the pill painted
+   over the title's end and the name read truncated). Title and pill
+   are now flex siblings in .phead: the pill takes its natural width,
+   the title wraps inside what remains — overlap is impossible. */
+.phead{display:flex;align-items:flex-start;gap:var(--sp3)}
+.phead .pttl{flex:1;min-width:0}
+.pst{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
 .pst.doing{background:color-mix(in srgb,var(--ac) 16%,#fff);color:var(--ac)}
 .pst.new{background:#EDF1F4;color:var(--mut)}
 .pst.over{background:#FBEAE8;color:#C0392B}
@@ -512,6 +519,11 @@ button.pri,button.sec,.btn,.segbtn,.shopsegbtn,.pchip,.chip,.ctds,.mini,.lnk,.ac
 .setrow>*:first-child{flex:1.3}
 .setrow>*:last-child{flex:.9}
 .setrow button{padding:12px 10px;font-size:14px}
+/* v50 (item 2): the settings button row (notifications / log out) sat
+   FLUSH against the notification card below it — .card separates
+   itself with margin-bottom, but the row had no bottom margin of its
+   own. One --sp5 step, the same gap the page's other sections use. */
+.setrow{margin-bottom:var(--sp5)}
 /* Item 12: the shopping segmented control sizes to content (flex auto)
    at a slightly smaller size, so the longest labels (ja/en) fit their
    segment at 360px instead of spilling. */
@@ -603,15 +615,31 @@ dialog .dassign{margin:var(--sp3) 0}
 .daybox{border:1.5px solid var(--lc,var(--ln));border-radius:var(--r-md);padding:var(--sp3);margin-bottom:var(--sp4)}
 .poolbox{border:1.5px solid var(--lc,var(--ln));border-radius:var(--r-md);padding:var(--sp3)}
 .poolbox .selrow select{border-color:var(--lc,var(--ln))}
-.tgtbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp3);width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);color:var(--ink);margin-bottom:var(--sp3)}
 .dlmemo{font-size:var(--fs4);color:var(--mut);margin:0 0 var(--sp3);cursor:pointer;overflow-wrap:anywhere}
 .buybtn{width:100%;margin-top:var(--sp3)}
+/* ===== v50 design pass =====
+   Item 3: the pool's 🎯 target bar is GONE (CSS rule removed with the
+   markup) — tapping pool items still lands them in the planned zone's
+   current list, the bar was only a label for that.
+   Item 4: no more big date box under 指定日期 — the ‹ date › row is
+   the only date control; its label opens the picker through a visually
+   hidden date input kept inside the row. Item 5: planned lists stack
+   as .dlblock sections (name as plain text, colour dot when the list
+   carries a theme colour); the ＋ new-list button gets its own row. */
+.dhd{position:relative}
+.dpickhide{position:absolute;left:0;top:0;width:1px;height:1px;min-width:0;max-width:1px;appearance:none;-webkit-appearance:none;opacity:0;pointer-events:none;border:0;padding:0;margin:0}
+.dhd b[data-a="dpickopen"]{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.daddrow{display:flex;justify-content:flex-end;margin-bottom:var(--sp2)}
+.dlblock{border-top:1px solid var(--ln);margin-top:var(--sp4);padding-top:var(--sp3)}
+.dlblock.first{border-top:0;margin-top:0;padding-top:0}
+.dlname{display:flex;align-items:center;gap:var(--sp2);font-size:var(--fs3);font-weight:700;margin:0 0 var(--sp2)}
+.dlcdot{width:10px;height:10px;border-radius:50%;flex:none}
 .swp-bg{background:transparent}
 .swp.open .swp-bg,.swp.swiping .swp-bg{background:var(--del)}
 .hswp-bg{background:transparent}
 .hswp.go-r .hswp-bg{background:#43A047}
 .hswp.go-l .hswp-bg{background:#8A96A0}
-</style></head><body><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v49)</p></main><dialog id="dlg"></dialog>
+</style></head><body><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v50)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -754,9 +782,9 @@ Object.assign(T.en,{lk_interest:'Interests',lk_study:'Study',lk_life:'Life',lk_f
 Object.assign(T.zh,{compCal:'公司',listsPage:'購買清單',liAdd:'新增項目',liEmpty:'還沒有項目，在下方新增第一個。',evScope:'類別'});
 Object.assign(T.ja,{compCal:'会社',listsPage:'買い物リスト',liAdd:'項目を追加',liEmpty:'項目はまだありません。下から最初の1つを追加。',evScope:'区分'});
 Object.assign(T.en,{compCal:'Company',listsPage:'Shopping list',liAdd:'Add item',liEmpty:'No items yet. Add the first one below.',evScope:'Scope'});
-Object.assign(T.zh,{master:'待買清單',todayList:'今日購買清單',dayTab:'購物清單',slPh:'要買的東西…',slNone:'還沒有待買清單，按上方 ＋ 建立第一張（例如：超市、藥妝、網購）。',dayEmpty:'還沒有選購項目，去「待買清單」頁籤點選項目就會加入。',dayNone:'這天沒有購買清單。',backToday:'回到今日',shareBtn:'分享',copied2:'已複製 ✓',shopSql:'購買清單的資料表還沒建立，請先在 Supabase 執行 sql-v29.sql。',history:'購買記錄',histNone:'還沒有購買記錄。',nameReq:'名稱不可空白',memo:'備註',memoPh:'寫低備註（例如：2 包、特價先買）…',shopListTab:'購買清單',records:'記錄',nextTime:'下次',dToday:'當天',pickDate:'指定日期',tabMemo:'備忘',tabPlan:'預定',tabBought:'已購',markBought:'已購買',backPlan:'退回預定',poolTarget:'加入目標',poolNew:'新清單',boughtNone:'還沒有已購清單。'});
-Object.assign(T.ja,{master:'買うものリスト',todayList:'今日の買い物',dayTab:'買い物',slPh:'買うもの…',slNone:'買うものリストはまだありません。上の＋で最初の1つを作成（例：スーパー、薬局、通販）。',dayEmpty:'まだ選んでいません。「買うものリスト」タブで項目をタップすると追加されます。',dayNone:'この日の買い物リストはありません。',backToday:'今日に戻る',shareBtn:'共有',copied2:'コピーしました ✓',shopSql:'買い物リストのテーブルが未作成です。先にSupabaseで sql-v29.sql を実行してください。',history:'購入記録',histNone:'購入記録はまだありません。',nameReq:'名前を入力してください',memo:'メモ',memoPh:'メモを書く（例：2パック、特売なら買う）…',shopListTab:'買い物リスト',records:'記録',nextTime:'次回',dToday:'当日',pickDate:'日付指定',tabMemo:'メモ',tabPlan:'予定',tabBought:'購入済み',markBought:'購入済みにする',backPlan:'予定に戻す',poolTarget:'追加先',poolNew:'新規リスト',boughtNone:'購入済みのリストはまだありません。'});
-Object.assign(T.en,{master:'To-buy lists',todayList:"Today's list",dayTab:'Shopping',slPh:'Item to buy…',slNone:'No to-buy lists yet. Tap ＋ above to create the first one (e.g. Supermarket, Pharmacy, Online).',dayEmpty:'Nothing picked yet. Tap items in the To-buy tab to add them here.',dayNone:'No shopping list on this day.',backToday:'Back to today',shareBtn:'Share',copied2:'Copied ✓',shopSql:'The shopping-list tables are missing. Run sql-v29.sql in Supabase first.',history:'Purchase records',histNone:'No purchase records yet.',nameReq:'Name cannot be empty',memo:'Memo',memoPh:'Add a memo (e.g. 2 packs, buy if on sale)…',shopListTab:'Shopping List',records:'Records',nextTime:'Next time',dToday:'Today',pickDate:'Pick a date',tabMemo:'Memo',tabPlan:'Planned',tabBought:'Purchased',markBought:'Mark purchased',backPlan:'Back to planned',poolTarget:'Adding to',poolNew:'a new list',boughtNone:'No purchased lists yet.'});
+Object.assign(T.zh,{master:'備忘',todayList:'今日預定',dayTab:'購物清單',slPh:'要買的東西…',slNone:'備忘還沒有清單，按上方 ＋ 建立第一張（例如：超市、藥妝、網購）。',dayEmpty:'還沒有選購項目，去「備忘」頁籤點選項目就會加入。',dayNone:'這天沒有購買清單。',backToday:'回到今日',shareBtn:'分享',copied2:'已複製 ✓',shopSql:'購買清單的資料表還沒建立，請先在 Supabase 執行 sql-v29.sql。',history:'已購',histNone:'還沒有已購清單。',nameReq:'名稱不可空白',memo:'備註',memoPh:'寫低備註（例如：2 包、特價先買）…',shopListTab:'購買清單',records:'記錄',nextTime:'下次',dToday:'當天',pickDate:'指定日期',tabMemo:'備忘',tabPlan:'預定',tabBought:'已購',markBought:'已購買',backPlan:'退回預定',poolTarget:'加入目標',poolNew:'新清單',boughtNone:'還沒有已購清單。'});
+Object.assign(T.ja,{master:'メモ',todayList:'今日の予定',dayTab:'買い物',slPh:'買うもの…',slNone:'メモにはまだリストがありません。上の＋で最初の1つを作成（例：スーパー、薬局、通販）。',dayEmpty:'まだ選んでいません。「メモ」タブで項目をタップすると追加されます。',dayNone:'この日の買い物リストはありません。',backToday:'今日に戻る',shareBtn:'共有',copied2:'コピーしました ✓',shopSql:'買い物リストのテーブルが未作成です。先にSupabaseで sql-v29.sql を実行してください。',history:'購入済み',histNone:'購入済みのリストはまだありません。',nameReq:'名前を入力してください',memo:'メモ',memoPh:'メモを書く（例：2パック、特売なら買う）…',shopListTab:'買い物リスト',records:'記録',nextTime:'次回',dToday:'当日',pickDate:'日付指定',tabMemo:'メモ',tabPlan:'予定',tabBought:'購入済み',markBought:'購入済みにする',backPlan:'予定に戻す',poolTarget:'追加先',poolNew:'新規リスト',boughtNone:'購入済みのリストはまだありません。'});
+Object.assign(T.en,{master:'Memo',todayList:"Today's planned",dayTab:'Shopping',slPh:'Item to buy…',slNone:'No lists in Memo yet. Tap ＋ above to create the first one (e.g. Supermarket, Pharmacy, Online).',dayEmpty:'Nothing picked yet. Tap items in the Memo tab to add them here.',dayNone:'No shopping list on this day.',backToday:'Back to today',shareBtn:'Share',copied2:'Copied ✓',shopSql:'The shopping-list tables are missing. Run sql-v29.sql in Supabase first.',history:'Purchased',histNone:'No purchased lists yet.',nameReq:'Name cannot be empty',memo:'Memo',memoPh:'Add a memo (e.g. 2 packs, buy if on sale)…',shopListTab:'Shopping List',records:'Records',nextTime:'Next time',dToday:'Today',pickDate:'Pick a date',tabMemo:'Memo',tabPlan:'Planned',tabBought:'Purchased',markBought:'Mark purchased',backPlan:'Back to planned',poolTarget:'Adding to',poolNew:'a new list',boughtNone:'No purchased lists yet.'});
 Object.assign(T.zh,{pSearchPh:'搜尋計劃…',pFilter:'篩選',pClearF:'清除篩選',pStatus:'狀態',pNewType:'＋ 新增種類…',pPickTag:'已有的 #'});
 Object.assign(T.ja,{pSearchPh:'プランを検索…',pFilter:'絞り込み',pClearF:'絞り込みをクリア',pStatus:'状態',pNewType:'＋ 新しいタイプ…',pPickTag:'既存の #'});
 Object.assign(T.en,{pSearchPh:'Search plans…',pFilter:'Filter',pClearF:'Clear filters',pStatus:'Status',pNewType:'＋ New type…',pPickTag:'Existing #'});
@@ -1770,7 +1798,13 @@ const planProg=p=>{
 };
 // v42: a plan datetime at exactly 00:00 means "no time picked" — the period
 // renders the date only; a real time is appended (same rule as fmtDue).
-const pPeriod=p=>{const f=d=>{const dt=new Date(d);const ds=dt.toLocaleDateString(LOC[lang],{year:'numeric',month:'numeric',day:'numeric'});return (dt.getHours()||dt.getMinutes())?ds+' '+pad(dt.getHours())+':'+pad(dt.getMinutes()):ds};return p.start_at?f(p.start_at)+(p.end_at?' – '+f(p.end_at):''):''};
+const pPeriod=p=>{const f=d=>{const dt=new Date(d);const ds=dt.toLocaleDateString(LOC[lang],{year:'numeric',month:'numeric',day:'numeric'});return (dt.getHours()||dt.getMinutes())?ds+' '+pad(dt.getHours())+':'+pad(dt.getMinutes()):ds};
+// v50 (item 1, display only): a legacy REVERSED span (start after end —
+// the NARA card read "3/26/2027 – 11/28/2026") is swap-normalised for
+// display, the same rule the calendar has applied since v46. The
+// stored start_at / end_at are never touched here.
+let a=p.start_at,b=p.end_at;if(a&&b&&new Date(b)<new Date(a)){const t2=a;a=b;b=t2}
+return a?f(a)+(b?' – '+f(b):''):''};
 function pieSVG(parts,size){
   const tot=parts.reduce((a,x)=>a+x.value,0);if(!tot)return '';
   let acc=0;const segs=parts.map(pt=>{const fr=pt.value/tot;const el=`<circle cx="60" cy="60" r="46" fill="none" stroke="${pt.color}" stroke-width="22" pathLength="100" stroke-dasharray="${Math.max(0,fr*100-0.7).toFixed(2)} 100" stroke-dashoffset="${(-acc*100).toFixed(2)}" transform="rotate(-90 60 60)"/>`;acc+=fr;return el}).join('');
@@ -1883,7 +1917,7 @@ function planListHTML(list0){
   if(pFTag)list=list.filter(p=>planTagsOf(p).includes(pFTag));
   const kw=pQ.trim().toLowerCase();
   if(kw)list=list.filter(p=>((p.title||'')+' '+(p.type||'')+' '+planTagsOf(p).map(g=>'#'+g).join(' ')).toLowerCase().includes(kw));
-  const row=p=>{const pr=planProg(p);return `<div class="task pcard"><span class="pst ${st4(p)}">${pr.st}</span>${p.image?`<img class="pthumb" src="${p.image}" alt="">`:''}<div class="tt" data-a="pview" data-id="${p.id}"><b>${esc(p.title)}</b>
+  const row=p=>{const pr=planProg(p);return `<div class="task pcard">${p.image?`<img class="pthumb" src="${p.image}" alt="">`:''}<div class="tt" data-a="pview" data-id="${p.id}"><div class="phead"><b class="pttl">${esc(p.title)}</b><span class="pst ${st4(p)}">${pr.st}</span></div>
 <div class="meta rw"><span>${pPeriod(p)||''}</span></div>
 ${p.type||p.tag?`<div class="meta">${p.type?`<span class="tag" style="background:var(--ln)">${esc(p.type)}</span>`:''}${planTagsOf(p).map(g=>`<span class="tag" style="background:var(--ln)">#${esc(g)}</span>`).join('')}</div>`:''}
 ${p.people!=null?`<div class="meta">👥 ${p.people}</div>`:''}
@@ -2226,8 +2260,7 @@ function shopHTML(){
     :`<p class="meta">${t('slNone')}</p>`);
   // v49: the 預定 zone's dropdown holds the date's PLANNED lists only —
   // a purchased list of the same date lives in the 已購 zone.
-  const dgs=daysOf(vd).filter(d=>!isBought(d)),dIts=dayItemsOf(dl),dn=dIts.filter(i=>i.done).length;
-  // v27: a day may hold several NAMED lists — picked from a dropdown like the left column.
+  const dgs=daysOf(vd).filter(d=>!isBought(d));
   // Day items have NO edit button (removed by request); tick + swipe-remove only.
   // v29 FIX: the day item's .tt now carries data-a="dtog" like every other row
   // type (master items wire .tt with stog, tasks with edit). Before v29 the ONLY
@@ -2237,43 +2270,58 @@ function shopHTML(){
   // a real phone as "day items cannot be ticked". The dtog handler derives the
   // new state from the checkbox when the checkbox itself was tapped, and from
   // !it.done when the title/row was tapped.
-  const daySel=dayNameV27?`<div class="selrow"><select data-shopsel="day" aria-label="${t('shopListTab')}"${dgs.length?'':' disabled'}>${dgs.map(d=>`<option value="${d.id}"${dl&&d.id===dl.id?' selected':''}>${esc(dayName(d))}</option>`).join('')}</select><button class="sec ic" data-a="dladd" aria-label="${t('newList')}">＋</button></div>`
-    +(dl?`<div class="row" style="margin:0 0 4px"><button class="sec mini" data-a="dledit" data-id="${dl.id}">✎ ${t('edit')}</button><button class="sec mini" data-a="dldel" data-id="${dl.id}">${t('del')}</button></div>`:''):'';
+  // v50 (item 5): the day-list DROPDOWN is GONE. Planned-zone list names
+  // are all custom, so a <select> switching between them (and sitting
+  // EMPTY on a 下次 with no list) made no sense — every planned list of
+  // the current attribution now renders as its own stacked .dlblock:
+  // plain-text name (rename lives in the editor), its own ✎/delete row,
+  // memo, progress, items and 定案 button. The CURRENT list (planCur —
+  // the shopDay pick when valid, else the earliest; the list pool taps
+  // land in) stacks FIRST, the rest follow in creation order.
+  const ditemRow=i=>swpWrap('ditem',i.id,`<div class="task srow${i.done?' done':''}"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="dtog" data-id="${i.id}"${i.done?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="dtog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('dmemo',i.id,i.note)}</div></div>`);
+  const ordered=dl?[dl,...dgs.filter(d=>d.id!==dl.id)]:dgs;
+  const blockOf=(d,first)=>{const its=dayItemsOf(d),dn2=its.filter(i=>i.done).length;
+    return `<div class="dlblock${first?' first':''}" data-dlid="${d.id}">`
+    +(dayNameV27?`<div class="dlname">${dayColorV49&&d.color?`<span class="dlcdot" style="background:${esc(d.color)}"></span>`:''}<span>${esc(dayName(d))}</span></div><div class="row" style="margin:0 0 4px"><button class="sec mini" data-a="dledit" data-id="${d.id}">✎ ${t('edit')}</button><button class="sec mini" data-a="dldel" data-id="${d.id}">${t('del')}</button></div>`:'')
+    +(dayMemoV49&&d.memo?`<div class="dlmemo" data-a="dledit" data-id="${d.id}">📝 ${esc(d.memo)}</div>`:'')
+    +(its.length?`<div class="meta">${dn2}/${its.length}</div>`+its.map(ditemRow).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`)
+    +(dayStatV49?`<button class="pri buybtn" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:'')
+    +`</div>`};
+  const addRow=dayNameV27?`<div class="daddrow"><button class="sec ic" data-a="dladd" aria-label="${t('newList')}">＋</button></div>`:'';
+  const blocks=ordered.length?ordered.map((d,ix)=>blockOf(d,ix===0)).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`;
   // v48 (item 3): the assignment control decides WHICH date the zone
   // targets — 下次 (sentinel), 当天 (shopDate cleared), or 指定日期
-  // (shopPick, with a date input; the ‹ › nav below still browses day
-  // by day and implies 指定日期 for any non-today date).
+  // (shopPick; the ‹ › nav below still browses day by day and implies
+  // 指定日期 for any non-today date).
+  // v50 (item 4): the big date INPUT that used to appear under the
+  // 指定日期 segment is GONE — the date showed twice (input + the
+  // ‹ date › row). The nav row's date label itself now opens the
+  // picker (data-a="dpickopen" → the row's hidden date input).
   const dmode=shopDate===NEXT_DATE?'next':(shopPick||(shopDate&&shopDate!==td)?'pick':'today');
-  const assign=`<div class="dassign" role="group" aria-label="${t('pickDate')}"><button class="dabtn${dmode==='next'?' on':''}" data-a="dassign" data-v="next">${t('nextTime')}</button><button class="dabtn${dmode==='today'?' on':''}" data-a="dassign" data-v="today">${t('dToday')}</button><button class="dabtn${dmode==='pick'?' on':''}" data-a="dassign" data-v="pick">${t('pickDate')}</button></div>`
-    +(dmode==='pick'?`<div class="selrow"><input type="date" data-dpick value="${vd}" aria-label="${t('pickDate')}"></div>`:'');
+  const assign=`<div class="dassign" role="group" aria-label="${t('pickDate')}"><button class="dabtn${dmode==='next'?' on':''}" data-a="dassign" data-v="next">${t('nextTime')}</button><button class="dabtn${dmode==='today'?' on':''}" data-a="dassign" data-v="today">${t('dToday')}</button><button class="dabtn${dmode==='pick'?' on':''}" data-a="dassign" data-v="pick">${t('pickDate')}</button></div>`;
   const dayHead=isNextD(vd)?`<div class="dhd"><b>${t('nextTime')}</b></div>`
-    :`<div class="dhd"><button class="sec ic" data-a="dday" data-v="-1" aria-label="‹">‹</button><b>${fmtDayNav(vd)}</b><button class="sec ic" data-a="dday" data-v="1" aria-label="›">›</button></div>`
+    :`<div class="dhd"><button class="sec ic" data-a="dday" data-v="-1" aria-label="‹">‹</button><b data-a="dpickopen" role="button" tabindex="0" aria-label="${t('pickDate')}">${fmtDayNav(vd)}</b><button class="sec ic" data-a="dday" data-v="1" aria-label="›">›</button><input type="date" class="dpickhide" data-dpick value="${vd}" tabindex="-1" aria-hidden="true"></div>`
     +(vd!==td?`<button class="lnk" data-a="dtoday">${t('backToday')}</button>`:'');
   // v49: the 預定 zone — the date zone in its own frame (.daybox). The
-  // frame wears the list's theme colour (--lc, sql-v49) as its border;
-  // with no colour picked it falls back to the standard line colour.
-  // The list-level memo shows under the selector (tap = full editor),
-  // and the 定案 button (購入済みにする) finalises the list into the
-  // 已購 zone (hidden until sql-v49 provides the status column).
-  const dlMemo=dl&&dayMemoV49&&dl.memo?`<div class="dlmemo" data-a="dledit" data-id="${dl.id}">📝 ${esc(dl.memo)}</div>`:'';
-  const buyBtn=dl&&dayStatV49?`<button class="pri buybtn" data-a="dbuy" data-id="${dl.id}">${t('markBought')}</button>`:'';
+  // frame wears the CURRENT list's theme colour (--lc, sql-v49) as its
+  // border; with no colour picked it falls back to the standard line
+  // colour. Each stacked list's memo shows under its name (tap = full
+  // editor), and its 定案 button (購入済みにする) finalises it into
+  // the 已購 zone (hidden until sql-v49 provides the status column).
   const list=`<div class="shopflat">`
     +`<div class="daybox"${dl&&dayColorV49&&dl.color?` style="--lc:${esc(dl.color)}"`:''}>`
     +assign
     +dayHead
-    +daySel
-    +dlMemo
-    +(dIts.length?`<div class="meta">${dn}/${dIts.length}</div>`+dIts.map(i=>swpWrap('ditem',i.id,`<div class="task srow${i.done?' done':''}"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="dtog" data-id="${i.id}"${i.done?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="dtog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('dmemo',i.id,i.note)}</div></div>`)).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`)
-    +buyBtn
+    +addRow
+    +blocks
     +`</div></div>`;
-  // v49: the 備忘 zone — the item POOL (master lists). A target bar on
-  // top names the planned list that tapped items land in (tap the bar
-  // to jump to the 預定 zone); the pool itself sits in a frame wearing
-  // the master list's theme colour as its border (item 5) — the colour
-  // picked in the list editor is finally VISIBLE here.
-  const tgt=planCur(shopDate||td);
+  // v49: the 備忘 zone — the item POOL (master lists). The pool sits in
+  // a frame wearing the master list's theme colour as its border
+  // (item 5) — the colour picked in the list editor is VISIBLE here.
+  // v50 (item 3): the 🎯 target bar that named the landing list is
+  // REMOVED by request; tapped items still land in the planned zone's
+  // current list (planCur), exactly as before — only the bar is gone.
   const pool=`<div class="shopflat">`
-    +`<button class="tgtbar" data-a="goplan"><span>🎯 ${t('poolTarget')}：<b>${tgt?esc(dayName(tgt)):t('poolNew')}</b>${tgt?'（'+esc(fmtDayNav(tgt.list_date))+'）':''}</span><span aria-hidden="true">›</span></button>`
     +`<div class="poolbox"${cur&&cur.color?` style="--lc:${esc(cur.color)}"`:''}>`
     +masterBody
     +`</div></div>`;
@@ -3040,7 +3088,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='dren')openDayEditor(id);
   else if(a==='ddel')await delDayList(id);
   else if(a==='dbuy')await setDayStatus(id,'bought');
-  else if(a==='goplan'){shopTab='plan';render()}
+  else if(a==='dpickopen'){const inp=b.parentElement&&b.parentElement.querySelector('input[data-dpick]');if(inp){if(typeof inp.showPicker==='function'){try{inp.showPicker()}catch(_){inp.focus()}}else{inp.focus();try{inp.click()}catch(_){}}}}
   else if(a==='dassign'){const v=b.dataset.v;if(v==='next'){shopDate=NEXT_DATE;shopPick=false}else if(v==='today'){shopDate=null;shopPick=false}else{shopPick=true;if(!shopDate||shopDate===NEXT_DATE)shopDate=ymd(new Date())}render()}
   else if(a==='sladd')openSlist()
   else if(a==='sledit')openSlist(id)
@@ -3137,7 +3185,7 @@ async function delCategory(id){
 }
 $('app').addEventListener('change',e=>{catFieldSave(e.target)});
 $('app').addEventListener('change',e=>{if(e.target.id==='bgf')upBg(e.target.files[0])});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.shopsel){if(e.target.dataset.shopsel==='master')shopList=e.target.value||null;else shopDay=e.target.value||null;render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
 // v42: plans keyword search filters as you type — only the list container
 // re-renders, so the input keeps focus and caret while typing.
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pq'){pQ=e.target.value;const pl=document.getElementById('plist');if(pl)pl.innerHTML=planListHTML([...plans].sort((a,b)=>String(a.start_at||'9999').localeCompare(String(b.start_at||'9999'))||String(a.created_at).localeCompare(String(b.created_at))))}});
