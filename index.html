@@ -695,6 +695,19 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .spstar{position:absolute;animation:spTw 1.9s ease-in-out infinite;pointer-events:none}
 @keyframes spTw{0%,100%{opacity:.2}50%{opacity:1}}
 .spcap{color:#8A7B63;font-size:13px;margin:0}
+/* ===== v52 items 1/2/4/5: shared auth header — transparent tree
+   logo, the trilingual tagline and the same six swaying trees as
+   the splash. ONE persistent element above #app, shared by the
+   login / signup / forgot / new-password screens, so switching
+   between them never rebuilds it (no flicker, the tagline cycle
+   just keeps running). ===== */
+#authhead{padding:20px 12px 0;text-align:center}
+#authhead .ahlogo svg{display:block;margin:0 auto}
+.sutag{margin:10px auto 2px;min-height:30px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.sutag span{font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:800;font-size:clamp(16px,4.9vw,19px);letter-spacing:.04em;color:#5FA84F;white-space:nowrap;transition:opacity .35s ease}
+.sutag span.fade{opacity:0}
+#authhead .sprow{margin-top:2px}
+.authlnk{display:block;margin:12px auto 2px;background:none;border:0;padding:4px 8px;color:var(--ac);font-size:14px;cursor:pointer;text-decoration:underline;font-family:var(--fd)}
 .msg.err{color:#C62828}
 .msg.ok{color:#2E7D32}
 @media (prefers-reduced-motion:reduce){.sptree,.spwrap,.spstar{animation:none}#splash{transition:none}}
@@ -710,7 +723,7 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .dpickcover{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 /* v51 item 14: search-jump highlight for a shopping row */
 .task.hi{background:#FFF0B3;border-radius:12px;box-shadow:0 0 0 2px #F2C94C}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><path d="M33 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 65a10 8 0 0 0 18 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/><circle cx="50" cy="68" r="4.6" stroke="#6B5320" stroke-width="3.2" fill="none"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 64h16a8 8 0 0 1-16 0z" fill="#2F4A24"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="5" fill="#EF7D9B" opacity=".7"/><circle cx="69" cy="64" r="5" fill="#EF7D9B" opacity=".7"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><path d="M33 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M43 68h14" stroke="#6E3527" stroke-width="3.4" stroke-linecap="round"/></svg></span></div><p class="spcap">Loading… (v51)</p></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v51)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><path d="M33 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 65a10 8 0 0 0 18 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/><circle cx="50" cy="68" r="4.6" stroke="#6B5320" stroke-width="3.2" fill="none"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 64h16a8 8 0 0 1-16 0z" fill="#2F4A24"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="5" fill="#EF7D9B" opacity=".7"/><circle cx="69" cy="64" r="5" fill="#EF7D9B" opacity=".7"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><path d="M33 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M43 68h14" stroke="#6E3527" stroke-width="3.4" stroke-linecap="round"/></svg></span></div><p class="spcap">Loading… (v52)</p></div><div id="authhead" style="display:none"></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v52)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -781,6 +794,8 @@ function makeSB(){
     onAuthStateChange:cb=>{if(_sbReal)return _sbReal.auth.onAuthStateChange(cb);authCb=cb;const sn=sessSnap();setTimeout(()=>cb(sn?'SIGNED_IN':'SIGNED_OUT',sn),0);return{data:{subscription:{unsubscribe(){authCb=null}}}}},
     signInWithPassword:c=>_sbReal?_sbReal.auth.signInWithPassword(c):Promise.resolve({data:{},error:{message:'offline'}}),
     signUp:c=>_sbReal?_sbReal.auth.signUp(c):Promise.resolve({data:{},error:{message:'offline'}}),
+    resetPasswordForEmail:(e,o)=>_sbReal?_sbReal.auth.resetPasswordForEmail(e,o):Promise.resolve({data:{},error:{message:'offline'}}),
+    updateUser:a=>_sbReal?_sbReal.auth.updateUser(a):Promise.resolve({data:{},error:{message:'offline'}}),
     signOut:()=>{try{localStorage.removeItem('mdsess')}catch(e){}if(authCb){const cb=authCb;setTimeout(()=>cb('SIGNED_OUT',null),0)}return _sbReal?_sbReal.auth.signOut():Promise.resolve({error:null})}
   };
   const storage={from:bk=>_sbReal?_sbReal.storage.from(bk):{upload:()=>Promise.resolve({data:null,error:{message:'offline'}}),remove:()=>Promise.resolve({data:null,error:{message:'offline'}}),createSignedUrl:()=>Promise.resolve({data:null,error:{message:'offline'}})}};
@@ -868,6 +883,9 @@ Object.assign(T.en,{diary:'Diary',diarySql:'The diary table is missing. Run sql-
 Object.assign(T.zh,{pw2:'確認密碼',backLogin:'返回登入',errEmail:'電郵格式唔正確。',errPwShort:'密碼太短，最少 6 個字元。',errPwMatch:'兩次輸入的密碼唔一致。',errTaken:'這個電郵已經註冊咗，請直接登入。',errNet:'網絡連接失敗，請檢查網絡後再試。'});
 Object.assign(T.ja,{pw2:'パスワード（確認）',backLogin:'ログインに戻る',errEmail:'メールアドレスの形式が正しくありません。',errPwShort:'パスワードが短すぎます（6文字以上）。',errPwMatch:'パスワードが一致しません。',errTaken:'このメールは登録済みです。ログインしてください。',errNet:'ネットワークエラーです。接続を確認して再試行してください。'});
 Object.assign(T.en,{pw2:'Confirm password',backLogin:'Back to log in',errEmail:'That email address looks invalid.',errPwShort:'Password is too short (6+ characters).',errPwMatch:'The two passwords do not match.',errTaken:'This email is already registered — please log in.',errNet:'Network error. Check your connection and try again.'});
+Object.assign(T.zh,{forgot:'忘記密碼？',forgotHint:'輸入你的電郵，我們會寄一封重設密碼的電郵給你。',sendReset:'寄出重設電郵',resetSent:'重設電郵已寄出，請查收信箱，再撳信入面的連結設定新密碼。',errReset:'無法寄出重設電郵：',newPwTitle:'設定新密碼',setPwGo:'設定密碼並登入',errPwSet:'無法設定新密碼：'});
+Object.assign(T.ja,{forgot:'パスワードをお忘れですか？',forgotHint:'メールアドレスを入力すると、パスワード再設定用のメールをお送りします。',sendReset:'再設定メールを送る',resetSent:'再設定メールを送りました。受信箱を確認し、メール内のリンクから新しいパスワードを設定してください。',errReset:'再設定メールを送信できません：',newPwTitle:'新しいパスワードを設定',setPwGo:'設定してログイン',errPwSet:'パスワードを設定できません：'});
+Object.assign(T.en,{forgot:'Forgot password?',forgotHint:'Enter your email and we will send you a password reset email.',sendReset:'Send reset email',resetSent:'Reset email sent — check your inbox and open the link in it to set a new password.',errReset:'Could not send the reset email: ',newPwTitle:'Set a new password',setPwGo:'Set password & log in',errPwSet:'Could not set the new password: '});
 Object.assign(T.zh,{pickListT:'加入到哪個清單？',addedTo:'已加入清單 ✓',buyWhat:'購買內容',sfNew:'新增項目',sfEdit:'編輯項目',shopSearchPh:'搜尋購買清單…',shopNoRes:'找不到相關的項目。'});
 Object.assign(T.ja,{pickListT:'どのリストに追加しますか？',addedTo:'リストに追加しました ✓',buyWhat:'買うもの',sfNew:'アイテムを追加',sfEdit:'アイテムを編集',shopSearchPh:'買い物リストを検索…',shopNoRes:'該当するアイテムがありません。'});
 Object.assign(T.en,{pickListT:'Add to which list?',addedTo:'Added to the list ✓',buyWhat:'Item',sfNew:'Add item',sfEdit:'Edit item',shopSearchPh:'Search shopping…',shopNoRes:'No matching items.'});
@@ -957,12 +975,92 @@ async function doSignup(){
   if(data&&data.session){/* signed in — the auth callback enters the app */}
   else{m.textContent=t('okSign');m.className='msg ok'}
 }
+/* ===== v52 items 1/2/4/5: the shared auth header + items 3's
+   forgot-password / set-new-password flow =====
+   The header (transparent tree logo + trilingual tagline + the
+   splash's six trees) is built ONCE into #authhead, which lives
+   outside #app; render() only toggles its visibility, so moving
+   between login / signup / forgot / new-password never rebuilds
+   it — no flicker, and the tagline cycle keeps its place.
+   The logo is an inline SVG with NO background rect: the tree
+   sits straight on the page background (the cream square baked
+   into icon-192.png is gone from the auth screens; the PWA
+   home-screen icons themselves keep their cream background). */
+const LOGO_TREE=`<svg class="authlogo" width="72" height="86" viewBox="0 0 140 118" aria-hidden="true"><defs><linearGradient id="ahgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5E48C"/><stop offset="1" stop-color="#7FB069"/></linearGradient></defs><path d="M14 30l1.8 6.2L22 38l-6.2 1.8L14 46l-1.8-6.2L6 38l6.2-1.8z" fill="#FFC93C"/><path d="M126 58l1.4 4.8L132 64l-4.6 1.2L126 70l-1.4-4.8L120 64l4.6-1.2z" fill="#FFC93C"/><g transform="translate(20,0)"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="url(#ahgrad)"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></g></svg>`;
+const TAGS=['Keep growing slowly every day.','每天慢慢地成長','毎日、ゆっくり育っていく'];
+let recovering=false,tagTimer=null,tagIdx=0,ahBuilt=false;
+function ahBuild(){
+  if(ahBuilt)return;ahBuilt=true;
+  const h=document.getElementById('authhead');if(!h)return;
+  const row=document.querySelector('#splash .sprow');
+  h.innerHTML=`<div class="ahlogo">${LOGO_TREE}</div><div class="sutag"><span id="su-tag">${TAGS[0]}</span></div><div class="sprow ahtrees">${row?row.innerHTML:''}</div>`;
+}
+function startTagline(){
+  stopTagline();
+  const el=document.getElementById('su-tag');if(!el)return;
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=TAGS[0];tagIdx=0;return}
+  tagTimer=setInterval(()=>{
+    if(!el.isConnected){stopTagline();return}
+    el.classList.add('fade');
+    setTimeout(()=>{tagIdx=(tagIdx+1)%TAGS.length;el.textContent=TAGS[tagIdx];el.classList.remove('fade')},360);
+  },2600);
+}
+function stopTagline(){if(tagTimer){clearInterval(tagTimer);tagTimer=null}}
+function ahShow(show){
+  const h=document.getElementById('authhead');if(!h)return;
+  if(show){ahBuild();h.style.display='';if(!tagTimer)startTagline()}
+  else{h.style.display='none';stopTagline()}
+}
+async function doForgot(){
+  const em=$('fg-em').value.trim(),m=$('fg-m');
+  const fail=s=>{m.textContent=s;m.className='msg err'};
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return fail(t('errEmail'));
+  m.textContent='';m.className='msg';
+  let error;
+  try{({error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}))}catch(e){error={message:String(e&&e.message||e)}}
+  if(error){
+    const ms=String(error.message||'');
+    if(/fetch|network|offline|failed/i.test(ms))return fail(t('errNet'));
+    return fail(t('errReset')+ms);
+  }
+  m.textContent=t('resetSent');m.className='msg ok';
+}
+async function doNewPw(){
+  const p1=$('np-pw').value,p2=$('np-pw2').value,m=$('np-m');
+  const fail=s=>{m.textContent=s;m.className='msg err'};
+  if(p1.length<6)return fail(t('errPwShort'));
+  if(p1!==p2)return fail(t('errPwMatch'));
+  m.textContent='';m.className='msg';
+  let error;
+  try{({error}=await sb.auth.updateUser({password:p1}))}catch(e){error={message:String(e&&e.message||e)}}
+  if(error){
+    const ms=String(error.message||'');
+    if(/fetch|network|offline|failed/i.test(ms))return fail(t('errNet'));
+    return fail(t('errPwSet')+ms);
+  }
+  recovering=false;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  try{await loadSettings();await loadBg();await loadData();if(!OFFLINE&&_sbReal)live();startRem()}catch(e){}
+  render();
+}
 function render(){
   rendered=true;theme();navTrack();
+  ahShow(!session||recovering);
+  if(recovering){
+    $('app').innerHTML=`<h1>${esc(t('newPwTitle'))}</h1><div class="card">
+      <label for="np-pw">${t('pw')}</label><input id="np-pw" type="password" autocomplete="new-password">
+      <label for="np-pw2">${t('pw2')}</label><input id="np-pw2" type="password" autocomplete="new-password">
+      <div class="msg" id="np-m" role="alert"></div>
+      <div class="row"><button class="pri" id="np-go">${t('setPwGo')}</button></div></div>`;
+    bind();
+    $('np-go').onclick=doNewPw;
+    splashDone();
+    return;
+  }
   if(session)authMode='login';
   if(!session){
     if(authMode==='signup'){
-      $('app').innerHTML=`<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:10px auto 4px"><h1>${appTitle()}</h1><div class="card">
+      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
       <label for="su-em">${t('email')}</label><input id="su-em" type="email" autocomplete="email">
       <label for="su-pw">${t('pw')}</label><input id="su-pw" type="password" autocomplete="new-password">
       <label for="su-pw2">${t('pw2')}</label><input id="su-pw2" type="password" autocomplete="new-password">
@@ -971,15 +1069,26 @@ function render(){
       bind();
       $('su-back').onclick=()=>{authMode='login';render()};
       $('su-go').onclick=doSignup;
+    }else if(authMode==='forgot'){
+      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
+      <label for="fg-em">${t('email')}</label><input id="fg-em" type="email" autocomplete="email">
+      <p class="meta">${t('forgotHint')}</p>
+      <div class="msg" id="fg-m" role="alert"></div>
+      <div class="row"><button class="sec" id="fg-back">${t('backLogin')}</button><button class="pri" id="fg-go">${t('sendReset')}</button></div></div><div class="card">${langSelect()}</div>`;
+      bind();
+      $('fg-back').onclick=()=>{authMode='login';render()};
+      $('fg-go').onclick=doForgot;
     }else{
-      $('app').innerHTML=`<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;display:block;margin:10px auto 4px"><h1>${appTitle()}</h1><div class="card">
+      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
       <label for="em">${t('email')}</label><input id="em" type="email" autocomplete="email">
       <label for="pw">${t('pw')}</label><input id="pw" type="password" autocomplete="current-password">
       <div class="row"><button class="pri" id="li">${t('login')}</button><button class="sec" id="su">${t('signup')}</button></div>
+      <a href="#" class="authlnk" id="fg">${t('forgot')}</a>
       <div class="msg" id="m" role="status"></div></div><div class="card">${langSelect()}</div>`;
       bind();
       $('li').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});if(error)msg(t('errLogin'))};
       $('su').onclick=()=>{authMode='signup';render()};
+      $('fg').onclick=e=>{e.preventDefault();authMode='forgot';render()};
     }
   }else{
     appView();
@@ -3960,7 +4069,17 @@ function hideSplash(){if(_spHidden)return;_spHidden=true;const s=document.getEle
 function splashDone(){if(_spDone)return;_spDone=true;setTimeout(hideSplash,Math.max(0,1200-(Date.now()-_spT0)))}
 setTimeout(hideSplash,2500);
 {const _sp=document.getElementById('splash');if(_sp)_sp.addEventListener('click',hideSplash)}
-sb.auth.onAuthStateChange((_e,s)=>{session=s;try{if(s)localStorage.mdsess=JSON.stringify({user:{id:s.user.id,email:s.user.email}});else localStorage.removeItem('mdsess')}catch(e){}setTimeout(async()=>{try{if(s){await loadSettings();await loadBg();await loadData();if(!OFFLINE&&_sbReal)live();startRem()}else{uname='';localStorage.removeItem('dname');bgPath='';bgUrl='';theme();if(ch){sb.removeChannel(ch);ch=null}tasks=[];cats=[];ideas=[];habits=[];hlogs=[];events=[];ecats=[];slists=[];litems=[];dlists=[];ditems=[];shopList=null;shopDate=null;shopDay=null;tab='todo';view='all'}}catch(e){}render()},0)});
+/* v52 item 3: a password-recovery return (the email link) must land
+   on the set-new-password screen, never sail past it into the app.
+   Detect both the PASSWORD_RECOVERY auth event and a recovery
+   marker in the URL (in case the event beat our listener). While
+   `recovering` is set, later auth events only refresh the session
+   and re-render that screen. */
+if(/type=recovery/.test((location.hash||'')+(location.search||'')))recovering=true;
+sb.auth.onAuthStateChange((_e,s)=>{
+if(_e==='PASSWORD_RECOVERY'){recovering=true;if(s)session=s;render();return}
+if(recovering){if(s)session=s;render();return}
+session=s;try{if(s)localStorage.mdsess=JSON.stringify({user:{id:s.user.id,email:s.user.email}});else localStorage.removeItem('mdsess')}catch(e){}setTimeout(async()=>{try{if(s){await loadSettings();await loadBg();await loadData();if(!OFFLINE&&_sbReal)live();startRem()}else{uname='';localStorage.removeItem('dname');bgPath='';bgUrl='';theme();if(ch){sb.removeChannel(ch);ch=null}tasks=[];cats=[];ideas=[];habits=[];hlogs=[];events=[];ecats=[];slists=[];litems=[];dlists=[];ditems=[];shopList=null;shopDate=null;shopDay=null;tab='todo';view='all'}}catch(e){}render()},0)});
 setTimeout(()=>{if(!rendered)render()},2500);
 sb.auth.getSession().then(({data})=>{if(!data.session){session=null;render()}});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
