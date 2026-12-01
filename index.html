@@ -707,10 +707,23 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .sutag span{font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:800;font-size:clamp(16px,4.9vw,19px);letter-spacing:.04em;color:#5FA84F;white-space:nowrap;transition:opacity .35s ease}
 .sutag span.fade{opacity:0}
 #authhead .sprow{margin-top:2px}
+/* ===== v53 items 1-3: the auth screens drop the "My Daily" h1
+   (the header is logo + tagline + trees, then the card), sit on the
+   splash's own pale yellow — #FAF5E9, the exact value #splash uses
+   above — and get a layer of clouds drifting very slowly behind
+   everything. body.authmode is toggled by ahShow(), so the main
+   app keeps its own background completely untouched. ===== */
+body.authmode{background:#FAF5E9}
+#authsky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;display:none}
+body.authmode #authsky{display:block}
+body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
+.acloud{position:absolute;left:0;line-height:0;animation:clDrift linear infinite}
+.acloud svg{display:block}
+@keyframes clDrift{from{transform:translateX(-60vw)}to{transform:translateX(112vw)}}
 .authlnk{display:block;margin:12px auto 2px;background:none;border:0;padding:4px 8px;color:var(--ac);font-size:14px;cursor:pointer;text-decoration:underline;font-family:var(--fd)}
 .msg.err{color:#C62828}
 .msg.ok{color:#2E7D32}
-@media (prefers-reduced-motion:reduce){.sptree,.spwrap,.spstar{animation:none}#splash{transition:none}}
+@media (prefers-reduced-motion:reduce){.sptree,.spwrap,.spstar,.acloud{animation:none}#splash{transition:none}.acloud.c1{transform:translateX(4vw)}.acloud.c2{transform:translateX(46vw)}.acloud.c3{transform:translateX(74vw)}.acloud.c4{transform:translateX(26vw)}}
 /* the six trees total ~438px — scale the row down on narrow screens
    so no tree is ever clipped at the edges */
 @media (max-width:500px){.sprow{transform:scale(.78)}}
@@ -723,7 +736,7 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .dpickcover{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 /* v51 item 14: search-jump highlight for a shopping row */
 .task.hi{background:#FFF0B3;border-radius:12px;box-shadow:0 0 0 2px #F2C94C}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><path d="M33 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 65a10 8 0 0 0 18 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/><circle cx="50" cy="68" r="4.6" stroke="#6B5320" stroke-width="3.2" fill="none"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 64h16a8 8 0 0 1-16 0z" fill="#2F4A24"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="5" fill="#EF7D9B" opacity=".7"/><circle cx="69" cy="64" r="5" fill="#EF7D9B" opacity=".7"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><path d="M33 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M43 68h14" stroke="#6E3527" stroke-width="3.4" stroke-linecap="round"/></svg></span></div><p class="spcap">Loading… (v52)</p></div><div id="authhead" style="display:none"></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v52)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><path d="M33 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 65a10 8 0 0 0 18 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/><circle cx="50" cy="68" r="4.6" stroke="#6B5320" stroke-width="3.2" fill="none"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 64h16a8 8 0 0 1-16 0z" fill="#2F4A24"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="5" fill="#EF7D9B" opacity=".7"/><circle cx="69" cy="64" r="5" fill="#EF7D9B" opacity=".7"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><path d="M33 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M43 68h14" stroke="#6E3527" stroke-width="3.4" stroke-linecap="round"/></svg></span></div><p class="spcap">Loading… (v53)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v53)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -1008,6 +1021,7 @@ function startTagline(){
 function stopTagline(){if(tagTimer){clearInterval(tagTimer);tagTimer=null}}
 function ahShow(show){
   const h=document.getElementById('authhead');if(!h)return;
+  document.body.classList.toggle('authmode',!!show);
   if(show){ahBuild();h.style.display='';if(!tagTimer)startTagline()}
   else{h.style.display='none';stopTagline()}
 }
@@ -1047,7 +1061,7 @@ function render(){
   rendered=true;theme();navTrack();
   ahShow(!session||recovering);
   if(recovering){
-    $('app').innerHTML=`<h1>${esc(t('newPwTitle'))}</h1><div class="card">
+    $('app').innerHTML=`<div class="card">
       <label for="np-pw">${t('pw')}</label><input id="np-pw" type="password" autocomplete="new-password">
       <label for="np-pw2">${t('pw2')}</label><input id="np-pw2" type="password" autocomplete="new-password">
       <div class="msg" id="np-m" role="alert"></div>
@@ -1060,7 +1074,7 @@ function render(){
   if(session)authMode='login';
   if(!session){
     if(authMode==='signup'){
-      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
+      $('app').innerHTML=`<div class="card">
       <label for="su-em">${t('email')}</label><input id="su-em" type="email" autocomplete="email">
       <label for="su-pw">${t('pw')}</label><input id="su-pw" type="password" autocomplete="new-password">
       <label for="su-pw2">${t('pw2')}</label><input id="su-pw2" type="password" autocomplete="new-password">
@@ -1070,7 +1084,7 @@ function render(){
       $('su-back').onclick=()=>{authMode='login';render()};
       $('su-go').onclick=doSignup;
     }else if(authMode==='forgot'){
-      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
+      $('app').innerHTML=`<div class="card">
       <label for="fg-em">${t('email')}</label><input id="fg-em" type="email" autocomplete="email">
       <p class="meta">${t('forgotHint')}</p>
       <div class="msg" id="fg-m" role="alert"></div>
@@ -1079,7 +1093,7 @@ function render(){
       $('fg-back').onclick=()=>{authMode='login';render()};
       $('fg-go').onclick=doForgot;
     }else{
-      $('app').innerHTML=`<h1>${appTitle()}</h1><div class="card">
+      $('app').innerHTML=`<div class="card">
       <label for="em">${t('email')}</label><input id="em" type="email" autocomplete="email">
       <label for="pw">${t('pw')}</label><input id="pw" type="password" autocomplete="current-password">
       <div class="row"><button class="pri" id="li">${t('login')}</button><button class="sec" id="su">${t('signup')}</button></div>
