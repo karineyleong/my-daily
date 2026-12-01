@@ -587,8 +587,12 @@ input.pc{margin:0}
    zone （下次／當天／指定日期） — same square shape family as .shopsegbtn,
    one size smaller; the picked segment takes the accent fill. */
 .dassign{display:flex;gap:var(--sp2);margin:0 0 var(--sp3)}
-.dabtn{flex:1;padding:6px 8px;border-radius:var(--r-sm);border:1px solid var(--ln);background:var(--card);color:var(--mut);cursor:pointer;font-size:13px;white-space:nowrap}
-.dabtn.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+/* v55 item 9: the assignment control is now a row of light CHIPS —
+   small pills, visibly different from the big square .shopsegbtn
+   zone tabs above it. Selected = pale-blue fill + accent text,
+   not a solid accent block. */
+.dabtn{flex:1;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--mut);cursor:pointer;font-size:12.5px;white-space:nowrap}
+.dabtn.on{background:#DCE9F7;color:var(--ac);border-color:var(--ac);font-weight:700}
 dialog .dassign{margin:var(--sp3) 0}
 /* ===== v49 design pass =====
    Item 4 (row breathing room): item rows gain horizontal padding —
@@ -675,8 +679,11 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
    is drawn at the text baseline (19-20px in), so every line's
    baseline rests on a rule. Paragraph gaps are one whole tile
    (28px) — a rhythm-breaking margin would knock later lines off
-   the rules. ===== */
-.diapaper{border:1px solid #E7DCC0;border-radius:var(--r-md);padding:28px 16px 12px;overflow-wrap:anywhere;background-color:#FBF5E3;background-image:repeating-linear-gradient(rgba(0,0,0,0) 0 19px,rgba(133,110,60,.30) 19px 20px,rgba(0,0,0,0) 20px 28px);color:#4A4033;line-height:28px;font-size:16px}
+   the rules.
+   v55 item 4: the rule moves DOWN to 22-23px in the tile — the
+   28px rhythm is untouched, but the glyphs now float a visible
+   ~3px above the rule instead of resting on it. ===== */
+.diapaper{border:1px solid #E7DCC0;border-radius:var(--r-md);padding:28px 16px 12px;overflow-wrap:anywhere;background-color:#FBF5E3;background-image:repeating-linear-gradient(rgba(0,0,0,0) 0 22px,rgba(133,110,60,.30) 22px 23px,rgba(0,0,0,0) 23px 28px);color:#4A4033;line-height:28px;font-size:16px}
 .diapaper p{margin:0 0 28px}.diapaper p:last-child{margin-bottom:0}
 .diapaper mark{background:#FFE58A;color:inherit;padding:0 1px;border-radius:2px}
 /* v54 item 3: the editor IS the paper (the ruled background shows
@@ -734,7 +741,11 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
    tail x (--tx, set from JS by measuring the speaking tree) points
    at the tree that is talking. ===== */
 .ahstage{position:relative;padding-top:58px;margin-top:8px}
-.ahbubble{position:absolute;top:0;left:50%;max-width:88%;background:#fff;border:1.5px solid #F0E4C3;border-radius:16px;padding:8px 14px;font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:700;font-size:15px;letter-spacing:.03em;color:#55803F;white-space:nowrap;box-shadow:0 3px 10px rgba(133,110,60,.16);opacity:0;transform:translate(-50%,8px) scale(.55);transform-origin:var(--tx,50%) 100%;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s ease;pointer-events:none;z-index:2}
+.ahbubble{position:absolute;top:0;left:50%;max-width:88%;background:#fff;border:1.5px solid #F0E4C3;border-radius:16px;padding:7px 12px;font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:700;font-size:12.5px;letter-spacing:.03em;color:#55803F;white-space:nowrap;box-shadow:0 3px 10px rgba(133,110,60,.16);opacity:0;transform:translate(-50%,8px) scale(.55);transform-origin:var(--tx,50%) 100%;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s ease;pointer-events:none;z-index:2}
+/* v55 items 1/2: the bubble text runs smaller (15px -> 12.5px), and
+   the ENGLISH sentence tracks almost normally (.004em) while the
+   CJK sentences keep their .03em air. bubShow toggles .en. */
+.ahbubble.en{letter-spacing:.004em}
 .ahbubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .ahbubble::after{content:'';position:absolute;top:100%;left:var(--tx,50%);transform:translateX(-50%);border:7px solid transparent;border-top:9px solid #fff;border-bottom:0}
 /* ===== v53 items 1-3: the auth screens drop the "My Daily" h1
@@ -766,7 +777,32 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .dpickcover{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 /* v51 item 14: search-jump highlight for a shopping row */
 .task.hi{background:#FFF0B3;border-radius:12px;box-shadow:0 0 0 2px #F2C94C}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v54)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v54)</p></main><dialog id="dlg"></dialog>
+/* ===== v55 ===== */
+/* item 5: the master list's NAME bar sits OUTSIDE (above) the pool
+   frame, wearing the frame's own colour family — a pale tint of
+   --lc with a --lc border — so it reads as the frame's title bar.
+   The <select> inside keeps a soft white face for legibility. */
+.poolname{display:flex;align-items:center;gap:var(--sp3);border:1.5px solid var(--lc,var(--ln));border-radius:var(--r-md);background:color-mix(in srgb,var(--lc,#43A047) 16%,#fff);padding:6px 8px;margin-bottom:var(--sp3)}
+.poolname select{flex:1;min-width:0;width:auto;padding:8px 9px;font-size:14px;background:rgba(255,255,255,.75);border-color:var(--lc,var(--ln))}
+/* item 8: the schedule action bar that appears under the pool once
+   one or more pool items are ticked. */
+.schedbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp3);border:1.5px solid var(--ac);border-radius:var(--r-md);background:color-mix(in srgb,var(--ac) 8%,#fff);padding:10px;margin-top:var(--sp4)}
+.schedbar .sb-t{font-weight:700;font-size:var(--fs4)}
+.schedbar .sb-btns{display:flex;gap:var(--sp2);flex:1;min-width:180px}
+.schedbar .sb-date{display:flex;gap:var(--sp2);align-items:center;width:100%}
+.schedbar .sb-date input{flex:1;margin:0}
+/* item 3: a diary entry's custom title, above its paper */
+.diatitle{font-weight:700;font-size:var(--fs3);color:var(--ink);margin:0 0 var(--sp3);overflow-wrap:anywhere}
+/* item 7: the shopping header's Manage entry (icon + text, wider
+   than the square .ic buttons next to it) */
+.mgbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;font-size:13px}
+/* item 16: settings page-visibility rows */
+.tabvisrow{display:flex;align-items:center;justify-content:space-between;gap:var(--sp3);padding:7px 0;border-top:1px solid var(--ln)}
+.tabvisrow:first-of-type{border-top:0}
+.tabvisrow span{font-size:var(--fs3)}
+/* items 12/14: generated PNG preview inside the share dialog */
+.shareimg{width:100%;border-radius:10px;border:1px solid var(--ln);display:block}
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v55)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v55)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -911,9 +947,9 @@ Object.assign(T.en,{lk_interest:'Interests',lk_study:'Study',lk_life:'Life',lk_f
 Object.assign(T.zh,{compCal:'公司',listsPage:'購買清單',liAdd:'新增項目',liEmpty:'還沒有項目，在下方新增第一個。',evScope:'類別'});
 Object.assign(T.ja,{compCal:'会社',listsPage:'買い物リスト',liAdd:'項目を追加',liEmpty:'項目はまだありません。下から最初の1つを追加。',evScope:'区分'});
 Object.assign(T.en,{compCal:'Company',listsPage:'Shopping list',liAdd:'Add item',liEmpty:'No items yet. Add the first one below.',evScope:'Scope'});
-Object.assign(T.zh,{master:'備忘',todayList:'今日預定',dayTab:'購物清單',slPh:'要買的東西…',slNone:'備忘還沒有清單，按上方 ＋ 建立第一張（例如：超市、藥妝、網購）。',dayEmpty:'還沒有選購項目，去「備忘」頁籤點選項目就會加入。',dayNone:'這天沒有購買清單。',backToday:'回到今日',shareBtn:'分享',copied2:'已複製 ✓',shopSql:'購買清單的資料表還沒建立，請先在 Supabase 執行 sql-v29.sql。',history:'已購',histNone:'還沒有已購清單。',nameReq:'名稱不可空白',memo:'備註',memoPh:'寫低備註（例如：2 包、特價先買）…',shopListTab:'購買清單',records:'記錄',nextTime:'下次',dToday:'當天',pickDate:'指定日期',tabMemo:'備忘',tabPlan:'預定',tabBought:'已購',markBought:'已購買',backPlan:'退回預定',poolTarget:'加入目標',poolNew:'新清單',boughtNone:'還沒有已購清單。'});
-Object.assign(T.ja,{master:'メモ',todayList:'今日の予定',dayTab:'買い物',slPh:'買うもの…',slNone:'メモにはまだリストがありません。上の＋で最初の1つを作成（例：スーパー、薬局、通販）。',dayEmpty:'まだ選んでいません。「メモ」タブで項目をタップすると追加されます。',dayNone:'この日の買い物リストはありません。',backToday:'今日に戻る',shareBtn:'共有',copied2:'コピーしました ✓',shopSql:'買い物リストのテーブルが未作成です。先にSupabaseで sql-v29.sql を実行してください。',history:'購入済み',histNone:'購入済みのリストはまだありません。',nameReq:'名前を入力してください',memo:'メモ',memoPh:'メモを書く（例：2パック、特売なら買う）…',shopListTab:'買い物リスト',records:'記録',nextTime:'次回',dToday:'当日',pickDate:'日付指定',tabMemo:'メモ',tabPlan:'予定',tabBought:'購入済み',markBought:'購入済みにする',backPlan:'予定に戻す',poolTarget:'追加先',poolNew:'新規リスト',boughtNone:'購入済みのリストはまだありません。'});
-Object.assign(T.en,{master:'Memo',todayList:"Today's planned",dayTab:'Shopping',slPh:'Item to buy…',slNone:'No lists in Memo yet. Tap ＋ above to create the first one (e.g. Supermarket, Pharmacy, Online).',dayEmpty:'Nothing picked yet. Tap items in the Memo tab to add them here.',dayNone:'No shopping list on this day.',backToday:'Back to today',shareBtn:'Share',copied2:'Copied ✓',shopSql:'The shopping-list tables are missing. Run sql-v29.sql in Supabase first.',history:'Purchased',histNone:'No purchased lists yet.',nameReq:'Name cannot be empty',memo:'Memo',memoPh:'Add a memo (e.g. 2 packs, buy if on sale)…',shopListTab:'Shopping List',records:'Records',nextTime:'Next time',dToday:'Today',pickDate:'Pick a date',tabMemo:'Memo',tabPlan:'Planned',tabBought:'Purchased',markBought:'Mark purchased',backPlan:'Back to planned',poolTarget:'Adding to',poolNew:'a new list',boughtNone:'No purchased lists yet.'});
+Object.assign(T.zh,{master:'備忘',todayList:'今日預定',dayTab:'購物清單',slPh:'要買的東西…',slNone:'備忘還沒有清單，按上方 ＋ 建立第一張（例如：超市、藥妝、網購）。',dayEmpty:'還沒有選購項目，去「備忘」頁籤點選項目就會加入。',dayNone:'這天沒有購買清單。',backToday:'回到今日',shareBtn:'分享',copied2:'已複製 ✓',shopSql:'購買清單的資料表還沒建立，請先在 Supabase 執行 sql-v29.sql。',history:'已購',histNone:'還沒有已購清單。',nameReq:'名稱不可空白',memo:'備註',memoPh:'寫低備註（例如：2 包、特價先買）…',shopListTab:'購買清單',records:'記錄',nextTime:'未定',dToday:'今天',pickDate:'指定日期',tabMemo:'備忘',tabPlan:'預定',tabBought:'已購',markBought:'已購買',backPlan:'退回預定',poolTarget:'加入目標',poolNew:'新清單',boughtNone:'還沒有已購清單。'});
+Object.assign(T.ja,{master:'メモ',todayList:'今日の予定',dayTab:'買い物',slPh:'買うもの…',slNone:'メモにはまだリストがありません。上の＋で最初の1つを作成（例：スーパー、薬局、通販）。',dayEmpty:'まだ選んでいません。「メモ」タブで項目をタップすると追加されます。',dayNone:'この日の買い物リストはありません。',backToday:'今日に戻る',shareBtn:'共有',copied2:'コピーしました ✓',shopSql:'買い物リストのテーブルが未作成です。先にSupabaseで sql-v29.sql を実行してください。',history:'購入済み',histNone:'購入済みのリストはまだありません。',nameReq:'名前を入力してください',memo:'メモ',memoPh:'メモを書く（例：2パック、特売なら買う）…',shopListTab:'買い物リスト',records:'記録',nextTime:'未定',dToday:'今日',pickDate:'日付指定',tabMemo:'メモ',tabPlan:'予定',tabBought:'購入済み',markBought:'購入済みにする',backPlan:'予定に戻す',poolTarget:'追加先',poolNew:'新規リスト',boughtNone:'購入済みのリストはまだありません。'});
+Object.assign(T.en,{master:'Memo',todayList:"Today's planned",dayTab:'Shopping',slPh:'Item to buy…',slNone:'No lists in Memo yet. Tap ＋ above to create the first one (e.g. Supermarket, Pharmacy, Online).',dayEmpty:'Nothing picked yet. Tap items in the Memo tab to add them here.',dayNone:'No shopping list on this day.',backToday:'Back to today',shareBtn:'Share',copied2:'Copied ✓',shopSql:'The shopping-list tables are missing. Run sql-v29.sql in Supabase first.',history:'Purchased',histNone:'No purchased lists yet.',nameReq:'Name cannot be empty',memo:'Memo',memoPh:'Add a memo (e.g. 2 packs, buy if on sale)…',shopListTab:'Shopping List',records:'Records',nextTime:'Undecided',dToday:'Today',pickDate:'Pick a date',tabMemo:'Memo',tabPlan:'Planned',tabBought:'Purchased',markBought:'Mark purchased',backPlan:'Back to planned',poolTarget:'Adding to',poolNew:'a new list',boughtNone:'No purchased lists yet.'});
 Object.assign(T.zh,{pSearchPh:'搜尋計劃…',pFilter:'篩選',pClearF:'清除篩選',pStatus:'狀態',pNewType:'＋ 新增種類…',pPickTag:'已有的 #'});
 Object.assign(T.ja,{pSearchPh:'プランを検索…',pFilter:'絞り込み',pClearF:'絞り込みをクリア',pStatus:'状態',pNewType:'＋ 新しいタイプ…',pPickTag:'既存の #'});
 Object.assign(T.en,{pSearchPh:'Search plans…',pFilter:'Filter',pClearF:'Clear filters',pStatus:'Status',pNewType:'＋ New type…',pPickTag:'Existing #'});
@@ -932,6 +968,10 @@ Object.assign(T.en,{forgot:'Forgot password?',forgotHint:'Enter your email and w
 Object.assign(T.zh,{pickListT:'加入到哪個清單？',addedTo:'已加入清單 ✓',buyWhat:'購買內容',sfNew:'新增項目',sfEdit:'編輯項目',shopSearchPh:'搜尋購買清單…',shopNoRes:'找不到相關的項目。'});
 Object.assign(T.ja,{pickListT:'どのリストに追加しますか？',addedTo:'リストに追加しました ✓',buyWhat:'買うもの',sfNew:'アイテムを追加',sfEdit:'アイテムを編集',shopSearchPh:'買い物リストを検索…',shopNoRes:'該当するアイテムがありません。'});
 Object.assign(T.en,{pickListT:'Add to which list?',addedTo:'Added to the list ✓',buyWhat:'Item',sfNew:'Add item',sfEdit:'Edit item',shopSearchPh:'Search shopping…',shopNoRes:'No matching items.'});
+/* ===== v55 strings ===== */
+Object.assign(T.zh,{diaTitlePh:'標題（選填）',chooseDate:'選擇日期',pickDateHint:'請先選擇日期，就會顯示嗰日的預定清單。',manage:'管理',manageLists:'清單管理',schedWhen:'幾時買？',selN:'已選',shareChoose:'分享邊份內容？',planT:'預定',habitReport:'今日習慣報告',allDone:'今日全部完成 🎉',repForm:'報告形式',repCount:'次數',repWeek:'周數',repStreak:'連續統計',repTotal:'累計',pageVis:'頁面顯示',pageVisHint:'關咗的頁面會喺底部導航列隱藏，設定頁永遠保留。',lastPage:'最少要留一個頁面顯示'});
+Object.assign(T.ja,{diaTitlePh:'タイトル（任意）',chooseDate:'日付を選択',pickDateHint:'まず日付を選ぶと、その日の予定リストが表示されます。',manage:'管理',manageLists:'リスト管理',schedWhen:'いつ買う？',selN:'選択中',shareChoose:'何を共有しますか？',planT:'予定',habitReport:'今日の習慣レポート',allDone:'今日は全部完了 🎉',repForm:'レポート形式',repCount:'回数',repWeek:'週回数',repStreak:'連続記録',repTotal:'累計',pageVis:'ページ表示',pageVisHint:'オフにしたページは下のナビから隠れます。設定ページは常に表示されます。',lastPage:'最低1ページは表示が必要です'});
+Object.assign(T.en,{diaTitlePh:'Title (optional)',chooseDate:'Choose a date',pickDateHint:'Pick a date first — that day’s planned lists will show here.',manage:'Manage',manageLists:'Manage lists',schedWhen:'When to buy?',selN:'Selected',shareChoose:'Share which content?',planT:'Planned',habitReport:"Today's habit report",allDone:'All done today 🎉',repForm:'Report format',repCount:'Count',repWeek:'Weekly',repStreak:'Streak',repTotal:'Total',pageVis:'Pages shown',pageVisHint:'Hidden pages disappear from the bottom bar. Settings always stays.',lastPage:'Keep at least one page visible'});
 let lang=localStorage.lang||'zh',color=localStorage.color||'#1E88E5',uname=localStorage.dname||'',session=null;
 const t=k=>T[lang][k],$=id=>document.getElementById(id),msg=s=>{$('m').textContent=s};
 const root=document.documentElement;
@@ -949,6 +989,16 @@ function bind(){
   if($('lg'))$('lg').onchange=async e=>{lang=e.target.value;await save();render()};
   if($('nm'))$('nm').onchange=async e=>{uname=e.target.value.trim();await save();render()};
   if($('cl')){$('cl').oninput=e=>{color=e.target.value;theme()};$('cl').onchange=async e=>{color=e.target.value;await save();msg(t('saved'))}}
+  // v55 item 16: page-visibility switches — refuse to hide the last visible page
+  document.querySelectorAll('[data-tabvis]').forEach(sw=>{sw.onchange=()=>{
+    const k=sw.dataset.tabvis;
+    if(sw.checked)tabHidden.delete(k);
+    else{
+      if(TABKEYS.filter(x=>x!==k&&tabVisible(x)).length===0){sw.checked=true;msg(t('lastPage'));return}
+      tabHidden.add(k);
+    }
+    saveTabHidden();render();
+  }});
 }
 let rendered=false;
 /* v47 (item 3): in-app navigation history for the swipe-BACK gesture.
@@ -988,7 +1038,7 @@ function navBack(){
   _navApplying=true;
   planView=s.planView;hview=s.hview;shopForm=s.sf||null;
   dr=false;drEdit=false;
-  if(tab==='lists'){shopDate=null;shopPick=false}
+  if(tab==='lists'){shopDate=null;shopPick=false;shopPickUnset=false}
   if(tab==='todo')shopSecOpen=false;
   render();
   _navApplying=false;
@@ -1057,6 +1107,7 @@ function bubPlace(){
 function bubShow(){
   const bub=document.getElementById('ah-bub'),tx=document.getElementById('ah-bub-t');if(!bub||!tx)return;
   tx.textContent=TAGS[bubStep%TAGS.length];
+  bub.classList.toggle('en',bubStep%TAGS.length===0); // v55 item 2: the English sentence gets the tight tracking
   bubPlace();
   bub.classList.add('on');
   bubTimer=setTimeout(()=>{bub.classList.remove('on');bubStep++;bubTimer=setTimeout(bubShow,430)},2600);
@@ -1064,7 +1115,7 @@ function bubShow(){
 function startBubble(){
   stopBubble();
   const bub=document.getElementById('ah-bub'),tx=document.getElementById('ah-bub-t');if(!bub||!tx)return;
-  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){bubStep=0;tx.textContent=TAGS[0];bubPlace();bub.classList.add('on');return}
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){bubStep=0;tx.textContent=TAGS[0];bub.classList.add('en');bubPlace();bub.classList.add('on');return}
   bubShow();
 }
 function stopBubble(){if(bubTimer){clearTimeout(bubTimer);bubTimer=null}const b=document.getElementById('ah-bub');if(b)b.classList.remove('on')}
@@ -1167,10 +1218,11 @@ let shareCals=[],calMembers=[],shareErr=false,evV20=false,habV21=false,evV24=fal
 let hlists=[],plans=[],pfin=[],planErr=false,planV23=false,habList=false,hlistView='all',planView=null,finCur=null;
 let planImgV46=false; // v46: plans.image column probe (sql-v46.sql); false = upload UI hidden, everything else unchanged
 let slists=[],litems=[],dlists=[],ditems=[],shopV25=false,shopList=null,shopDate=null,shopDay=null,dayNameV27=false,dayPinV28=false,noteV29=false,shopTab='plan',shopPick=false,dayStatV49=false,dayMemoV49=false,dayColorV49=false;
+let shopManage=false,poolSel=new Set(),schedPick=false,schedDate='',shopPickUnset=false; // v55 items 7/8/11: list-manage page, pool multi-select + schedule bar, pick-a-date not yet chosen
 // v51: diary state (diaryV51 = the diary_entries probe in loadData; false
 // until sql-v51.sql runs -> the tab shows a read-only SQL notice and no
 // diary write is ever attempted). diaSel is lazily set to today.
-let diary=[],diaryV51=false,diaMon=new Date(),diaSel=null,diaView='cal',diaQ='';diaMon.setDate(1);diaMon.setHours(0,0,0,0);
+let diary=[],diaryV51=false,diaMon=new Date(),diaSel=null,diaView='cal',diaQ='',diaryTitleV55=false,habRepV55=false;diaMon.setDate(1);diaMon.setHours(0,0,0,0);
 let authMode='login'; // v51 item 8: login card <-> registration form
 let shopQ='',shopHi=null,shopForm=null,poolPending=null; // v51 items 10/11/14: pool picker pending item, planned-item form page, shopping search + jump highlight
 let drEdit=false,planFlt='all',finPlan='all',dedupDone=false,_loadP=null;
@@ -1188,6 +1240,14 @@ const PTABC=['#DCE9F7','#FDEBD3','#E2F2DF','#FBE3E8','#EFE7F7','#FFF0B8','#DFF3F
 const ptabColor=nm=>{let h=0;for(const c of String(nm))h=(h*31+c.charCodeAt(0))>>>0;return PTABC[h%PTABC.length]};
 let visPriv=true,visShared=true,visComp=true,calVis={};try{const _v=JSON.parse(localStorage.mdvis||'{}');visPriv=_v.p!==false;visShared=_v.s!==false;visComp=_v.co!==false;calVis=_v.c||{}}catch(e){}
 const saveVis=()=>{localStorage.mdvis=JSON.stringify({p:visPriv,s:visShared,co:visComp,c:calVis})};
+/* ===== v55 item 16: user-hidden main pages. The Settings page can
+   never be hidden (it is the only way back), and at least one page
+   must stay visible. Persisted in localStorage.mdtabs, alongside
+   the other local display prefs (mdvis / mdcalview). ===== */
+const TABKEYS=['habit','todo','cal','diary','lists','plan'];
+let tabHidden=new Set();try{tabHidden=new Set(JSON.parse(localStorage.mdtabs||'[]').filter(k=>TABKEYS.includes(k)))}catch(e){}
+const saveTabHidden=()=>{try{localStorage.mdtabs=JSON.stringify([...tabHidden])}catch(_){}};
+const tabVisible=k=>k==='set'||!tabHidden.has(k);
 let calView='list';try{const _cv=localStorage.mdcalview;if(['list','year','month','week','day'].includes(_cv))calView=_cv}catch(e){}
 const myCal=id=>shareCals.find(c=>c.id===id),calName=id=>(myCal(id)||{}).name||'';
 const evVisible=e=>e.calendar_id?(visShared&&calVis[e.calendar_id]!==false&&!!myCal(e.calendar_id)):(e.scope==='company'?visComp:e.scope==='shared'?visShared:visPriv);
@@ -1367,6 +1427,12 @@ async function loadDataImpl(){
   // read-only SQL notice, and every diary write path checks the flag
   // first, so nothing ever writes to a missing table) =====
   try{const de=await sb.from('diary_entries').select('*').order('entry_date');diaryV51=!de.error;diary=de.error?[]:de.data}catch(_){diaryV51=false;diary=[]}
+  // ===== v55: diary entry titles + habit report form (graceful if
+  // sql-v55.sql not run yet: no title / report_form columns -> the
+  // diary title field saves in no-title mode and habit reports fall
+  // back to the derived default form; nothing else changes) =====
+  try{const _pt3=await sb.from('diary_entries').select('title').limit(1);diaryTitleV55=!_pt3.error}catch(_){diaryTitleV55=false}
+  try{const _pr3=await sb.from('habits').select('report_form').limit(1);habRepV55=!_pr3.error}catch(_){habRepV55=false}
   await loadShare();
   const sl=await sb.from('study_languages').select('*').order('created_at'),swd=await sb.from('study_words').select('*').order('created_at'),ssn=await sb.from('study_sessions').select('*');
   langErr=sl.error;langs=langErr?[]:sl.data;words=swd.error?[]:swd.data;ssess=ssn.error?[]:ssn.data;
@@ -1502,8 +1568,11 @@ ${cats.map(c=>it2(c.id,c.icon||'📁',esc(catName(c)),n.filter(x=>x.category_id=
    status button (通知已開 ✓ / 通知未開) once decided or unavailable. */
 const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permission:'na';
   const nBtn=st==='default'?`<button class="pri" data-a="nreq">${lic('bell',15)} ${t('notifBtn')}</button>`:`<button class="sec" disabled>${lic(st==='granted'?'bell':'belloff',15)} ${st==='granted'?t('notifOn'):t('notifOff')}</button>`;
-  return `<div class="card">${langSelect()}<label for="cl">${t('color')}</label><input id="cl" type="color" value="${color}"><div class="msg" id="m" role="status"></div></div>
-<p class="meta">${esc(session.user.email)}</p><div class="row setrow">${nBtn}<button class="sec" data-a="lo">${lic('logout',15)} ${t('out')}</button></div>`};
+  // v55 item 16: page-visibility switches (Settings itself is not listed — it can never be hidden)
+  const visCard=`<div class="card"><b>${t('pageVis')}</b><p class="meta">${t('pageVisHint')}</p>${[['habit','habits'],['todo','todoT'],['cal','calendar'],['diary','diary'],['lists','listsPage'],['plan','plans']].map(([k,n])=>`<div class="tabvisrow"><span>${t(n)}</span><input type="checkbox" class="sw" data-tabvis="${k}"${tabVisible(k)?' checked':''} aria-label="${t(n)}"></div>`).join('')}</div>`;
+  return `<div class="card">${langSelect()}<label for="cl">${t('color')}</label><input id="cl" type="color" value="${color}"><div class="msg" id="m" role="status"></div></div>`
+  +visCard
+  +`<p class="meta">${esc(session.user.email)}</p><div class="row setrow">${nBtn}<button class="sec" data-a="lo">${lic('logout',15)} ${t('out')}</button></div>`};
 const LOC={zh:'zh-TW',ja:'ja-JP',en:'en-US'},WK={zh:'一二三四五六日',ja:'月火水木金土日',en:'MTWTFSS'};
 const ICON={habit:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',study:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9.5 4a2.5 2.5 0 0 1 5 0M9 11h6M9 15h4"/>',lists:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',fin:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',diary:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17"/><path d="M12.5 8.5h4M12.5 12h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
 const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',share:'<path d="M12 15V3.5"/><path d="M7 7.3L12 2.6l5 4.7"/><path d="M5 12.5V20a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.6-3 2.7-4.7 5.4-4.7s4.8 1.7 5.4 4.7"/><path d="M15.6 5.1a3.4 3.4 0 0 1 0 5.8M17.9 15.3c1.5.8 2.4 2.2 2.7 4.3"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3.5h2.2l2.2 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L20 7.5H6"/>',stopw:'<path d="M9.5 2.8h5"/><path d="M12 2.8V6"/><circle cx="12" cy="13.2" r="7.3"/><path d="M12 9.9v3.3l2.5 1.7"/>',pin:'<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="10.6" r="2.3"/>',sliders:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15" cy="8.5" r="2.3"/><circle cx="9" cy="15.5" r="2.3"/>',inbox:'<path d="M3.5 13.5L5.8 5A1.5 1.5 0 0 1 7.3 4h9.4a1.5 1.5 0 0 1 1.5 1l2.3 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H9l1.3 2h3.4l1.3-2h5.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',calplus:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13.2v5M9.5 15.7h5"/>',sunrise:'<path d="M12 8.5V3"/><path d="M9.2 5.8L12 3l2.8 2.8"/><path d="M5.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M2.5 20h19"/><path d="M5 16.5H3M21 16.5h-2"/>',checkc:'<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.8-5.4"/>',alert:'<path d="M12 4.2L2.9 19.5h18.2z"/><path d="M12 10v4.2"/><path d="M12 17.3h.01"/>',tag:'<path d="M3.8 3.8h7L20.3 13.3a1.9 1.9 0 0 1 0 2.7l-4.3 4.3a1.9 1.9 0 0 1-2.7 0L3.8 10.8z"/><circle cx="8.2" cy="8.2" r="1.5"/>',chart:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',coin:'<circle cx="12" cy="12" r="8.6"/><path d="M15.3 9.3c-.6-1-1.8-1.6-3.3-1.6-1.9 0-3.4 1.1-3.4 2.6 0 3.5 6.8 1.9 6.8 4.5 0 1.5-1.5 2.5-3.4 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.2v13.6"/>',globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.6 2.5 3.9 5.4 3.9 8.8s-1.3 6.3-3.9 8.8c-2.6-2.5-3.9-5.4-3.9-8.8s1.3-6.3 3.9-8.8z"/>',logout:'<path d="M13.5 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h6.5"/><path d="M10 12h10.5"/><path d="M17.2 8.3L20.9 12l-3.7 3.7"/>',bell:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 11.6 0v5.4l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/>',belloff:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 10-4M17.8 16.2l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/><path d="M4 3.5l16 17"/>',trash:'<path d="M4 6.8h16"/><path d="M9.2 6.8V4.6A1.4 1.4 0 0 1 10.6 3.2h2.8a1.4 1.4 0 0 1 1.4 1.4v2.2"/><path d="M6.2 6.8l.9 12.4A1.6 1.6 0 0 0 8.7 20.7h6.6a1.6 1.6 0 0 0 1.6-1.5l.9-12.4"/><path d="M10 10.8v6M14 10.8v6"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.8-.6-1.4-.6-2.2 0-.9.7-1.6 1.7-1.6h1.7a4.3 4.3 0 0 0 4.3-4.3c0-3.8-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>',wifioff:'<path d="M2.5 9a15 15 0 0 1 5-3.4M21.5 9a15 15 0 0 0-8.3-3.9"/><path d="M5.2 12.8a10 10 0 0 1 3-2M18.8 12.8a10 10 0 0 0-2.5-1.7"/><path d="M8.6 16.2a5.2 5.2 0 0 1 4.9-.5"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.5 3.5l17 17"/>',note:'<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.6A2.4 2.4 0 0 0 7 9.2M17 5.8h2.4A2.4 2.4 0 0 1 17 9.2"/><path d="M12 14v2.8M8.8 20.5h6.4M12 16.8v3.7"/>'};
@@ -1514,7 +1583,7 @@ const lic=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="n
 // in-memory state, a future restore) is coerced to a visible page instead of
 // rendering the hidden page or a blank screen.
 const HIDDEN_TABS=['fin','study'];
-const tabbar=()=>`<nav class="tabs">${[['habit','habits'],['todo','todoT'],['cal','calendar'],['diary','diary'],['lists','listsPage'],['plan','plans'],['set','settings']].map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-label="${t(n)}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></button>`).join('')}</nav>`;
+const tabbar=()=>`<nav class="tabs">${[['habit','habits'],['todo','todoT'],['cal','calendar'],['diary','diary'],['lists','listsPage'],['plan','plans'],['set','settings']].filter(([k])=>tabVisible(k)).map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-label="${t(n)}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></button>`).join('')}</nav>`;
 const REM=[['','r_none'],['0','r_0'],['10','r_10'],['30','r_30'],['60','r_60'],['120','r_120'],['1440','r_1440']];
 const RPT=[['none','rp_none'],['daily','rp_d'],['weekly','rp_w'],['monthly','rp_m'],['yearly','rp_y']];
 const anyCat=id=>cats.find(c=>c.id===id)||ecats.find(c=>c.id===id)||hlists.find(c=>c.id===id)||slists.find(c=>c.id===id);
@@ -2635,17 +2704,122 @@ function bindShopQ(){
     if(nm&&om)om.innerHTML=nm.innerHTML;
   });
 }
+/* ===== v55 item 7: the list-manage page (header 管理 button).
+   Rows reuse the existing list editor (openSlist via sledit) and
+   the existing delete semantics (delSlist via sldelm — confirm
+   included); 新增 reuses openSlist (sladd). ===== */
+function shopManageHTML(){
+  const rows=slists.map(c=>`<div class="card"><div class="row" style="margin:0"><span style="flex:1;min-width:0"><b>${esc(c.icon||'🛒')} ${esc(catName(c))}</b></span><button class="sec mini" data-a="sledit" data-id="${c.id}">✎ ${t('edit')}</button><button class="sec mini" data-a="sldelm" data-id="${c.id}">${t('del')}</button></div></div>`).join('');
+  return `<div class="calhd habhd"><button class="sec ic" data-a="smback" aria-label="${t('back')}">‹</button><span class="habttl">${t('manageLists')}</span><span></span></div>`
+  +`<div class="shop">`+(rows||`<p class="meta">${t('slNone')}</p>`)+`<button class="pri" data-a="sladd" style="width:100%">＋ ${t('newList')}</button></div>`;
+}
+/* ===== v55 item 8: schedule the ticked pool items into a planned
+   list. Same data model and copy semantics as the pool picker
+   (ensureDayList + addPoolItemTo): the master items stay in the
+   pool, copies land in the chosen attribution's list. ===== */
+async function doSched(ds){
+  if(!ds||!poolSel.size)return;
+  const its=litems.filter(i=>poolSel.has(i.id));
+  if(!its.length){poolSel.clear();schedPick=false;render();return}
+  const dl=await ensureDayList(ds);
+  if(!dl){alert(t('notSaved'));return}
+  for(const it of its)await addPoolItemTo(it,dl); // addPoolItemTo itself refuses a second copy of an item the list already holds
+  const n=its.length;poolSel.clear();schedPick=false;render();say(`${t('addedTo')} ×${n}`);
+}
+/* ===== v55 item 12: share-content models (pure data — jsdom
+   testable; the canvas drawing lives in drawListPNG). ===== */
+function shopShareModel(kind){
+  const td=ymd(new Date()),vd=shopDate||td;
+  if(kind==='pool'){const cur=slists.find(c=>c.id===shopList);if(!cur)return null;
+    const its=litems.filter(i=>i.list_id===cur.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||(a.created_at<b.created_at?-1:1));
+    return{title:`${cur.icon||'🛒'} ${catName(cur)}`,sub:t('pool'),lines:its.map(i=>({text:i.title,note:i.note||'',done:false})),empty:t('liEmpty')};}
+  if(kind==='bought'){const its=ditems.filter(i=>i.status==='bought').sort((a,b)=>String(a.done_at||'')<String(b.done_at||'')?1:-1);
+    return{title:t('done'),sub:fmtDay(td),lines:its.map(i=>({text:i.title,note:i.note||'',done:true})),empty:t('histEmpty')};}
+  const dl=planCur(vd);
+  if(isNextD(vd)){const its=dl?dayItemsOf(dl).filter(i=>i.status!=='bought'):[];
+    return{title:t('planT'),sub:dl?dayName(dl):t('nextTime'),lines:its.map(i=>({text:i.title,note:i.note||'',done:false})),empty:t('dayEmpty')};}
+  const lists=daysOf(vd).slice().sort((a,b)=>(b.pinned-a.pinned)||(String(a.created_at)<String(b.created_at)?-1:1));
+  const lines=[];for(const d of lists){const its=dayItemsOf(d).filter(i=>i.status!=='bought');if(!its.length)continue;lines.push({text:dayName(d),head:true});for(const i of its)lines.push({text:i.title,note:i.note||'',done:false});}
+  return{title:t('planT'),sub:fmtDay(vd),lines,empty:t('dayEmpty')};
+}
+/* Shared canvas renderer for the v55 PNG shares (items 12 + 14):
+   a clean card — title, subtitle, rows with tick boxes and notes.
+   Hand-drawn with the app colours, no libraries (offline rule). */
+async function drawListPNG(model){
+  const W=1080,pad=64,rowH=84,headH=200;
+  const rows=model.lines.length?model.lines:[{text:model.empty||'',muted:true}];
+  const H=headH+rows.length*rowH+56;
+  if(typeof CanvasRenderingContext2D==='undefined')return null; // no canvas 2d anywhere (test DOM / ancient WebView): no PNG, never a crash
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext&&cv.getContext('2d');
+  if(!g)return null;
+  g.fillStyle='#F6F9FB';g.fillRect(0,0,W,H);
+  g.fillStyle='#FFFFFF';g.fillRect(28,28,W-56,H-56);
+  g.strokeStyle='#E3EAF0';g.lineWidth=2;g.strokeRect(28,28,W-56,H-56);
+  g.fillStyle='#1E88E5';g.fillRect(28,28,W-56,10);
+  g.fillStyle='#263238';g.font='700 52px "Hiragino Sans","Noto Sans JP",sans-serif';
+  g.fillText(model.title,pad,120,W-2*pad);
+  if(model.sub){g.fillStyle='#78909C';g.font='400 34px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(model.sub,pad,168,W-2*pad)}
+  let y=headH;
+  for(const ln of rows){
+    if(ln.head){g.fillStyle='#1E88E5';g.font='700 38px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(ln.text,pad,y+52,W-2*pad)}
+    else{
+      if(!ln.muted){
+        g.strokeStyle=ln.done?'#43A047':'#B0BEC5';g.lineWidth=3;
+        g.strokeRect(pad,y+22,36,36);
+        if(ln.done){g.strokeStyle='#43A047';g.lineWidth=5;g.beginPath();g.moveTo(pad+8,y+40);g.lineTo(pad+16,y+50);g.lineTo(pad+30,y+28);g.stroke()}
+      }
+      g.fillStyle=ln.muted?'#90A4AE':(ln.done?'#78909C':'#37474F');
+      g.font='400 40px "Hiragino Sans","Noto Sans JP",sans-serif';
+      const tx=ln.muted?pad:pad+56;
+      g.fillText(ln.text,tx,y+52,W-tx-pad-(ln.note?300:0));
+      if(ln.done&&!model.noStrike){const w=g.measureText(ln.text).width;g.strokeStyle='#78909C';g.lineWidth=2;g.beginPath();g.moveTo(tx,y+38);g.lineTo(tx+Math.min(w,W-tx-pad-(ln.note?300:0)),y+38);g.stroke()} // strike = "bought" semantics only; the habit report sets noStrike (a green tick already says done)
+      if(ln.note){g.fillStyle='#90A4AE';g.font='400 30px "Hiragino Sans","Noto Sans JP",sans-serif';const nw=g.measureText(ln.note).width;g.fillText(ln.note,W-pad-Math.min(nw,280),y+52)}
+    }
+    y+=rowH;
+  }
+  return new Promise(res=>cv.toBlob?cv.toBlob(res,'image/png'):res(null));
+}
+/* Present a generated PNG: preview card + share/download (mirrors
+   the calendar export's Web-Share-with-download-fallback dialog). */
+function presentPNG(blob,model){
+  if(!blob){alert(t('notSaved'));return}
+  const url=URL.createObjectURL(blob);
+  const dlg=document.createElement('dialog');dlg.className='sheet';
+  dlg.innerHTML=`<div class="hd"><b>${esc(model.title)}</b></div><img class="shareimg" src="${url}" alt=""><div class="row" style="margin-top:12px"><button class="sec" data-x="cl">${t('cancel')}</button><button class="pri" data-x="sh">${t('shareBtn')}</button></div>`;
+  document.body.appendChild(dlg);
+  dlg.querySelector('[data-x="cl"]').onclick=()=>{dlg.close();try{URL.revokeObjectURL(url)}catch(_){}dlg.remove()};
+  dlg.querySelector('[data-x="sh"]').onclick=async()=>{
+    const file=new File([blob],'my-daily.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:model.title})}catch(_){}}
+    else{const a=document.createElement('a');a.href=url;a.download='my-daily.png';a.click()}
+  };
+  dlg.showModal();
+}
+function openSharePicker(){
+  const dlg=document.createElement('dialog');dlg.className='sheet';
+  const cur=slists.find(c=>c.id===shopList);
+  dlg.innerHTML=`<div class="hd"><b>${t('shareChoose')}</b></div><div class="poolpk">`
+    +(cur?`<button class="sec" data-k="pool">${esc(cur.icon||'🛒')} ${esc(catName(cur))} · ${t('pool')}</button>`:'')
+    +`<button class="sec" data-k="plan">${t('planT')}</button><button class="sec" data-k="bought">${t('done')}</button></div>`
+    +`<div class="row"><button class="sec" data-x="cl">${t('cancel')}</button></div>`;
+  document.body.appendChild(dlg);
+  dlg.querySelector('[data-x="cl"]').onclick=()=>{dlg.close();dlg.remove()};
+  dlg.querySelectorAll('[data-k]').forEach(btn=>{btn.onclick=async()=>{const m=shopShareModel(btn.dataset.k);dlg.close();dlg.remove();if(!m)return;const blob=await drawListPNG(m);presentPNG(blob,m)}});
+  dlg.showModal();
+}
 function shopHTML(){
   if(!shopV25)return `<div class="calhd habhd"><span></span><span class="habttl">${t('listsPage')}</span><span></span></div><div class="card"><p class="meta">${t('shopSql')}</p></div>`;
   if(shopForm)return shopFormHTML(); // v51 item 11b: the planned-item form page
+  if(shopManage)return shopManageHTML(); // v55 item 7: the list-manage page
   const td=ymd(new Date()),vd=shopDate||td;
   if(shopList&&!slists.some(c=>c.id===shopList))shopList=null;
   if(!shopList&&slists.length)shopList=slists[0].id;
   const cur=slists.find(c=>c.id===shopList);
   const dl=planCur(vd);
   if(dl&&shopDay!==dl.id)shopDay=dl.id;
-  const selIds=new Set(dayItemsOf(planCur(shopDate||td)).map(i=>i.src_id));
   const mIts=cur?litems.filter(i=>i.list_id===cur.id).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)||(a.created_at<b.created_at?-1:1)):[];
+  for(const id of[...poolSel])if(!mIts.some(i=>i.id===id))poolSel.delete(id); // v55 item 8: the selection only ever holds items of the list on screen
   // v27: master lists are picked from a dropdown — only the picked list's items show.
   // v44: the two columns are now two full-width SEGMENTED TABS shown one at
   // a time, and each side renders FLAT — no .card frame, rows run edge to
@@ -2661,13 +2835,18 @@ function shopHTML(){
   // 預定 (the date zone, in .daybox) and 已購 (the hist rows). The
   // date zone opens with the assignment control: 下次 (the sentinel-
   // dated next list) / 当天 / 指定日期 (a date input; ‹ › still browses).
-  const masterBody=
-    (slists.length?`<div class="selrow"><select data-shopsel="master" aria-label="${t('master')}">${slists.map(c=>`<option value="${c.id}"${c.id===shopList?' selected':''}>${esc(c.icon||'🛒')} ${esc(catName(c))}</option>`).join('')}</select></div>`
-      :'')
-    +(cur?`<div class="row" style="margin:0 0 4px"><button class="sec mini" data-a="sledit" data-id="${cur.id}">✎ ${t('edit')}</button><button class="sec mini" data-a="sldel" data-id="${cur.id}">${t('del')}</button></div>`
-      +(mIts.length?mIts.map(i=>swpWrap('litem',i.id,`<div class="task srow${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#43A047" data-a="stog" data-id="${i.id}"${selIds.has(i.id)?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="stog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('smemo',i.id,i.note)}</div><button class="sec mini" data-a="siedit" data-id="${i.id}" aria-label="${t('edit')}">✎</button></div>`)).join(''):`<p class="meta">${t('liEmpty')}</p>`)
+  /* v55 items 5/6/8: the list NAME bar moved OUT of the pool frame
+     (it renders above .poolbox as .poolname, in the frame's colour
+     family), the in-frame 編輯/刪除 row is GONE (list management
+     lives on the item-7 Manage page now), and a pool checkbox is a
+     plain SELECTION tick — scheduling happens through the item-8
+     bar below the frame, not on the tap itself. */
+  const masterBody=cur
+    ?(mIts.length?mIts.map(i=>swpWrap('litem',i.id,`<div class="task srow${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#43A047" data-a="stog" data-id="${i.id}"${poolSel.has(i.id)?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="stog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('smemo',i.id,i.note)}</div><button class="sec mini" data-a="siedit" data-id="${i.id}" aria-label="${t('edit')}">✎</button></div>`)).join(''):`<p class="meta">${t('liEmpty')}</p>`)
       +`<div class="tbar"><input id="si-n" type="text" maxlength="120" placeholder="${t('slPh')}"><button class="pri" data-a="siadd" data-id="${cur.id}" aria-label="${t('liAdd')}">＋</button></div>`
-    :`<p class="meta">${t('slNone')}</p>`);
+    :`<p class="meta">${t('slNone')}</p>`;
+  const poolNameBar=cur?`<div class="poolname"${cur.color?` style="--lc:${esc(cur.color)}"`:''}><select data-shopsel="master" aria-label="${t('master')}">${slists.map(c=>`<option value="${c.id}"${c.id===shopList?' selected':''}>${esc(c.icon||'🛒')} ${esc(catName(c))}</option>`).join('')}</select></div>`:'';
+  const schedBar=poolSel.size&&cur?`<div class="schedbar"><span class="sb-t">${t('schedWhen')} · ${t('selN')} ${poolSel.size}</span><span class="sb-btns"><button class="dabtn" data-a="sched" data-v="next">${t('nextTime')}</button><button class="dabtn" data-a="sched" data-v="today">${t('dToday')}</button><button class="dabtn" data-a="sched" data-v="pick">${t('pickDate')}</button></span>${schedPick?`<span class="sb-date"><input type="date" id="sched-d" value="${esc(schedDate)}" aria-label="${t('pickDate')}"><button class="pri" data-a="schedgo">${t('done')}</button></span>`:''}</div>`:'';
   // v49: the 預定 zone's dropdown holds the date's PLANNED lists only —
   // a purchased list of the same date lives in the 已購 zone.
   const dgs=daysOf(vd).filter(d=>!isBought(d));
@@ -2699,10 +2878,17 @@ function shopHTML(){
     +(dayStatV49?`<button class="pri buybtn" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:'')
     +`</div>`};
   const addRow=''; // v54 item 4: the standalone ＋ row under the date row is REMOVED (the user's red-pen edit) — new planned lists still come from pool taps / the target picker; the blocks below now sit straight under the day head
+  /* v55 item 11: pick mode entered via the chip with no date chosen
+     yet — the zone shows a choose-a-date field instead of today's
+     date, and no list blocks until a date is actually picked.
+     (Declared before `blocks`, which reads it.) */
+  const unsetPick=(shopDate===NEXT_DATE?'next':(shopPick||(shopDate&&shopDate!==td)?'pick':'today'))==='pick'&&shopPickUnset;
   // v51 item 12: the 下次 attribution shows ONE list at a time (the
   // current one, planCur) with a ‹ › pager — the other attributions
   // keep the v50 stacked blocks untouched.
-  const blocks=isNextD(vd)
+  const blocks=unsetPick
+    ?`<p class="meta">${t('pickDateHint')}</p>`
+    :isNextD(vd)
     ?(dl?blockOf(dl,true):`<p class="meta">${t('dayEmpty')}</p>`)
     :(ordered.length?ordered.map((d,ix)=>blockOf(d,ix===0)).join(''):`<p class="meta">${vd===td?t('dayEmpty'):t('dayNone')}</p>`);
   // v48 (item 3): the assignment control decides WHICH date the zone
@@ -2726,6 +2912,8 @@ function shopHTML(){
   const nextIx=dgs.findIndex(d=>dl&&d.id===dl.id);
   const dayHead=isNextD(vd)
     ?(dgs.length>1&&dl?`<div class="dhd"><button class="sec ic" data-a="dnext" data-v="-1" aria-label="‹"${nextIx<=0?' disabled':''}>‹</button><b>${esc(dayName(dl))} · ${nextIx+1}/${dgs.length}</b><button class="sec ic" data-a="dnext" data-v="1" aria-label="›"${nextIx>=dgs.length-1?' disabled':''}>›</button></div>`:'')
+    :unsetPick
+    ?`<div class="dhd"><span class="dpickwrap"><b>${t('chooseDate')}</b><input type="date" class="dpickcover" data-dpick value="" aria-label="${t('pickDate')}"></span></div>`
     :`<div class="dhd"><span class="dpickwrap"><b>${fmtDayNav(vd)}</b><input type="date" class="dpickcover" data-dpick value="${vd}" aria-label="${t('pickDate')}"></span></div>`
     +(vd!==td?`<button class="lnk" data-a="dtoday">${t('backToday')}</button>`:'');
   // v49: the 預定 zone — the date zone in its own frame (.daybox). The
@@ -2748,9 +2936,12 @@ function shopHTML(){
   // REMOVED by request; tapped items still land in the planned zone's
   // current list (planCur), exactly as before — only the bar is gone.
   const pool=`<div class="shopflat">`
+    +poolNameBar
     +`<div class="poolbox"${cur&&cur.color?` style="--lc:${esc(cur.color)}"`:''}>`
     +masterBody
-    +`</div></div>`;
+    +`</div>`
+    +schedBar
+    +`</div>`;
   // v45 (item 4): the THIRD tab — 已買. The purchase history that lived in
   // the side drawer moves here wholesale: same rows (title over a grey
   // date line, item count), same actions (tap = the read-only content
@@ -2778,18 +2969,17 @@ function shopHTML(){
   // v49: THREE segmented tabs — the lifecycle zones 備忘 ▶︎ 預定 ▶︎ 已購.
   const seg=`<div class="shopseg" role="tablist"><button class="shopsegbtn${shopTab==='memo'?' on':''}" data-a="shoptab" data-v="memo" role="tab" aria-selected="${shopTab==='memo'}">${t('tabMemo')}</button><button class="shopsegbtn${shopTab==='plan'?' on':''}" data-a="shoptab" data-v="plan" role="tab" aria-selected="${shopTab==='plan'}">${t('tabPlan')}</button><button class="shopsegbtn${shopTab==='done'?' on':''}" data-a="shoptab" data-v="done" role="tab" aria-selected="${shopTab==='done'}">${t('tabBought')}</button></div>`;
   // v41: header adopts the .calhd single row — drawer button left, centred
-  // title, and (item 11, superseding item 10's empty slot) two compact icon
-  // buttons on the right, moved up from the columns: ＋ = the master list's
-  // new-list button (data-a="sladd", same openSlist action) and 📤 = the day
-  // list share button (data-a="dshare", same shareDayList action) that used
-  // to be a wide button under the right column. The day side's own ＋
-  // (data-a="dladd", new day list) stays where it was (in the day tab, v44).
+  // title, and two compact buttons on the right, moved up from the columns.
   // v44: below the header sit the segmented tabs; only the active tab's
   // flat list renders.
   // v45: the header's left slot is now an empty spacer (no ☰ — the
-  // history drawer is the third tab now); the right slot keeps the two
-  // icon buttons (＋ new master list, share).
-  return `<div class="calhd habhd"><span></span><span class="habttl">${t('listsPage')}</span><span class="habbtns"><button class="sec ic" data-a="sladd" aria-label="${t('newList')}">＋</button><button class="sec ic" data-a="dshare" aria-label="${t('shareBtn')}">${lic('share',20)}</button></span></div><div class="shop"><div class="diasearch"><input type="search" class="diaq" id="shop-q" value="${esc(shopQ)}" placeholder="${t('shopSearchPh')}" aria-label="${t('shopSearchPh')}"></div>${seg}<div id="shop-main">${shopQ.trim()?shopSearchHTML():shopTab==='memo'?pool:shopTab==='done'?hist:list}</div></div>`;
+  // history drawer is the third tab now).
+  // v55: the right slot's ＋ (new master list) is REPLACED by the
+  // 管理 entry (item 7 — list management moved to its own page),
+  // and the share button now opens the item-12 content chooser
+  // that renders a PNG (shareDayList's text share is retired from
+  // this button; the function stays for reference).
+  return `<div class="calhd habhd"><span></span><span class="habttl">${t('listsPage')}</span><span class="habbtns"><button class="sec mgbtn" data-a="slmanage" aria-label="${t('manageLists')}">${lic('sliders',16)}<span>${t('manage')}</span></button><button class="sec ic" data-a="dshare" aria-label="${t('shareBtn')}">${lic('share',20)}</button></span></div><div class="shop"><div class="diasearch"><input type="search" class="diaq" id="shop-q" value="${esc(shopQ)}" placeholder="${t('shopSearchPh')}" aria-label="${t('shopSearchPh')}"></div>${seg}<div id="shop-main">${shopQ.trim()?shopSearchHTML():shopTab==='memo'?pool:shopTab==='done'?hist:list}</div></div>`;
 }
 // v27: today's shopping lists as a section on the To Do page — a second VIEW of
 // the same dlists/ditems arrays, never a copy into tasks. Ticking a box here
@@ -3090,7 +3280,7 @@ function diaReadEdit(el){
   if(!blocks.some(b=>/<(b|i|u)>/.test(b)))return blocks.map(b=>diaUnesc(txt(b))).join('\n\n');
   return RICH_PRE+blocks.join('\n\n');
 }
-const diaEntryBlock=(e,q)=>`<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div><div class="diapaper">${diaParas(e.body,q)}</div></div>`;
+const diaEntryBlock=(e,q)=>`<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div>${e.title?`<div class="diatitle">${esc(e.title)}</div>`:''}<div class="diapaper">${diaParas(e.body,q)}</div></div>`;
 const diaMonNav=()=>`<div class="diamon"><button class="sec ic" data-a="diamo" data-v="-1" aria-label="‹">‹</button><b>${diaMon.toLocaleString(LOC[lang],{year:'numeric',month:'long'})}</b><span><button class="sec ic" data-a="diatoday">${t('ctoday')}</button> <button class="sec ic" data-a="diamo" data-v="1" aria-label="›">›</button></span></div>`;
 function diaCalHTML(){
   const y=diaMon.getFullYear(),m=diaMon.getMonth();
@@ -3110,7 +3300,7 @@ function diaCalHTML(){
   +`<div class="diawk">${[...WK[lang]].map((c,i)=>`<span class="${i===5?'sat':i===6?'sun':''}">${c}</span>`).join('')}</div>`
   +`<div class="diagrid">${cells}</div>`
   +`<div class="diadiv"><span>${diaDiv(diaSel)}</span>${se&&se.mood?`<span class="diaface">${moodSVG(se.mood,20)}</span>`:''}</div>`
-  +(se?`<div class="diapaper">${diaParas(se.body)}</div><div class="row"><button class="sec" data-a="diadel" data-v="${diaSel}">${t('del')}</button><button class="pri" data-a="diaedit" data-v="${diaSel}">${t('edit')}</button></div>`
+  +(se?`${se.title?`<div class="diatitle">${esc(se.title)}</div>`:''}<div class="diapaper">${diaParas(se.body)}</div><div class="row"><button class="sec" data-a="diadel" data-v="${diaSel}">${t('del')}</button><button class="pri" data-a="diaedit" data-v="${diaSel}">${t('edit')}</button></div>`
       :`<p class="diaempty">${t('diaEmpty')}</p><div class="row"><button class="pri" data-a="diaedit" data-v="${diaSel}">✎ ${t('diaWrite')}</button></div>`);
 }
 function diaListHTML(){
@@ -3120,7 +3310,7 @@ function diaListHTML(){
 }
 function diaSearchHTML(){
   const q=diaQ.trim(),lq=q.toLowerCase();
-  const res=diary.filter(e=>diaPlain(e.body).toLowerCase().includes(lq)).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
+  const res=diary.filter(e=>diaPlain(e.body).toLowerCase().includes(lq)||(e.title||'').toLowerCase().includes(lq)).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
   return res.length?res.map(e=>diaEntryBlock(e,q)).join(''):`<p class="diaempty">${t('diaNoRes')}</p>`;
 }
 function diaMainHTML(){
@@ -3145,21 +3335,31 @@ function bindDiary(){
   const q=$('dia-q');if(!q)return;
   q.addEventListener('input',()=>{diaQ=q.value;const mn=$('dia-main');if(mn)mn.innerHTML=diaMainHTML()});
 }
-async function saveDiary(ds,body,mood,paper){
+async function saveDiary(ds,body,mood,paper,title){
   if(!diaryV51)return false;
   const ex=diaOf(ds),now=new Date().toISOString();
+  /* v55 item 3: the custom title rides along ONLY when the title
+     column exists (diaryTitleV55 probe). Without sql-v55 the field
+     stays fillable, the save proceeds in no-title mode, and a diary
+     save can never fail because of the title. A title on its own
+     counts as content (no silent delete / no-op). */
+  const ttl=diaryTitleV55?(String(title||'').trim()||null):null;
+  const hasContent=!!diaPlain(body).trim()||!!mood||!!ttl;
   if(ex){
-    if(!diaPlain(body).trim()&&!mood){
-      // body cleared and no mood left: the entry is gone (delete row)
+    if(!hasContent){
+      // body cleared and no mood/title left: the entry is gone (delete row)
       const{error}=await sb.from('diary_entries').delete().eq('id',ex.id);if(error){alert(error.message);return false}
       diary=diary.filter(x=>x.id!==ex.id);cacheData();return true;
     }
     const patch={body,mood,paper,updated_at:now};
+    if(diaryTitleV55)patch.title=ttl;
     const{error}=await sb.from('diary_entries').update(patch).eq('id',ex.id);if(error){alert(error.message);return false}
     Object.assign(ex,patch);cacheData();return true;
   }
-  if(!diaPlain(body).trim()&&!mood)return true; // nothing written — no row to create
-  const{data,error}=await sb.from('diary_entries').insert({entry_date:ds,body,mood,paper,updated_at:now}).select().single();
+  if(!hasContent)return true; // nothing written — no row to create
+  const ins={entry_date:ds,body,mood,paper,updated_at:now};
+  if(diaryTitleV55)ins.title=ttl;
+  const{data,error}=await sb.from('diary_entries').insert(ins).select().single();
   if(error){alert(error.message);return false}
   if(data)diary.push(data);cacheData();return true;
 }
@@ -3175,6 +3375,7 @@ function openDiaryEditor(ds){
   let mood=ex&&ex.mood||null;const paper=ex&&ex.paper||'lines'; // v54 item 2: the paper column is kept (data untouched) but no longer chosen or read — every entry renders on the one yellow ruled paper
   const dlg=$('dlg');
   dlg.innerHTML=`<div class="hd"><b>${diaDiv(ds)}</b></div>`
+  +`<label for="dia-ti">${t('title')}</label><input id="dia-ti" type="text" maxlength="60" placeholder="${t('diaTitlePh')}" value="${esc(ex&&ex.title||'')}" autocomplete="off">`
   +`<label>${t('diaMood')}</label><div class="diamoods"><button class="diamood${!mood?' on':''}" data-dmood="" aria-label="${t('diaNone')}"><span style="font-size:22px;line-height:26px">—</span><span>${t('diaNone')}</span></button>${MOODS.map(mo=>`<button class="diamood${mood===mo.id?' on':''}" data-dmood="${mo.id}" aria-label="${t('mood_'+mo.id)}">${moodSVG(mo.id,26)}<span>${t('mood_'+mo.id)}</span></button>`).join('')}</div>`
   +`<label>${t('diary')}</label><div class="diatools"><button class="diatool" data-dfmt="bold" aria-label="Bold"><b>B</b></button><button class="diatool" data-dfmt="italic" aria-label="Italic"><i>I</i></button><button class="diatool" data-dfmt="underline" aria-label="Underline"><u>U</u></button><button class="diatool" data-dfmt="clear">${t('diaClear')}</button></div><div id="dia-b" class="diapaper diaedit" contenteditable="true" data-ph="${t('diaPh')}">${diaEditHTML(ex?ex.body||'':'')}</div>`
   +`<div class="row">${ex?`<button class="sec" id="dia-del">${t('del')}</button>`:''}<button class="sec" id="dia-x">${t('cancel')}</button><button class="pri" id="dia-s">${t('save')}</button></div>`;
@@ -3187,13 +3388,15 @@ function openDiaryEditor(ds){
   $('dia-x').onclick=()=>dlg.close();
   $('dia-s').onclick=async()=>{
     const body=diaReadEdit($('dia-b'));
-    if(await saveDiary(ds,body,mood,paper)){dlg.close();diaSel=ds;const d=new Date(ds+'T12:00:00');diaMon=new Date(d.getFullYear(),d.getMonth(),1);diaQ='';render()}
+    const title=($('dia-ti')&&$('dia-ti').value||'').trim();
+    if(await saveDiary(ds,body,mood,paper,title)){dlg.close();diaSel=ds;const d=new Date(ds+'T12:00:00');diaMon=new Date(d.getFullYear(),d.getMonth(),1);diaQ='';render()}
   };
   if(!dlg.open)dlg.showModal();
 }
 
-const notifCard=()=>{const sup='Notification'in window,st=sup?Notification.permission:'na';return `<div class="card"><b>${lic('bell',16)} ${t('notifT')}</b><p class="meta">${t('notifHint')}</p>${st==='granted'?`<p class="meta">${t('notifOk')}</p>`:st==='denied'||!sup?`<p class="meta">${t('notifNo')}</p>`:''}</div>`};
-const setHTML=()=>setHTML0()+notifCard();
+/* v55 item 13: the 行程提醒通知 explainer card is GONE from Settings
+   (the 通知未開 status button in setHTML0 stays). */
+const setHTML=()=>setHTML0();
 function pageTitle(){
   if(tab==='todo')return ''; // v41: the todo page carries its title in the new .calhd header row (like habit/cal)
   if(tab==='habit'){if(hview){const hx=habits.find(x=>x.id===hview);if(hx)return esc((hx.icon||'')+' '+hx.name)}return ''} // v39: list view carries its title in the new calendar-style header row
@@ -3208,7 +3411,7 @@ function pageTitle(){
 }
 let _cacheAt=0;
 function appView(){
-  if(HIDDEN_TABS.includes(tab))tab='todo'; // v44: never render a hidden page
+  if(HIDDEN_TABS.includes(tab)||!tabVisible(tab))tab=tabVisible('todo')?'todo':(TABKEYS.find(tabVisible)||'set'); // v44: never render a hidden page (fin/study land on todo, the v44 contract); v55 item 16: same for user-hidden pages — todo when visible, else the first visible page, never a blank screen
   let body;
   if(tab==='set')body=setHTML();
   else if(tab==='habit')body=hview?habitDetail(hview):habitHTML();
@@ -3228,6 +3431,7 @@ function appView(){
   if(tab==='set')bind();
   if(tab==='diary')bindDiary();
   if(tab==='lists')bindShopQ();
+  checkHabitCeleb(); // v55 item 14: fire the daily-report PNG the moment today's habits are all complete
 }
 const srtIdeas=(a,b)=>((a.sort_order??1e9)-(b.sort_order??1e9))||(a.created_at<b.created_at?-1:1);
 async function moveNode(id,dir){const x=ideas.find(i=>i.id===id);if(!x)return;const sibs=ideas.filter(z=>(z.parent_id||null)===(x.parent_id||null)&&(z.map_id||null)===(x.map_id||null)).sort(srtIdeas);const ix=sibs.findIndex(z=>z.id===id),jx=ix+dir;if(jx<0||jx>=sibs.length)return;const tmp=sibs[ix];sibs[ix]=sibs[jx];sibs[jx]=tmp;sibs.forEach((z,i2)=>z.sort_order=(i2+1)*10);for(const z of sibs){const{error}=await sb.from('ideas').update({sort_order:z.sort_order}).eq('id',z.id);if(error)return alert(error.message)}$('dlg').close();render()}
@@ -3247,6 +3451,37 @@ const PRESETS=()=>[{name:t('pwater'),icon:'💧',color:'#4A7FB5',goal:8,unit:t('
 const hSched=(h,dt)=>{const d=dt instanceof Date?dt:new Date(dt+'T12:00:00');if(h.start_date&&ymd(d)<h.start_date)return false;if(!h.days)return true;return h.days.split(',').map(Number).includes(((d.getDay()+6)%7)+1)};
 const ringPct=(p,c)=>`<svg viewBox="0 0 40 40" class="rsvg"><circle cx="20" cy="20" r="16" class="rb"/><circle cx="20" cy="20" r="16" class="rf" pathLength="100" style="stroke:${c}" stroke-dasharray="${Math.max(0,Math.min(100,Math.round(p*100)))} 100"/></svg>`;
 const METRICS=['none','steps','sleep','exercise','water','mindful'];
+/* ===== v55 items 14/15: habit report forms + the daily report.
+   repFormOf: the habit's chosen form ('count' | 'week' | 'streak').
+   Existing habits carry no report_form until edited — the derived
+   default mirrors their current presentation: a goal habit reads
+   as a count, a goalless habit as its streak. Before sql-v55 the
+   column does not exist, so a chosen form is kept in memory for
+   the session only (habRepV55 gate, same pattern as the diary
+   title). ===== */
+const repFormOf=h=>(h.report_form==='count'||h.report_form==='week'||h.report_form==='streak')?h.report_form:(h.goal!=null?'count':'streak');
+const hStreakOf=h=>{let n=0,d=new Date(),g=0;const ok=dt=>hAmtOf(h,ymd(dt))>=(h.goal||1);if(hSched(h,d)&&!ok(d))d.setDate(d.getDate()-1);while(g++<370){if(hSched(h,d)){if(ok(d))n++;else break}d.setDate(d.getDate()-1)}return n};
+function habitRepText(h){
+  const td=ymd(new Date()),f=repFormOf(h);
+  if(f==='week'){const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});const x=wk.filter(d=>hSched(h,d)&&hAmtOf(h,ymd(d))>=(h.goal||1)).length;return `${x}/7`}
+  if(f==='streak'){const total=new Set(hlogs.filter(l=>l.habit_id===h.id).map(l=>l.log_date)).size;return `${hStreakOf(h)}${t('days')} · ${t('repTotal')} ${total}`}
+  const a=hAmtOf(h,td);return h.goal?`${a}/${h.goal}${h.unit?' '+h.unit:''}`:`${a}`;
+}
+const habitReportModel=()=>{const td=ymd(new Date());return{title:t('habitReport'),sub:fmtDay(td),noStrike:true,lines:habits.filter(h=>!h.archived&&hSched(h,new Date())).map(h=>({text:`${h.icon||''} ${h.name} — ${habitRepText(h)}`,done:hAmtOf(h,td)>=(h.goal||1)})),empty:t('habitEmpty')}};
+/* Item 14: the moment every habit scheduled for today is complete,
+   generate the daily-report PNG and present its share card. The
+   tri-state keeps it to once per completion: null = first sight
+   (baseline, never fires), false -> true fires, true -> false
+   re-arms. iOS Web cannot auto-send without a tap, so generating
+   + presenting the card IS the delivery. */
+let _habCeleb=null;
+async function checkHabitCeleb(){
+  const td=ymd(new Date()),act=habits.filter(h=>!h.archived&&hSched(h,new Date()));
+  const all=act.length>0&&act.every(h=>hAmtOf(h,td)>=(h.goal||1));
+  if(_habCeleb===null){_habCeleb=all;return}
+  if(all&&!_habCeleb){_habCeleb=true;const m=habitReportModel();const blob=await drawListPNG(m);if(blob)presentPNG(blob,m);return}
+  _habCeleb=all;
+}
 function habitHTML(){
   const today=ymd(new Date()),act=habits.filter(h=>!h.archived);
   const amt=(h,d)=>hAmtOf(h,d),done=h=>amt(h,today)>=(h.goal||1);
@@ -3331,6 +3566,7 @@ function openHabit(id){
 <label>${t('freq')}</label><div class="dchips">${[1,2,3,4,5,6,7].map(d=>`<button type="button" class="dchip" data-dc="${d}"><span class="dwl">${WK[lang][d-1]}</span><span class="dwb"><span class="dwc">✓</span></span></button>`).join('')}</div>
 <div class="frow"><span>${t('startd')}</span><input type="date" id="h-sd" style="width:auto;margin:0" value="${x.start_date||ymd(new Date())}"></div>
 <div class="frow"><span>${t('slot')}</span><select id="h-sl">${['any','am','pm','night'].map(k=>`<option value="${k}"${(x.slot||'any')===k?' selected':''}>${t('slot_'+k)}</option>`).join('')}</select></div>
+<div class="frow"><span>${t('repForm')}</span><select id="h-rf" style="margin:0">${[['count','repCount'],['week','repWeek'],['streak','repStreak']].map(([v,k])=>`<option value="${v}"${repFormOf(x)===v?' selected':''}>${t(k)}</option>`).join('')}</select></div>
 ${habList?`<div class="frow"><span>🗂 ${t('hList')}</span><select id="h-li"><option value="">${t('all')}</option>${hlists.map(c=>`<option value="${c.id}"${x.list_id===c.id?' selected':''}>${esc((c.icon||'')+' '+catName(c))}</option>`).join('')}</select></div>`:''}
 <div class="frow"><span>⏱ ${t('hTimer')}</span><input type="checkbox" id="h-tm" class="sw"${x.timer_min?' checked':''} aria-label="${t('hTimer')}"></div>
 <div class="frow" id="h-tmrow"><span>${t('hTimerMin')}</span><input id="h-tmv" type="number" min="1" max="999" style="width:90px;margin:0" value="${x.timer_min||25}" aria-label="${t('hTimerMin')}"></div>
@@ -3354,8 +3590,14 @@ ${habV21?'':`<p class="meta">${t('hTimerSql')}</p>`}
     const v={name,icon:$('h-i').value.trim()||null,color:$('h-c').value,goal:gAmt&&$('h-g').value!==''?+$('h-g').value:null,unit:gAmt?($('h-u').value.trim()||null):null,target_days:tdSel.value==='c'?(tdInp.value?+tdInp.value:null):(tdSel.value===''?null:+tdSel.value),slot:$('h-sl').value,days:selDays.slice().sort((a,b)=>a-b).join(','),start_date:$('h-sd').value||null};
     if(habV21)v.timer_min=$('h-tm').checked?Math.min(999,Math.max(1,Math.floor(+$('h-tmv').value)||25)):null;
     if(habList)v.list_id=$('h-li').value||null;
-    if(id){const{error}=await sb.from('habits').update(v).eq('id',id);if(error)return alert(error.message);Object.assign(x,v)}
-    else{const{data,error}=await sb.from('habits').insert(v).select().single();if(error)return alert(error.message);habits.push(data)}
+    /* v55 item 15: the report form is written ONLY when the column
+       exists (habRepV55). Without sql-v55 the choice is applied to
+       the in-memory habit after the save, so the daily report uses
+       it for this session and nothing ever fails. */
+    const rf=$('h-rf')?$('h-rf').value:'count';
+    if(habRepV55)v.report_form=rf;
+    if(id){const{error}=await sb.from('habits').update(v).eq('id',id);if(error)return alert(error.message);Object.assign(x,v);if(!habRepV55)x.report_form=rf}
+    else{const{data,error}=await sb.from('habits').insert(v).select().single();if(error)return alert(error.message);if(data&&!habRepV55)data.report_form=rf;habits.push(data)}
     dlg.close();render();
   };
   if($('h-d'))$('h-d').onclick=async()=>{if(!confirm(t('confirmDel')))return;const{error}=await sb.from('habits').delete().eq('id',id);if(error)return alert(error.message);habits=habits.filter(h=>h.id!==id);hlogs=hlogs.filter(l=>l.habit_id!==id);dlg.close();render()};
@@ -3686,8 +3928,8 @@ $('app').addEventListener('click',async e=>{
   else if(a==='hnav'){hlistView=b.dataset.v;dr=false;render()}
   else if(a==='nlh'){dr=false;render();openList('habit')}
   else if(a==='set'){tab='set';dr=false;drEdit=false;render()}
-  else if(a==='tab'){tab=b.dataset.v;dr=false;drEdit=false;if(tab==='lists'){shopDate=null;shopPick=false}if(tab==='todo')shopSecOpen=false;render()}
-  else if(a==='shoptab'){shopTab=b.dataset.v;shopQ='';shopHi=null;shopForm=null;render()}
+  else if(a==='tab'){tab=b.dataset.v;dr=false;drEdit=false;poolSel.clear();schedPick=false;shopManage=false;if(tab==='lists'){shopDate=null;shopPick=false;shopPickUnset=false}if(tab==='todo')shopSecOpen=false;render()}
+  else if(a==='shoptab'){shopTab=b.dataset.v;shopQ='';shopHi=null;shopForm=null;poolSel.clear();schedPick=false;shopManage=false;render()}
   else if(a==='dnext'){const g=daysOf(NEXT_DATE).filter(d=>!isBought(d));const cur=planCur(NEXT_DATE);let ix=g.findIndex(d=>cur&&d.id===cur.id);ix=Math.min(g.length-1,Math.max(0,ix+ +b.dataset.v));if(g[ix]){shopDay=g[ix].id;shopHi=null;render()}}
   else if(a==='diadd'){shopForm={listId:b.dataset.id,itemId:null,catId:shopList};render()}
   else if(a==='diedit'){const it=ditems.find(x=>x.id===id);if(it){const mi=it.src_id?litems.find(x=>x.id===it.src_id):null;shopForm={listId:it.day_list_id,itemId:it.id,catId:mi?mi.list_id:shopList};render()}}
@@ -3752,12 +3994,18 @@ $('app').addEventListener('click',async e=>{
   // v51 item 13: dpickopen is GONE — the date input itself covers the
   // row (see .dpickcover), so taps land on it directly; its change
   // event is handled by the global change listener (data-dpick).
-  else if(a==='dassign'){shopHi=null;const v=b.dataset.v;if(v==='next'){shopDate=NEXT_DATE;shopPick=false}else if(v==='today'){shopDate=null;shopPick=false}else{shopPick=true;if(!shopDate||shopDate===NEXT_DATE)shopDate=ymd(new Date())}render()}
+  else if(a==='dassign'){shopHi=null;const v=b.dataset.v;if(v==='next'){shopDate=NEXT_DATE;shopPick=false;shopPickUnset=false}else if(v==='today'){shopDate=null;shopPick=false;shopPickUnset=false}else{shopPick=true;/* v55 item 11: pick mode never pre-fills today — until a date is chosen the zone shows the choose-a-date field (shopDate stays at today's fallback purely as state) */if(!shopDate||shopDate===NEXT_DATE){shopDate=ymd(new Date());shopPickUnset=true}}render()}
   else if(a==='sladd')openSlist()
   else if(a==='sledit')openSlist(id)
   else if(a==='sldel')await delSlist(id)
   else if(a==='siadd'){const inp=$('si-n'),tx=inp?inp.value.trim():'';if(tx){const v={list_id:id,title:tx,sort_order:litems.filter(i=>i.list_id===id).length};const{data,error}=await sb.from('list_items').insert(v).select().single();if(error)alert(error.message);else{litems.push(data);render()}}}
-  else if(a==='stog'){const it=litems.find(x=>x.id===id);if(it)await toggleShopItem(it)}
+  else if(a==='stog'){/* v55 item 8: a pool tick is now a plain SELECTION (the schedule bar below does the assigning); it no longer opens the day picker */
+    if(litems.some(x=>x.id===id)){if(poolSel.has(id))poolSel.delete(id);else poolSel.add(id);render()}}
+  else if(a==='sched'){const v=b.dataset.v;if(v==='pick'){schedPick=true;schedDate='';render()}else{await doSched(v==='next'?NEXT_DATE:ymd(new Date()))}}
+  else if(a==='schedgo'){const inp=$('sched-d');if(inp&&inp.value)await doSched(inp.value);else alert(t('chooseDate'))}
+  else if(a==='slmanage'){shopManage=true;render()}
+  else if(a==='smback'){shopManage=false;render()}
+  else if(a==='sldelm')delSlist(id)
   else if(a==='siedit')openItemEdit('litem',id);
   else if(a==='dladd')openDayList();
   else if(a==='dledit')openDayEditor(id);
@@ -3767,7 +4015,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='dmemo')openMemo('ditem',id)
   else if(a==='dday'){if(shopDate===NEXT_DATE)return;shopHi=null;const p=(shopDate||ymd(new Date())).split('-').map(Number);const s=ymd(new Date(p[0],p[1]-1,p[2]+ +b.dataset.v));shopDate=s;shopPick=s!==ymd(new Date());render()}
   else if(a==='dtoday'){shopDate=null;shopPick=false;render()}
-  else if(a==='dshare')await shareDayList()
+  else if(a==='dshare')openSharePicker() // v55 item 12: choose the content first, then render a PNG (the v49 text share stays on the day editor's own button)
   else if(a==='share')openShare()
   else if(a==='focus')openFocus()
   else if(a==='nplan')openPlan()
@@ -3848,7 +4096,7 @@ async function delCategory(id){
 }
 $('app').addEventListener('change',e=>{catFieldSave(e.target)});
 $('app').addEventListener('change',e=>{if(e.target.id==='bgf')upBg(e.target.files[0])});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;poolSel.clear();schedPick=false;render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;shopPickUnset=false;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
 // v42: plans keyword search filters as you type — only the list container
 // re-renders, so the input keeps focus and caret while typing.
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pq'){pQ=e.target.value;const pl=document.getElementById('plist');if(pl)pl.innerHTML=planListHTML([...plans].sort((a,b)=>String(a.start_at||'9999').localeCompare(String(b.start_at||'9999'))||String(a.created_at).localeCompare(String(b.created_at))))}});
