@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="app-icon-180.png">
 <title>My Daily</title>
 <style>
 :root{--ac:#1E88E5;--bg:#F6F9FB;--ink:#22303C;--mut:#8494A3;--card:#FFFFFF;--ln:#E1E8EE;--on:#FFFFFF;--ac2:#64B5F6;--fd:-apple-system,"Hiragino Sans","PingFang TC","Noto Sans TC","Noto Sans JP",sans-serif;--fs1:20px;--fs2:13px;--fs3:15px;--fs4:13px;--fs5:12px;--r-xl:16px;--r-md:12px;--r-sm:10px;--r-xs:8px;--bw:1px;--sat:#4A7FB5;--sun:#D0483E;--grn:#43A047;--del:#C0392B;--sp-card:18px;--sp-gap:16px;--sp1:2px;--sp2:4px;--sp3:8px;--sp4:12px;--sp5:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -644,7 +644,10 @@ dialog .dassign{margin:var(--sp3) 0}
    the selected day's entry below; a list view with date dividers;
    keyword search with <mark> highlights; per-entry paper (white /
    lined / dark). Mood faces are the app's own simple SVG blobs. */
-.diaswitch{margin-bottom:var(--sp3)}
+/* v54 item 9: the diary view switch lives in the title row now (a
+   .dmwrap of .sec.ic icon buttons, like the To Do page toggle); its
+   selected fill is the diary rose, not the global accent. */
+.dmwrap.diaswitch .sec.ic.on{background:#E5537A;border-color:#E5537A;color:#fff}
 .diasearch{margin-bottom:var(--sp4)}
 input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid var(--ln);border-radius:10px;background:#F4F7FA;color:var(--ink)}
 .diamon{display:flex;align-items:center;justify-content:space-between;gap:var(--sp3);margin-bottom:var(--sp3)}
@@ -663,23 +666,30 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .diadiv{display:flex;align-items:center;gap:var(--sp3);margin:var(--sp4) 0 var(--sp3);color:var(--mut);font-size:var(--fs4)}
 .diadiv::before{content:'';flex:1;border-top:1px solid var(--ln)}
 .diadiv .diaface{display:flex;line-height:0;flex:none}
-.diapaper{border:1px solid var(--ln);border-radius:var(--r-md);padding:14px 16px;overflow-wrap:anywhere}
-.diapaper p{margin:0 0 10px}.diapaper p:last-child{margin-bottom:0}
-.paper-white{background:#fff;color:var(--ink)}
-.paper-lines{background-color:#FBF5E3;background-image:repeating-linear-gradient(rgba(0,0,0,0) 0 27px,rgba(133,110,60,.28) 27px 28px);color:#4A4033;line-height:28px}
-.paper-dark{background:#2C3644;border-color:#2C3644;color:#E9EFF5}
+/* ===== v54 items 1/2: ONE diary paper — yellow ruled — in the
+   viewer, the list and the editor alike (the paper picker is
+   gone; stored paper values are simply no longer read). The text
+   sits ON the lines: the line-height IS the rule spacing (28px),
+   padding-top is exactly one tile (28px) so the first line box
+   starts on a tile boundary, and inside each 28px tile the rule
+   is drawn at the text baseline (19-20px in), so every line's
+   baseline rests on a rule. Paragraph gaps are one whole tile
+   (28px) — a rhythm-breaking margin would knock later lines off
+   the rules. ===== */
+.diapaper{border:1px solid #E7DCC0;border-radius:var(--r-md);padding:28px 16px 12px;overflow-wrap:anywhere;background-color:#FBF5E3;background-image:repeating-linear-gradient(rgba(0,0,0,0) 0 19px,rgba(133,110,60,.30) 19px 20px,rgba(0,0,0,0) 20px 28px);color:#4A4033;line-height:28px;font-size:16px}
+.diapaper p{margin:0 0 28px}.diapaper p:last-child{margin-bottom:0}
 .diapaper mark{background:#FFE58A;color:inherit;padding:0 1px;border-radius:2px}
-.paper-dark mark{background:#8A6D1F;color:#FFF3C4}
+/* v54 item 3: the editor IS the paper (the ruled background shows
+   while typing, not only after saving) plus a small format bar. */
+.diaedit{min-height:252px;outline:none;caret-color:#8A6D3B}
+.diaedit:empty::before{content:attr(data-ph);color:#A08C5F;pointer-events:none}
+.diatools{display:flex;gap:8px;margin:4px 0 8px}
+.diatool{flex:0 0 auto;min-width:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:var(--r-sm);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.diatool:active{background:color-mix(in srgb,var(--ac) 14%,transparent)}
 .diaent{cursor:pointer}
 .diamoods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 8px}
 .diamood{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:1px solid var(--ln);border-radius:var(--r-sm);background:var(--card);color:var(--mut);font-size:11px;cursor:pointer;text-align:center;overflow-wrap:anywhere}
 .diamood.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ink)}
-.diapapers{display:flex;gap:8px;margin:4px 0 8px}
-.diapaperbtn{flex:1;min-width:0;padding:10px 4px;border:1px solid var(--ln);border-radius:var(--r-sm);font-size:var(--fs4);cursor:pointer;text-align:center}
-.diapaperbtn.on{outline:2px solid var(--ac);outline-offset:1px}
-.diapaperbtn.pw{background:#fff;color:var(--ink)}
-.diapaperbtn.pl{background:#FBF5E3;color:#4A4033}
-.diapaperbtn.pd{background:#2C3644;color:#E9EFF5}
 .diaempty{color:var(--mut);font-size:var(--fs4);text-align:center;padding:18px 0}
 /* ===== v51 item 9: boot splash — a row of little trees (same family
    as the app icon, drawn for this screen). Pure CSS/SVG: the trees
@@ -695,6 +705,16 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
 .spstar{position:absolute;animation:spTw 1.9s ease-in-out infinite;pointer-events:none}
 @keyframes spTw{0%,100%{opacity:.2}50%{opacity:1}}
 .spcap{color:#8A7B63;font-size:13px;margin:0}
+/* ===== v54 items 5/6: ONE face for every tree (logo + splash row +
+   the auth clone of it): dot eyes, a small smile, pink cheeks — the
+   gentle peanut look. The eyes BLINK (a brief scaleY squash on the
+   eye group, phases staggered per tree via inline duration/delay)
+   and the mouth widens a touch now and then. transform-box:fill-box
+   makes the SVG groups scale around their own centre. ===== */
+.teyes{transform-box:fill-box;transform-origin:50% 50%;animation:tBlink 4.6s ease-in-out infinite}
+@keyframes tBlink{0%,90%,100%{transform:scaleY(1)}93.5%{transform:scaleY(.08)}97%{transform:scaleY(1)}}
+.tmouth{transform-box:fill-box;transform-origin:50% 50%;animation:tMouth 7.3s ease-in-out infinite}
+@keyframes tMouth{0%,86%,100%{transform:scale(1)}90%,94%{transform:scale(1.22,1.35)}}
 /* ===== v52 items 1/2/4/5: shared auth header — transparent tree
    logo, the trilingual tagline and the same six swaying trees as
    the splash. ONE persistent element above #app, shared by the
@@ -703,10 +723,20 @@ input[type=search].diaq{width:100%;padding:12px;font-size:16px;border:1px solid 
    just keeps running). ===== */
 #authhead{padding:20px 12px 0;text-align:center}
 #authhead .ahlogo svg{display:block;margin:0 auto}
-.sutag{margin:10px auto 2px;min-height:30px;display:flex;align-items:center;justify-content:center;padding:0 6px}
-.sutag span{font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:800;font-size:clamp(16px,4.9vw,19px);letter-spacing:.04em;color:#5FA84F;white-space:nowrap;transition:opacity .35s ease}
-.sutag span.fade{opacity:0}
 #authhead .sprow{margin-top:2px}
+/* ===== v54 item 7: the tagline is no longer a standalone line of
+   text (its crossfade overlapped two sentences mid-switch on the
+   user's phone). Instead a TREE says it: a speech bubble pops in
+   above one tree at a time — whole bubble in, hold, whole bubble
+   out — so two sentences can never overlap. The stage reserves the
+   bubble's height (padding-top) so the layout never jumps, and the
+   bubble lives inside that reserved band, never over the form. The
+   tail x (--tx, set from JS by measuring the speaking tree) points
+   at the tree that is talking. ===== */
+.ahstage{position:relative;padding-top:58px;margin-top:8px}
+.ahbubble{position:absolute;top:0;left:50%;max-width:88%;background:#fff;border:1.5px solid #F0E4C3;border-radius:16px;padding:8px 14px;font-family:"Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic UI","Hiragino Sans",var(--fd);font-weight:700;font-size:15px;letter-spacing:.03em;color:#55803F;white-space:nowrap;box-shadow:0 3px 10px rgba(133,110,60,.16);opacity:0;transform:translate(-50%,8px) scale(.55);transform-origin:var(--tx,50%) 100%;transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .18s ease;pointer-events:none;z-index:2}
+.ahbubble.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.ahbubble::after{content:'';position:absolute;top:100%;left:var(--tx,50%);transform:translateX(-50%);border:7px solid transparent;border-top:9px solid #fff;border-bottom:0}
 /* ===== v53 items 1-3: the auth screens drop the "My Daily" h1
    (the header is logo + tagline + trees, then the card), sit on the
    splash's own pale yellow — #FAF5E9, the exact value #splash uses
@@ -723,7 +753,7 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .authlnk{display:block;margin:12px auto 2px;background:none;border:0;padding:4px 8px;color:var(--ac);font-size:14px;cursor:pointer;text-decoration:underline;font-family:var(--fd)}
 .msg.err{color:#C62828}
 .msg.ok{color:#2E7D32}
-@media (prefers-reduced-motion:reduce){.sptree,.spwrap,.spstar,.acloud{animation:none}#splash{transition:none}.acloud.c1{transform:translateX(4vw)}.acloud.c2{transform:translateX(46vw)}.acloud.c3{transform:translateX(74vw)}.acloud.c4{transform:translateX(26vw)}}
+@media (prefers-reduced-motion:reduce){.sptree,.spwrap,.spstar,.acloud,.teyes,.tmouth{animation:none}.ahbubble{transition:none}#splash{transition:none}.acloud.c1{transform:translateX(4vw)}.acloud.c2{transform:translateX(46vw)}.acloud.c3{transform:translateX(74vw)}.acloud.c4{transform:translateX(26vw)}}
 /* the six trees total ~438px — scale the row down on narrow screens
    so no tree is ever clipped at the edges */
 @media (max-width:500px){.sprow{transform:scale(.78)}}
@@ -736,7 +766,7 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .dpickcover{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 /* v51 item 14: search-jump highlight for a shopping row */
 .task.hi{background:#FFF0B3;border-radius:12px;box-shadow:0 0 0 2px #F2C94C}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><path d="M33 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M41 65a10 8 0 0 0 18 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/><circle cx="50" cy="68" r="4.6" stroke="#6B5320" stroke-width="3.2" fill="none"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 64h16a8 8 0 0 1-16 0z" fill="#2F4A24"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="31" cy="64" r="5" fill="#EF7D9B" opacity=".7"/><circle cx="69" cy="64" r="5" fill="#EF7D9B" opacity=".7"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><path d="M33 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M53 52q7-6 14 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M43 68h14" stroke="#6E3527" stroke-width="3.4" stroke-linecap="round"/></svg></span></div><p class="spcap">Loading… (v53)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v53)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v54)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v54)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -890,9 +920,9 @@ Object.assign(T.en,{pSearchPh:'Search plans…',pFilter:'Filter',pClearF:'Clear 
 Object.assign(T.zh,{pImg:'圖片',pImgAdd:'上傳圖片',pImgDel:'刪除圖片',pImgHint:'選圖後會自動壓縮（約 300KB 以內）再儲存。',notifOn:'通知已開 ✓',notifOff:'通知未開'});
 Object.assign(T.ja,{pImg:'画像',pImgAdd:'画像を追加',pImgDel:'画像を削除',pImgHint:'選んだ画像は自動で圧縮（約300KB以内）して保存します。',notifOn:'通知オン ✓',notifOff:'通知オフ'});
 Object.assign(T.en,{pImg:'Image',pImgAdd:'Add image',pImgDel:'Remove image',pImgHint:'Picked images are auto-compressed (about 300KB max) before saving.',notifOn:'On ✓',notifOff:'Off'});
-Object.assign(T.zh,{diary:'日記',diarySql:'日記的資料表還沒建立，請先在 Supabase 執行 sql-v51.sql。',diaMonth:'月曆',diaList:'列表',diaSearchPh:'搜尋日記…',diaEmpty:'這一天還沒有日記。',diaWrite:'寫日記',diaMood:'心情',diaPaper:'背景紙',diaNone:'無',diaPh:'今天過得怎樣？…',diaNoRes:'找不到相關的日記。',paper_white:'純白',paper_lines:'橫線紙',paper_dark:'深色',mood_happy:'開心',mood_laugh:'大笑',mood_calm:'平靜',mood_love:'心心',mood_tired:'攰',mood_sleep:'瞓覺',mood_cry:'喊',mood_angry:'嬲',mood_surprise:'驚訝',mood_meh:'無奈',mood_sick:'唔舒服',mood_normal:'一般'});
-Object.assign(T.ja,{diary:'日記',diarySql:'日記のテーブルが未作成です。先にSupabaseで sql-v51.sql を実行してください。',diaMonth:'カレンダー',diaList:'一覧',diaSearchPh:'日記を検索…',diaEmpty:'この日の日記はまだありません。',diaWrite:'日記を書く',diaMood:'気分',diaPaper:'背景',diaNone:'なし',diaPh:'今日はどんな一日でしたか？…',diaNoRes:'見つかりませんでした。',paper_white:'ホワイト',paper_lines:'罫線ノート',paper_dark:'ダーク',mood_happy:'うれしい',mood_laugh:'大笑い',mood_calm:'穏やか',mood_love:'ときめき',mood_tired:'疲れた',mood_sleep:'眠い',mood_cry:'泣きたい',mood_angry:'怒り',mood_surprise:'びっくり',mood_meh:'もやもや',mood_sick:'不調',mood_normal:'普通'});
-Object.assign(T.en,{diary:'Diary',diarySql:'The diary table is missing. Run sql-v51.sql in Supabase first.',diaMonth:'Calendar',diaList:'List',diaSearchPh:'Search diary…',diaEmpty:'No diary entry for this day yet.',diaWrite:'Write',diaMood:'Mood',diaPaper:'Paper',diaNone:'None',diaPh:'How was your day?…',diaNoRes:'No matching entries.',paper_white:'White',paper_lines:'Lined',paper_dark:'Dark',mood_happy:'Happy',mood_laugh:'Laughing',mood_calm:'Calm',mood_love:'Loved',mood_tired:'Tired',mood_sleep:'Sleepy',mood_cry:'Sad',mood_angry:'Angry',mood_surprise:'Surprised',mood_meh:'Meh',mood_sick:'Unwell',mood_normal:'Normal'});
+Object.assign(T.zh,{diary:'日記',diarySql:'日記的資料表還沒建立，請先在 Supabase 執行 sql-v51.sql。',diaMonth:'月曆',diaList:'列表',diaSearchPh:'搜尋日記…',diaEmpty:'這一天還沒有日記。',diaWrite:'寫日記',diaMood:'心情',diaPaper:'背景紙',diaNone:'無',diaPh:'今天過得怎樣？…',diaClear:'清除格式',diaNoRes:'找不到相關的日記。',paper_white:'純白',paper_lines:'橫線紙',paper_dark:'深色',mood_happy:'開心',mood_laugh:'大笑',mood_calm:'平靜',mood_love:'心心',mood_tired:'攰',mood_sleep:'瞓覺',mood_cry:'喊',mood_angry:'嬲',mood_surprise:'驚訝',mood_meh:'無奈',mood_sick:'唔舒服',mood_normal:'一般'});
+Object.assign(T.ja,{diary:'日記',diarySql:'日記のテーブルが未作成です。先にSupabaseで sql-v51.sql を実行してください。',diaMonth:'カレンダー',diaList:'一覧',diaSearchPh:'日記を検索…',diaEmpty:'この日の日記はまだありません。',diaWrite:'日記を書く',diaMood:'気分',diaPaper:'背景',diaNone:'なし',diaPh:'今日はどんな一日でしたか？…',diaClear:'書式クリア',diaNoRes:'見つかりませんでした。',paper_white:'ホワイト',paper_lines:'罫線ノート',paper_dark:'ダーク',mood_happy:'うれしい',mood_laugh:'大笑い',mood_calm:'穏やか',mood_love:'ときめき',mood_tired:'疲れた',mood_sleep:'眠い',mood_cry:'泣きたい',mood_angry:'怒り',mood_surprise:'びっくり',mood_meh:'もやもや',mood_sick:'不調',mood_normal:'普通'});
+Object.assign(T.en,{diary:'Diary',diarySql:'The diary table is missing. Run sql-v51.sql in Supabase first.',diaMonth:'Calendar',diaList:'List',diaSearchPh:'Search diary…',diaEmpty:'No diary entry for this day yet.',diaWrite:'Write',diaMood:'Mood',diaPaper:'Paper',diaNone:'None',diaPh:'How was your day?…',diaClear:'Clear',diaNoRes:'No matching entries.',paper_white:'White',paper_lines:'Lined',paper_dark:'Dark',mood_happy:'Happy',mood_laugh:'Laughing',mood_calm:'Calm',mood_love:'Loved',mood_tired:'Tired',mood_sleep:'Sleepy',mood_cry:'Sad',mood_angry:'Angry',mood_surprise:'Surprised',mood_meh:'Meh',mood_sick:'Unwell',mood_normal:'Normal'});
 Object.assign(T.zh,{pw2:'確認密碼',backLogin:'返回登入',errEmail:'電郵格式唔正確。',errPwShort:'密碼太短，最少 6 個字元。',errPwMatch:'兩次輸入的密碼唔一致。',errTaken:'這個電郵已經註冊咗，請直接登入。',errNet:'網絡連接失敗，請檢查網絡後再試。'});
 Object.assign(T.ja,{pw2:'パスワード（確認）',backLogin:'ログインに戻る',errEmail:'メールアドレスの形式が正しくありません。',errPwShort:'パスワードが短すぎます（6文字以上）。',errPwMatch:'パスワードが一致しません。',errTaken:'このメールは登録済みです。ログインしてください。',errNet:'ネットワークエラーです。接続を確認して再試行してください。'});
 Object.assign(T.en,{pw2:'Confirm password',backLogin:'Back to log in',errEmail:'That email address looks invalid.',errPwShort:'Password is too short (6+ characters).',errPwMatch:'The two passwords do not match.',errTaken:'This email is already registered — please log in.',errNet:'Network error. Check your connection and try again.'});
@@ -997,33 +1027,52 @@ async function doSignup(){
    it — no flicker, and the tagline cycle keeps its place.
    The logo is an inline SVG with NO background rect: the tree
    sits straight on the page background (the cream square baked
-   into icon-192.png is gone from the auth screens; the PWA
+   into app-icon-192.png is gone from the auth screens; the PWA
    home-screen icons themselves keep their cream background). */
-const LOGO_TREE=`<svg class="authlogo" width="72" height="86" viewBox="0 0 140 118" aria-hidden="true"><defs><linearGradient id="ahgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5E48C"/><stop offset="1" stop-color="#7FB069"/></linearGradient></defs><path d="M14 30l1.8 6.2L22 38l-6.2 1.8L14 46l-1.8-6.2L6 38l6.2-1.8z" fill="#FFC93C"/><path d="M126 58l1.4 4.8L132 64l-4.6 1.2L126 70l-1.4-4.8L120 64l4.6-1.2z" fill="#FFC93C"/><g transform="translate(20,0)"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="url(#ahgrad)"/><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></g></svg>`;
+const LOGO_TREE=`<svg class="authlogo" width="72" height="86" viewBox="0 0 140 118" aria-hidden="true"><defs><linearGradient id="ahgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5E48C"/><stop offset="1" stop-color="#7FB069"/></linearGradient></defs><path d="M14 30l1.8 6.2L22 38l-6.2 1.8L14 46l-1.8-6.2L6 38l6.2-1.8z" fill="#FFC93C"/><path d="M126 58l1.4 4.8L132 64l-4.6 1.2L126 70l-1.4-4.8L120 64l4.6-1.2z" fill="#FFC93C"/><g transform="translate(20,0)"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="url(#ahgrad)"/><g class="teyes" style="animation-duration:5s;animation-delay:-2.6s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.7s;animation-delay:-1.6s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></g></svg>`;
 const TAGS=['Keep growing slowly every day.','每天慢慢地成長','毎日、ゆっくり育っていく'];
-let recovering=false,tagTimer=null,tagIdx=0,ahBuilt=false;
+let recovering=false,bubTimer=null,bubStep=0,ahBuilt=false;
 function ahBuild(){
   if(ahBuilt)return;ahBuilt=true;
   const h=document.getElementById('authhead');if(!h)return;
   const row=document.querySelector('#splash .sprow');
-  h.innerHTML=`<div class="ahlogo">${LOGO_TREE}</div><div class="sutag"><span id="su-tag">${TAGS[0]}</span></div><div class="sprow ahtrees">${row?row.innerHTML:''}</div>`;
+  h.innerHTML=`<div class="ahlogo">${LOGO_TREE}</div><div class="ahstage" id="ah-stage"><div class="ahbubble" id="ah-bub" aria-hidden="true"><span id="ah-bub-t"></span></div><div class="sprow ahtrees">${row?row.innerHTML:''}</div></div>`;
+  let bubRaf=0;
+  window.addEventListener('resize',()=>{if(bubRaf)return;bubRaf=requestAnimationFrame(()=>{bubRaf=0;const b=document.getElementById('ah-bub');if(b&&b.classList.contains('on'))bubPlace()})});
 }
-function startTagline(){
-  stopTagline();
-  const el=document.getElementById('su-tag');if(!el)return;
-  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=TAGS[0];tagIdx=0;return}
-  tagTimer=setInterval(()=>{
-    if(!el.isConnected){stopTagline();return}
-    el.classList.add('fade');
-    setTimeout(()=>{tagIdx=(tagIdx+1)%TAGS.length;el.textContent=TAGS[tagIdx];el.classList.remove('fade')},360);
-  },2600);
+/* v54 item 7: position the bubble over the tree whose turn it is to
+   speak. Measured live (getBoundingClientRect already accounts for
+   the sprow's narrow-screen scale), clamped inside the stage; --tx
+   keeps the little tail aimed at that tree's centre. */
+function bubPlace(){
+  const bub=document.getElementById('ah-bub'),stage=document.getElementById('ah-stage');if(!bub||!stage)return;
+  const trees=stage.querySelectorAll('.spwrap');if(!trees.length)return;
+  const sr=stage.getBoundingClientRect(),tr=trees[bubStep%trees.length].getBoundingClientRect();
+  if(!sr.width||!tr.width)return;
+  const cx=tr.left+tr.width/2-sr.left,w=bub.offsetWidth;
+  let le=Math.max(2,Math.min(cx-w/2,sr.width-w-2));
+  bub.style.left=(le+w/2)+'px';
+  bub.style.setProperty('--tx',Math.max(14,Math.min(cx-le,w-14))+'px');
 }
-function stopTagline(){if(tagTimer){clearInterval(tagTimer);tagTimer=null}}
+function bubShow(){
+  const bub=document.getElementById('ah-bub'),tx=document.getElementById('ah-bub-t');if(!bub||!tx)return;
+  tx.textContent=TAGS[bubStep%TAGS.length];
+  bubPlace();
+  bub.classList.add('on');
+  bubTimer=setTimeout(()=>{bub.classList.remove('on');bubStep++;bubTimer=setTimeout(bubShow,430)},2600);
+}
+function startBubble(){
+  stopBubble();
+  const bub=document.getElementById('ah-bub'),tx=document.getElementById('ah-bub-t');if(!bub||!tx)return;
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches){bubStep=0;tx.textContent=TAGS[0];bubPlace();bub.classList.add('on');return}
+  bubShow();
+}
+function stopBubble(){if(bubTimer){clearTimeout(bubTimer);bubTimer=null}const b=document.getElementById('ah-bub');if(b)b.classList.remove('on')}
 function ahShow(show){
   const h=document.getElementById('authhead');if(!h)return;
   document.body.classList.toggle('authmode',!!show);
-  if(show){ahBuild();h.style.display='';if(!tagTimer)startTagline()}
-  else{h.style.display='none';stopTagline()}
+  if(show){ahBuild();h.style.display='';if(!bubTimer)startBubble();else{const b=document.getElementById('ah-bub');if(b&&b.classList.contains('on'))bubPlace()}}
+  else{h.style.display='none';stopBubble()}
 }
 async function doForgot(){
   const em=$('fg-em').value.trim(),m=$('fg-m');
@@ -1758,8 +1807,8 @@ function beepDone(actx){
 }
 async function fireNotifSilent(title,body,tag){
   if(!('Notification'in window)||Notification.permission!=='granted')return false;
-  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;if(reg){await reg.showNotification(title,{body,tag,icon:'icon-192.png',silent:true});return true}}}catch(e){}
-  try{new Notification(title,{body,tag,icon:'icon-192.png',silent:true});return true}catch(e){return false}
+  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;if(reg){await reg.showNotification(title,{body,tag,icon:'app-icon-192.png',silent:true});return true}}}catch(e){}
+  try{new Notification(title,{body,tag,icon:'app-icon-192.png',silent:true});return true}catch(e){return false}
 }
 function openFocus(habit){
   const dlg=$('dlg');
@@ -2649,7 +2698,7 @@ function shopHTML(){
     +`<div class="row"><button class="sec" data-a="diadd" data-id="${d.id}">＋ ${t('liAdd')}</button></div>`
     +(dayStatV49?`<button class="pri buybtn" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:'')
     +`</div>`};
-  const addRow=dayNameV27?`<div class="daddrow"><button class="sec ic" data-a="dladd" aria-label="${t('newList')}">＋</button></div>`:'';
+  const addRow=''; // v54 item 4: the standalone ＋ row under the date row is REMOVED (the user's red-pen edit) — new planned lists still come from pool taps / the target picker; the blocks below now sit straight under the day head
   // v51 item 12: the 下次 attribution shows ONE list at a time (the
   // current one, planCur) with a ‹ › pager — the other attributions
   // keep the v50 stacked blocks untouched.
@@ -2677,7 +2726,7 @@ function shopHTML(){
   const nextIx=dgs.findIndex(d=>dl&&d.id===dl.id);
   const dayHead=isNextD(vd)
     ?(dgs.length>1&&dl?`<div class="dhd"><button class="sec ic" data-a="dnext" data-v="-1" aria-label="‹"${nextIx<=0?' disabled':''}>‹</button><b>${esc(dayName(dl))} · ${nextIx+1}/${dgs.length}</b><button class="sec ic" data-a="dnext" data-v="1" aria-label="›"${nextIx>=dgs.length-1?' disabled':''}>›</button></div>`:'')
-    :`<div class="dhd"><button class="sec ic" data-a="dday" data-v="-1" aria-label="‹">‹</button><span class="dpickwrap"><b>${fmtDayNav(vd)}</b><input type="date" class="dpickcover" data-dpick value="${vd}" aria-label="${t('pickDate')}"></span><button class="sec ic" data-a="dday" data-v="1" aria-label="›">›</button></div>`
+    :`<div class="dhd"><span class="dpickwrap"><b>${fmtDayNav(vd)}</b><input type="date" class="dpickcover" data-dpick value="${vd}" aria-label="${t('pickDate')}"></span></div>`
     +(vd!==td?`<button class="lnk" data-a="dtoday">${t('backToday')}</button>`:'');
   // v49: the 預定 zone — the date zone in its own frame (.daybox). The
   // frame wears the CURRENT list's theme colour (--lc, sql-v49) as its
@@ -2954,11 +3003,48 @@ const MOODS=[
  {id:'sick',c:'#CFE0B8',g:'<path d="M7.3 9.6l2.9 2M10.2 9.6l-2.9 2" stroke="#54432E" stroke-width="1.4" stroke-linecap="round"/><path d="M13.8 9.6l2.9 2M16.7 9.6l-2.9 2" stroke="#54432E" stroke-width="1.4" stroke-linecap="round"/><path d="M8.8 15.6q1.6-1.3 3.2 0q1.6 1.3 3.2 0" stroke="#54432E" stroke-width="1.5" fill="none" stroke-linecap="round"/>'},
  {id:'normal',c:'#D8DEE4',g:'<circle cx="9" cy="10.6" r="1.2" fill="#54432E"/><circle cx="15" cy="10.6" r="1.2" fill="#54432E"/><path d="M9.4 14.9h5.2" stroke="#54432E" stroke-width="1.5" stroke-linecap="round"/>'}
 ];
-const PAPERS=['white','lines','dark'];
-const paperCls=p=>'paper-'+(PAPERS.includes(p)?p:'white');
 const moodSVG=(id,size)=>{const m=MOODS.find(z=>z.id===id);if(!m)return '';const s=size||24;return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="${m.c}"/>${m.g}</svg>`};
 const diaOf=ds=>diary.find(x=>x.entry_date===ds);
 const diaDiv=ds=>{const d=new Date(ds+'T12:00:00');return ds.replace(/-/g,'/')+' '+WK[lang][(d.getDay()+6)%7]};
+/* ===== v54 item 3: diary body storage. Unformatted entries stay
+   PLAIN TEXT (byte-for-byte the v51 format, so every legacy entry
+   renders exactly as before and is never interpreted as HTML).
+   An entry saved WITH formatting carries the RICH_PRE marker and
+   holds sanitised inline HTML — one block per paragraph, blocks
+   joined by a blank line, only b/i/u/br inside. Rendering
+   sanitises again on the way out; search and previews always run
+   on diaPlain(), the plain-text projection. ===== */
+const RICH_PRE='<!--md-rich-->';
+const diaUnesc=s=>String(s).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&');
+function diaPlain(body){
+  let s=String(body||'');
+  if(!s.startsWith(RICH_PRE))return s;
+  return diaUnesc(s.slice(RICH_PRE.length).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,''));
+}
+const DIA_OK={B:1,STRONG:1,I:1,EM:1,U:1,BR:1};
+function diaSan(html){
+  const tmp=document.createElement('div');tmp.innerHTML=String(html||'');
+  const walk=n=>{let out='';n.childNodes.forEach(c=>{
+    if(c.nodeType===3)out+=esc(c.nodeValue);
+    else if(c.nodeType===1){const t=c.tagName;
+      if(t==='BR')out+='<br>';
+      else if(t==='SCRIPT'||t==='STYLE')return;
+      else if(DIA_OK[t]){const tag=t==='STRONG'?'b':t==='EM'?'i':t.toLowerCase();out+='<'+tag+'>'+walk(c)+'</'+tag+'>'}
+      else out+=walk(c)}
+  });return out};
+  return walk(tmp);
+}
+/* highlight inside sanitised HTML: walk TEXT nodes only, so a
+   <mark> can never split or corrupt a formatting tag. */
+function diaHL(html,q){
+  const tmp=document.createElement('div');tmp.innerHTML=html;const lq=q.toLowerCase();
+  const walk=n=>{let out='';n.childNodes.forEach(c=>{
+    if(c.nodeType===3){const s=c.nodeValue,ls=s.toLowerCase();let i=0;
+      for(;;){const j=ls.indexOf(lq,i);if(j<0){out+=esc(s.slice(i));break}out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}}
+    else if(c.nodeType===1){const t=c.tagName;if(t==='BR')out+='<br>';else out+='<'+t.toLowerCase()+'>'+walk(c)+'</'+t.toLowerCase()+'>'}
+  });return out};
+  return walk(tmp);
+}
 function diaParas(body,q){
   const seg=s=>{
     if(!q)return esc(s);
@@ -2966,9 +3052,45 @@ function diaParas(body,q){
     for(;;){const j=ls.indexOf(lq,i);if(j<0){out+=esc(s.slice(i));break}out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}
     return out;
   };
+  if(String(body||'').startsWith(RICH_PRE)){
+    return String(body).slice(RICH_PRE.length).split(/\n{2,}/).map(blk=>{const clean=diaSan(blk);return `<p>${q?diaHL(clean,q):clean}</p>`}).join('');
+  }
   return String(body||'').split(/\n{2,}/).map(p=>`<p>${seg(p).replace(/\n/g,'<br>')}</p>`).join('');
 }
-const diaEntryBlock=(e,q)=>`<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div><div class="diapaper ${paperCls(e.paper)}">${diaParas(e.body,q)}</div></div>`;
+/* editor <-> storage conversion (v54 item 3) */
+function diaEditHTML(body){
+  if(String(body||'').startsWith(RICH_PRE)){
+    return String(body).slice(RICH_PRE.length).split(/\n{2,}/).map(b=>`<div>${diaSan(b)||'<br>'}</div>`).join('');
+  }
+  const tx=String(body||'');
+  if(!tx)return '';
+  return tx.split(/\n{2,}/).map(b=>`<div>${esc(b).replace(/\n/g,'<br>')||'<br>'}</div>`).join('');
+}
+function diaReadEdit(el){
+  const inline=n=>{
+    if(n.nodeType===3)return esc(n.nodeValue);
+    if(n.nodeType!==1)return '';
+    const t=n.tagName;
+    if(t==='BR')return '<br>';
+    const inner=[...n.childNodes].map(inline).join('');
+    if(t==='B'||t==='STRONG')return '<b>'+inner+'</b>';
+    if(t==='I'||t==='EM')return '<i>'+inner+'</i>';
+    if(t==='U')return '<u>'+inner+'</u>';
+    return inner;
+  };
+  let blocks=[];
+  el.childNodes.forEach(c=>{
+    if(c.nodeType===1&&(c.tagName==='DIV'||c.tagName==='P'))blocks.push([...c.childNodes].map(inline).join(''));
+    else{const s=inline(c);if(s)blocks.push(s)}
+  });
+  blocks=blocks.map(b=>b.replace(/^(<br>)+/,'').replace(/(<br>)+$/,''));
+  const txt=b=>b.replace(/<br>/g,'\n').replace(/<[^>]+>/g,'');
+  while(blocks.length&&!diaUnesc(txt(blocks[0])).trim())blocks.shift();
+  while(blocks.length&&!diaUnesc(txt(blocks[blocks.length-1])).trim())blocks.pop();
+  if(!blocks.some(b=>/<(b|i|u)>/.test(b)))return blocks.map(b=>diaUnesc(txt(b))).join('\n\n');
+  return RICH_PRE+blocks.join('\n\n');
+}
+const diaEntryBlock=(e,q)=>`<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div><div class="diapaper">${diaParas(e.body,q)}</div></div>`;
 const diaMonNav=()=>`<div class="diamon"><button class="sec ic" data-a="diamo" data-v="-1" aria-label="‹">‹</button><b>${diaMon.toLocaleString(LOC[lang],{year:'numeric',month:'long'})}</b><span><button class="sec ic" data-a="diatoday">${t('ctoday')}</button> <button class="sec ic" data-a="diamo" data-v="1" aria-label="›">›</button></span></div>`;
 function diaCalHTML(){
   const y=diaMon.getFullYear(),m=diaMon.getMonth();
@@ -2988,7 +3110,7 @@ function diaCalHTML(){
   +`<div class="diawk">${[...WK[lang]].map((c,i)=>`<span class="${i===5?'sat':i===6?'sun':''}">${c}</span>`).join('')}</div>`
   +`<div class="diagrid">${cells}</div>`
   +`<div class="diadiv"><span>${diaDiv(diaSel)}</span>${se&&se.mood?`<span class="diaface">${moodSVG(se.mood,20)}</span>`:''}</div>`
-  +(se?`<div class="diapaper ${paperCls(se.paper)}">${diaParas(se.body)}</div><div class="row"><button class="sec" data-a="diadel" data-v="${diaSel}">${t('del')}</button><button class="pri" data-a="diaedit" data-v="${diaSel}">${t('edit')}</button></div>`
+  +(se?`<div class="diapaper">${diaParas(se.body)}</div><div class="row"><button class="sec" data-a="diadel" data-v="${diaSel}">${t('del')}</button><button class="pri" data-a="diaedit" data-v="${diaSel}">${t('edit')}</button></div>`
       :`<p class="diaempty">${t('diaEmpty')}</p><div class="row"><button class="pri" data-a="diaedit" data-v="${diaSel}">✎ ${t('diaWrite')}</button></div>`);
 }
 function diaListHTML(){
@@ -2998,7 +3120,7 @@ function diaListHTML(){
 }
 function diaSearchHTML(){
   const q=diaQ.trim(),lq=q.toLowerCase();
-  const res=diary.filter(e=>(e.body||'').toLowerCase().includes(lq)).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
+  const res=diary.filter(e=>diaPlain(e.body).toLowerCase().includes(lq)).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
   return res.length?res.map(e=>diaEntryBlock(e,q)).join(''):`<p class="diaempty">${t('diaNoRes')}</p>`;
 }
 function diaMainHTML(){
@@ -3009,8 +3131,13 @@ function diaryHTML(){
   if(!diaSel)diaSel=ymd(new Date());
   const head=`<div class="calhd habhd"><span></span><span class="habttl">${t('diary')}</span><span></span></div>`;
   if(!diaryV51)return head+`<div class="card"><p class="meta">${t('diarySql')}</p></div>`;
-  return head
-   +`<div class="seg diaswitch" role="tablist"><button class="segbtn${diaView==='cal'?' on':''}" data-a="diaview" data-v="cal" role="tab" aria-selected="${diaView==='cal'}">${t('diaMonth')}</button><button class="segbtn${diaView==='list'?' on':''}" data-a="diaview" data-v="list" role="tab" aria-selected="${diaView==='list'}">${t('diaList')}</button></div>`
+  /* v54 item 9: the calendar/list switch is no longer a text pill row
+     under the title — it is a pair of rounded-square ICON buttons in
+     the title row's right cell, the same .dmwrap + .sec.ic language
+     as the To Do page's view toggle; the selected one fills with the
+     diary rose (#E5537A) instead of the global accent. */
+  const headSw=`<div class="calhd habhd"><span></span><span class="habttl">${t('diary')}</span><span class="habbtns"><span class="dmwrap diaswitch" role="tablist"><button class="sec ic${diaView==='cal'?' on':''}" data-a="diaview" data-v="cal" role="tab" aria-selected="${diaView==='cal'}" aria-label="${t('diaMonth')}">${lic('cal',18)}</button><button class="sec ic${diaView==='list'?' on':''}" data-a="diaview" data-v="list" role="tab" aria-selected="${diaView==='list'}" aria-label="${t('diaList')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></button></span></span></div>`;
+  return headSw
    +`<div class="diasearch"><input type="search" class="diaq" id="dia-q" value="${esc(diaQ)}" placeholder="${t('diaSearchPh')}" aria-label="${t('diaSearchPh')}"></div>`
    +`<div id="dia-main">${diaMainHTML()}</div>`;
 }
@@ -3022,7 +3149,7 @@ async function saveDiary(ds,body,mood,paper){
   if(!diaryV51)return false;
   const ex=diaOf(ds),now=new Date().toISOString();
   if(ex){
-    if(!body.trim()&&!mood){
+    if(!diaPlain(body).trim()&&!mood){
       // body cleared and no mood left: the entry is gone (delete row)
       const{error}=await sb.from('diary_entries').delete().eq('id',ex.id);if(error){alert(error.message);return false}
       diary=diary.filter(x=>x.id!==ex.id);cacheData();return true;
@@ -3031,7 +3158,7 @@ async function saveDiary(ds,body,mood,paper){
     const{error}=await sb.from('diary_entries').update(patch).eq('id',ex.id);if(error){alert(error.message);return false}
     Object.assign(ex,patch);cacheData();return true;
   }
-  if(!body.trim()&&!mood)return true; // nothing written — no row to create
+  if(!diaPlain(body).trim()&&!mood)return true; // nothing written — no row to create
   const{data,error}=await sb.from('diary_entries').insert({entry_date:ds,body,mood,paper,updated_at:now}).select().single();
   if(error){alert(error.message);return false}
   if(data)diary.push(data);cacheData();return true;
@@ -3045,19 +3172,21 @@ function openDiaryEditor(ds){
   if(!diaryV51)return;
   ds=ds||diaSel||ymd(new Date());
   const ex=diaOf(ds);
-  let mood=ex&&ex.mood||null,paper=ex&&ex.paper||'white';if(!PAPERS.includes(paper))paper='white';
+  let mood=ex&&ex.mood||null;const paper=ex&&ex.paper||'lines'; // v54 item 2: the paper column is kept (data untouched) but no longer chosen or read — every entry renders on the one yellow ruled paper
   const dlg=$('dlg');
   dlg.innerHTML=`<div class="hd"><b>${diaDiv(ds)}</b></div>`
   +`<label>${t('diaMood')}</label><div class="diamoods"><button class="diamood${!mood?' on':''}" data-dmood="" aria-label="${t('diaNone')}"><span style="font-size:22px;line-height:26px">—</span><span>${t('diaNone')}</span></button>${MOODS.map(mo=>`<button class="diamood${mood===mo.id?' on':''}" data-dmood="${mo.id}" aria-label="${t('mood_'+mo.id)}">${moodSVG(mo.id,26)}<span>${t('mood_'+mo.id)}</span></button>`).join('')}</div>`
-  +`<label>${t('diaPaper')}</label><div class="diapapers">${PAPERS.map(p=>`<button class="diapaperbtn p${p[0]}${paper===p?' on':''}" data-dpaper="${p}">${t('paper_'+p)}</button>`).join('')}</div>`
-  +`<label for="dia-b">${t('diary')}</label><textarea id="dia-b" rows="9" placeholder="${t('diaPh')}">${esc(ex?ex.body||'':'')}</textarea>`
+  +`<label>${t('diary')}</label><div class="diatools"><button class="diatool" data-dfmt="bold" aria-label="Bold"><b>B</b></button><button class="diatool" data-dfmt="italic" aria-label="Italic"><i>I</i></button><button class="diatool" data-dfmt="underline" aria-label="Underline"><u>U</u></button><button class="diatool" data-dfmt="clear">${t('diaClear')}</button></div><div id="dia-b" class="diapaper diaedit" contenteditable="true" data-ph="${t('diaPh')}">${diaEditHTML(ex?ex.body||'':'')}</div>`
   +`<div class="row">${ex?`<button class="sec" id="dia-del">${t('del')}</button>`:''}<button class="sec" id="dia-x">${t('cancel')}</button><button class="pri" id="dia-s">${t('save')}</button></div>`;
   dlg.querySelectorAll('[data-dmood]').forEach(b=>b.onclick=()=>{mood=b.dataset.dmood||null;dlg.querySelectorAll('[data-dmood]').forEach(z=>z.classList.toggle('on',z===b))});
-  dlg.querySelectorAll('[data-dpaper]').forEach(b=>b.onclick=()=>{paper=b.dataset.dpaper;dlg.querySelectorAll('[data-dpaper]').forEach(z=>z.classList.toggle('on',z===b))});
+  dlg.querySelectorAll('[data-dfmt]').forEach(b=>{
+    b.addEventListener('mousedown',e=>e.preventDefault()); // keep the editor selection alive
+    b.onclick=()=>{const ed=$('dia-b');if(ed)ed.focus();try{document.execCommand(b.dataset.dfmt==='clear'?'removeFormat':b.dataset.dfmt,false,null)}catch(e){}};
+  });
   const del=$('dia-del');if(del)del.onclick=async()=>{if(!confirm(t('confirmDel')))return;dlg.close();await delDiary(ds)};
   $('dia-x').onclick=()=>dlg.close();
   $('dia-s').onclick=async()=>{
-    const body=$('dia-b').value;
+    const body=diaReadEdit($('dia-b'));
     if(await saveDiary(ds,body,mood,paper)){dlg.close();diaSel=ds;const d=new Date(ds+'T12:00:00');diaMon=new Date(d.getFullYear(),d.getMonth(),1);diaQ='';render()}
   };
   if(!dlg.open)dlg.showModal();
@@ -4040,8 +4169,8 @@ function occStarts(e,from,to){
 }
 async function fireNotif(title,body,tag){
   if(!('Notification'in window)||Notification.permission!=='granted')return false;
-  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;if(reg){await reg.showNotification(title,{body,tag,icon:'icon-192.png'});return true}}}catch(e){}
-  try{new Notification(title,{body,tag,icon:'icon-192.png'});return true}catch(e){return false}
+  try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;if(reg){await reg.showNotification(title,{body,tag,icon:'app-icon-192.png'});return true}}}catch(e){}
+  try{new Notification(title,{body,tag,icon:'app-icon-192.png'});return true}catch(e){return false}
 }
 function remBanner(e,os){
   const old=document.querySelector('.remb');if(old)old.remove();
