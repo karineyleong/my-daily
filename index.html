@@ -5,8 +5,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My Daily">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- v57 item 10: Google Fonts preconnects REMOVED — no webfont was ever
+     loaded (the font stack is system fonts: -apple-system / Hiragino /
+     PingFang / Noto), so the two links only opened pointless connections
+     to a domain blocked in mainland China on every launch. -->
 <link rel="apple-touch-icon" href="app-icon-180.png">
 <title>My Daily</title>
 <style>
@@ -632,7 +634,6 @@ dialog .dassign{margin:var(--sp3) 0}
    carries a theme colour); the ＋ new-list button gets its own row. */
 .dhd{position:relative}
 .dpickhide{position:absolute;left:0;top:0;width:1px;height:1px;min-width:0;max-width:1px;appearance:none;-webkit-appearance:none;opacity:0;pointer-events:none;border:0;padding:0;margin:0}
-.dhd b[data-a="dpickopen"]{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .daddrow{display:flex;justify-content:flex-end;margin-bottom:var(--sp2)}
 .dlblock{border-top:1px solid var(--ln);margin-top:var(--sp4);padding-top:var(--sp3)}
 .dlblock.first{border-top:0;margin-top:0;padding-top:0}
@@ -884,7 +885,46 @@ input.ined[type="date"]{font-weight:600}
 .cmtb{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
 /* item 26: the settings invite-code display */
 .invcode{font-size:26px;font-weight:800;letter-spacing:.18em;text-align:center;padding:8px 0 2px;color:var(--ac)}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v56)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v56)</p></main><dialog id="dlg"></dialog>
+/* ===== v57 ===== */
+/* item 1: the .habhd grid's side cells — the FIRST cell hugs the left
+   edge and the LAST cell the right edge. (.habbtns carried
+   justify-self:end for BOTH sides, so a left-hand button group slid
+   toward the title — the v56 header drift the user photographed.
+   The title cell sits in the middle 1fr/auto/1fr column and stays at
+   the true centre of the row, i.e. of the screen.) */
+.habhd>*:first-child{justify-self:start}
+.habhd>*:last-child{justify-self:end}
+/* item 2: icon-only edit/delete buttons inside content rows and
+   editor toolbars are SMALL SQUARES — the generic .row button{flex:1}
+   and .tbar>*{flex:1} rules stretched them into wide boxes (measured
+   105-160px wide). 38px matches the header icon boxes (.calhd .sec.ic
+   height). Text buttons in the same rows keep their natural stretch. */
+.row button.ic,.tbar button.ic,.pcatrow button.ic,.acts button.ic{flex:none;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+/* item 3: habit group cards — a hairline between the habits inside
+   one .hcard (the rows are swipe-wrapped, so the divider lives on
+   the wrapper; the base .task border-top never fires because each
+   wrapped .task is an only child). */
+.hcard .hswp + .hswp{border-top:1px solid var(--ln)}
+.hcard > .task + .task{border-top:1px solid var(--ln)}
+/* item 5: calendar card nav row — year picker LEFT, month/week/day
+   nav cluster CENTRED (grid 1fr/auto/1fr), empty right cell. */
+.cm2.yrrow{display:grid;grid-template-columns:1fr auto 1fr;justify-content:initial;gap:0}
+.cm2.yrrow .yrpick{flex:none;justify-self:start;text-align:left;padding-left:0}
+.cm2.yrrow .mnavc{display:flex;align-items:center;justify-content:center;gap:20px}
+.cm2.mnav.yrrow .mnavc{gap:8px}
+/* item 6: diary month nav — arrows + Today are plain text-sized
+   controls, the same size as the 「2026年12月」 title, no boxes. */
+.diamon .dmgrp{display:flex;align-items:center;gap:2px}
+.diamon .dmnavb{background:none;border:0;box-shadow:none;color:var(--ink);font:inherit;font-size:var(--fs3);line-height:1.2;padding:11px 13px;min-width:44px;cursor:pointer;border-radius:var(--r-md)}
+.diamon .dmnavb:active{color:var(--ac)}
+/* item 7: diary entry preview block (calendar-view month list +
+   list view + search results) — date/mood divider on top, then a
+   pale-paper card with title + body excerpt; tap opens the entry. */
+.diaprev{background:#FBF5E3;border:1px solid #E7DCC0;border-radius:var(--r-md);padding:10px 14px 12px;cursor:pointer}
+.diapt{display:block;font-weight:700;font-size:var(--fs3);color:#4A4033;overflow-wrap:anywhere}
+.diapp{margin:3px 0 0;font-size:var(--fs4);line-height:1.55;color:#6B5F49;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.diacallist{margin-top:var(--sp4)}
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v57)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v57)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -971,10 +1011,36 @@ function makeSB(){
 const sb=makeSB();
 addEventListener('online',async()=>{if(!_sbReal)return;OFFLINE=false;await flushQ();if(session){try{await loadData()}catch(e){}render()}});
 addEventListener('offline',()=>{OFFLINE=true;if(session)render()});
+/* v57 item 10: reachability probe for the BLOCKED-network case
+   (e.g. mainland China: wifi/LAN is up so navigator.onLine stays
+   true, but Supabase is unreachable). loadData already flips OFFLINE
+   when its first reads fail; this probe flips it EARLIER — before a
+   write can hit the dead network and error out — and flips it back,
+   flushing the offline queue, when Supabase answers again even if
+   no 'online' event ever fired. Any HTTP response at all (even an
+   error status) proves reachability; only a network failure or the
+   6s timeout counts as blocked. */
+let _probeOff=false;
+async function probeSB(){
+  if(!_sbReal||typeof fetch!=='function')return;
+  let ok=false;
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY},signal:ctl.signal,cache:'no-store'});clearTimeout(tm);ok=true}catch(e){ok=false}
+  if(ok){if(_probeOff){_probeOff=false;OFFLINE=false;await flushQ();if(session){try{await loadData()}catch(e){}render()}}}
+  /* _probeOff records "the probe itself saw the blockage" EVEN when
+     loadData had already flipped OFFLINE — otherwise a blockage that
+     loadData noticed first would never be probe-cleared on recovery
+     (no 'online' event fires in the blocked-but-connected shape). */
+  else{_probeOff=true;if(!OFFLINE){OFFLINE=true;if(session)render()}}
+}
+/* Deliberately NOT run at boot: loadData's own failure path already
+   flips OFFLINE on a dead network at startup. The probe runs when
+   the user RETURNS to the app — the moment a mid-session blockage
+   (or a recovery) actually matters. */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)probeSB()});
 const T={
-zh:{login:'登入',signup:'註冊',email:'電子郵件',pw:'密碼（6 字元以上）',out:'登出',lang:'語言',name:'你的名字（顯示為「名字’s Daily」）',color:'介面顏色',hi:'已登入',next:'待辦與行程功能會在下一版加入。',errLogin:'無法登入，請確認電子郵件和密碼。',errSign:'無法註冊：',okSign:'註冊完成。如果收到確認信，請先點信中連結再登入。',saved:'已儲存',todo:'待辦',settings:'設定',all:'全部',addTask:'新增待辦',sub:'子項',edit:'編輯',del:'刪除',empty:'還沒有待辦，按上方按鈕新增。',title:'標題',imp:'重要度',impH:'高',impM:'中',impL:'低',due:'截止時間',cat:'類別',prog:'進度',save:'儲存',cancel:'取消',confirmDel:'確定要刪除嗎？子項目也會一起刪除。',catMgr:'類別管理',newCat:'新增類別',done:'完成'},
-ja:{login:'ログイン',signup:'新規登録',email:'メールアドレス',pw:'パスワード（6文字以上）',out:'ログアウト',lang:'言語',name:'あなたの名前（「名前’s Daily」と表示）',color:'テーマカラー',hi:'ログイン中',next:'ToDoと予定は次のバージョンで追加します。',errLogin:'ログインできません。メールとパスワードを確認してください。',errSign:'登録できません：',okSign:'登録しました。確認メールが届いた場合は、リンクを開いてからログインしてください。',saved:'保存しました',todo:'ToDo',settings:'設定',all:'すべて',addTask:'ToDoを追加',sub:'子',edit:'編集',del:'削除',empty:'ToDoはまだありません。上のボタンから追加してください。',title:'タイトル',imp:'重要度',impH:'高',impM:'中',impL:'低',due:'期限',cat:'カテゴリ',prog:'進捗',save:'保存',cancel:'キャンセル',confirmDel:'削除しますか？子項目も一緒に削除されます。',catMgr:'カテゴリ管理',newCat:'カテゴリを追加',done:'完了'},
-en:{login:'Log in',signup:'Sign up',email:'Email',pw:'Password (6+ characters)',out:'Log out',lang:'Language',name:'Your name (shown as “Name’s Daily”)',color:'Theme color',hi:'Signed in',next:'To-dos and events arrive in the next version.',errLogin:'Could not log in. Check your email and password.',errSign:'Could not sign up: ',okSign:'Signed up. If you got a confirmation email, open its link, then log in.',saved:'Saved',todo:'To-do',settings:'Settings',all:'All',addTask:'Add to-do',sub:'Sub',edit:'Edit',del:'Delete',empty:'No to-dos yet. Tap the button above.',title:'Title',imp:'Priority',impH:'High',impM:'Medium',impL:'Low',due:'Due',cat:'Category',prog:'Progress',save:'Save',cancel:'Cancel',confirmDel:'Delete this? Sub-items are deleted too.',catMgr:'Categories',newCat:'Add category',done:'Done'}};
+zh:{mapFail:'地圖暫時載入失敗（網絡問題），其他功能不受影響',login:'登入',signup:'註冊',email:'電子郵件',pw:'密碼（6 字元以上）',out:'登出',lang:'語言',name:'你的名字（顯示為「名字’s Daily」）',color:'介面顏色',hi:'已登入',next:'待辦與行程功能會在下一版加入。',errLogin:'無法登入，請確認電子郵件和密碼。',errSign:'無法註冊：',okSign:'註冊完成。如果收到確認信，請先點信中連結再登入。',saved:'已儲存',todo:'待辦',settings:'設定',all:'全部',addTask:'新增待辦',sub:'子項',edit:'編輯',del:'刪除',empty:'還沒有待辦，按上方按鈕新增。',title:'標題',imp:'重要度',impH:'高',impM:'中',impL:'低',due:'截止時間',cat:'類別',prog:'進度',save:'儲存',cancel:'取消',confirmDel:'確定要刪除嗎？子項目也會一起刪除。',catMgr:'類別管理',newCat:'新增類別',done:'完成'},
+ja:{mapFail:'地図を読み込めませんでした（ネットワーク）。他の機能には影響しません',login:'ログイン',signup:'新規登録',email:'メールアドレス',pw:'パスワード（6文字以上）',out:'ログアウト',lang:'言語',name:'あなたの名前（「名前’s Daily」と表示）',color:'テーマカラー',hi:'ログイン中',next:'ToDoと予定は次のバージョンで追加します。',errLogin:'ログインできません。メールとパスワードを確認してください。',errSign:'登録できません：',okSign:'登録しました。確認メールが届いた場合は、リンクを開いてからログインしてください。',saved:'保存しました',todo:'ToDo',settings:'設定',all:'すべて',addTask:'ToDoを追加',sub:'子',edit:'編集',del:'削除',empty:'ToDoはまだありません。上のボタンから追加してください。',title:'タイトル',imp:'重要度',impH:'高',impM:'中',impL:'低',due:'期限',cat:'カテゴリ',prog:'進捗',save:'保存',cancel:'キャンセル',confirmDel:'削除しますか？子項目も一緒に削除されます。',catMgr:'カテゴリ管理',newCat:'カテゴリを追加',done:'完了'},
+en:{mapFail:'Map could not load (network problem). Everything else still works.',login:'Log in',signup:'Sign up',email:'Email',pw:'Password (6+ characters)',out:'Log out',lang:'Language',name:'Your name (shown as “Name’s Daily”)',color:'Theme color',hi:'Signed in',next:'To-dos and events arrive in the next version.',errLogin:'Could not log in. Check your email and password.',errSign:'Could not sign up: ',okSign:'Signed up. If you got a confirmation email, open its link, then log in.',saved:'Saved',todo:'To-do',settings:'Settings',all:'All',addTask:'Add to-do',sub:'Sub',edit:'Edit',del:'Delete',empty:'No to-dos yet. Tap the button above.',title:'Title',imp:'Priority',impH:'High',impM:'Medium',impL:'Low',due:'Due',cat:'Category',prog:'Progress',save:'Save',cancel:'Cancel',confirmDel:'Delete this? Sub-items are deleted too.',catMgr:'Categories',newCat:'Add category',done:'Done'}};
 Object.assign(T.zh,{today:'今天',tomorrow:'明天',completed:'已完成',overdue:'已逾期',postpone:'延期',inbox:'收件匣',ph:'想做什麼？',impN0:'無優先度',newList:'新增清單',listName:'清單名稱',emoji:'圖示（表情符號）',menu:'選單',chk:'完成',lists:'清單',doneEmpty:'還沒有完成的待辦。',note:'備註',back:'返回'});
 Object.assign(T.ja,{today:'今日',tomorrow:'明日',completed:'完了',overdue:'遅延',postpone:'延期する',inbox:'受信トレイ',ph:'何をしたいですか？',impN0:'優先度なし',newList:'リストを追加',listName:'リスト名',emoji:'アイコン（絵文字）',menu:'メニュー',chk:'完了',lists:'リスト',doneEmpty:'完了したToDoはありません。',note:'メモ',back:'戻る'});
 Object.assign(T.en,{today:'Today',tomorrow:'Tomorrow',completed:'Completed',overdue:'Overdue',postpone:'Postpone',inbox:'Inbox',ph:'What do you want to do?',impN0:'No priority',newList:'Add list',listName:'List name',emoji:'Icon (emoji)',menu:'Menu',chk:'Done',lists:'Lists',doneEmpty:'Nothing completed yet.',note:'Note',back:'Back'});
@@ -1630,7 +1696,7 @@ function drawer(){
     const rows=[...dlists].filter(d=>isBought(d)).sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(a.list_date<b.list_date?1:a.list_date>b.list_date?-1:0)||String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0,30);
     const hrow=d=>{const on=(shopDate||ymd(new Date()))===d.list_date&&curDayList(d.list_date)===d,cnt=ditems.filter(i=>i.day_list_id===d.id).length;
       return `<div class="hrow"><button class="di${on?' on':''}" data-a="dgo2" data-id="${d.id}"><span class="ic2">${lic('cal')}</span><span class="nm hnm"><span class="ht1">${esc(dayName(d))}</span><span class="ht2">${fmtDayS(d.list_date)}</span></span><i>${cnt||''}</i></button>`
-      +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',16)}</button>`:'')
+      +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',18)}</button>`:'')
       +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">✎</button>`:'')
       +`</div>`};
     return head
@@ -1685,7 +1751,7 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
   +`<p class="meta">${esc(session.user.email)}</p><div class="row setrow">${nBtn}<button class="sec" data-a="lo">${lic('logout',15)} ${t('out')}</button></div>`};
 const LOC={zh:'zh-TW',ja:'ja-JP',en:'en-US'},WK={zh:'一二三四五六日',ja:'月火水木金土日',en:'MTWTFSS'};
 const ICON={habit:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',study:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9.5 4a2.5 2.5 0 0 1 5 0M9 11h6M9 15h4"/>',lists:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',fin:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',diary:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17"/><path d="M12.5 8.5h4M12.5 12h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
-const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',share:'<path d="M12 15V3.5"/><path d="M7 7.3L12 2.6l5 4.7"/><path d="M5 12.5V20a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.6-3 2.7-4.7 5.4-4.7s4.8 1.7 5.4 4.7"/><path d="M15.6 5.1a3.4 3.4 0 0 1 0 5.8M17.9 15.3c1.5.8 2.4 2.2 2.7 4.3"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3.5h2.2l2.2 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L20 7.5H6"/>',stopw:'<path d="M9.5 2.8h5"/><path d="M12 2.8V6"/><circle cx="12" cy="13.2" r="7.3"/><path d="M12 9.9v3.3l2.5 1.7"/>',pin:'<path d="M12 21.2S5.8 15.6 5.8 10.6a6.2 6.2 0 0 1 12.4 0c0 5-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="10.6" r="2.3"/>',sliders:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15" cy="8.5" r="2.3"/><circle cx="9" cy="15.5" r="2.3"/>',inbox:'<path d="M3.5 13.5L5.8 5A1.5 1.5 0 0 1 7.3 4h9.4a1.5 1.5 0 0 1 1.5 1l2.3 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H9l1.3 2h3.4l1.3-2h5.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',calplus:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13.2v5M9.5 15.7h5"/>',sunrise:'<path d="M12 8.5V3"/><path d="M9.2 5.8L12 3l2.8 2.8"/><path d="M5.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M2.5 20h19"/><path d="M5 16.5H3M21 16.5h-2"/>',checkc:'<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.8-5.4"/>',alert:'<path d="M12 4.2L2.9 19.5h18.2z"/><path d="M12 10v4.2"/><path d="M12 17.3h.01"/>',tag:'<path d="M3.8 3.8h7L20.3 13.3a1.9 1.9 0 0 1 0 2.7l-4.3 4.3a1.9 1.9 0 0 1-2.7 0L3.8 10.8z"/><circle cx="8.2" cy="8.2" r="1.5"/>',chart:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',coin:'<circle cx="12" cy="12" r="8.6"/><path d="M15.3 9.3c-.6-1-1.8-1.6-3.3-1.6-1.9 0-3.4 1.1-3.4 2.6 0 3.5 6.8 1.9 6.8 4.5 0 1.5-1.5 2.5-3.4 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.2v13.6"/>',globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.6 2.5 3.9 5.4 3.9 8.8s-1.3 6.3-3.9 8.8c-2.6-2.5-3.9-5.4-3.9-8.8s1.3-6.3 3.9-8.8z"/>',logout:'<path d="M13.5 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h6.5"/><path d="M10 12h10.5"/><path d="M17.2 8.3L20.9 12l-3.7 3.7"/>',bell:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 11.6 0v5.4l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/>',belloff:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 10-4M17.8 16.2l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/><path d="M4 3.5l16 17"/>',trash:'<path d="M4 6.8h16"/><path d="M9.2 6.8V4.6A1.4 1.4 0 0 1 10.6 3.2h2.8a1.4 1.4 0 0 1 1.4 1.4v2.2"/><path d="M6.2 6.8l.9 12.4A1.6 1.6 0 0 0 8.7 20.7h6.6a1.6 1.6 0 0 0 1.6-1.5l.9-12.4"/><path d="M10 10.8v6M14 10.8v6"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.8-.6-1.4-.6-2.2 0-.9.7-1.6 1.7-1.6h1.7a4.3 4.3 0 0 0 4.3-4.3c0-3.8-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>',wifioff:'<path d="M2.5 9a15 15 0 0 1 5-3.4M21.5 9a15 15 0 0 0-8.3-3.9"/><path d="M5.2 12.8a10 10 0 0 1 3-2M18.8 12.8a10 10 0 0 0-2.5-1.7"/><path d="M8.6 16.2a5.2 5.2 0 0 1 4.9-.5"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.5 3.5l17 17"/>',note:'<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.6A2.4 2.4 0 0 0 7 9.2M17 5.8h2.4A2.4 2.4 0 0 1 17 9.2"/><path d="M12 14v2.8M8.8 20.5h6.4M12 16.8v3.7"/>'};
+const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',share:'<path d="M12 15V3.5"/><path d="M7 7.3L12 2.6l5 4.7"/><path d="M5 12.5V20a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.6-3 2.7-4.7 5.4-4.7s4.8 1.7 5.4 4.7"/><path d="M15.6 5.1a3.4 3.4 0 0 1 0 5.8M17.9 15.3c1.5.8 2.4 2.2 2.7 4.3"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3.5h2.2l2.2 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L20 7.5H6"/>',stopw:'<path d="M9.5 2.8h5"/><path d="M12 2.8V6"/><circle cx="12" cy="13.2" r="7.3"/><path d="M12 9.9v3.3l2.5 1.7"/>',pin:'<path d="M8.5 3.8h7a1.7 1.7 0 0 1 0 3.4h-7a1.7 1.7 0 0 1 0-3.4z"/><path d="M10.2 7.2h3.6l-.7 4.4a1.3 1.3 0 0 1-2.2 0z"/><path d="M12 13.2v7.4"/>',sliders:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15" cy="8.5" r="2.3"/><circle cx="9" cy="15.5" r="2.3"/>',inbox:'<path d="M3.5 13.5L5.8 5A1.5 1.5 0 0 1 7.3 4h9.4a1.5 1.5 0 0 1 1.5 1l2.3 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H9l1.3 2h3.4l1.3-2h5.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',calplus:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13.2v5M9.5 15.7h5"/>',sunrise:'<path d="M12 8.5V3"/><path d="M9.2 5.8L12 3l2.8 2.8"/><path d="M5.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M2.5 20h19"/><path d="M5 16.5H3M21 16.5h-2"/>',checkc:'<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.8-5.4"/>',alert:'<path d="M12 4.2L2.9 19.5h18.2z"/><path d="M12 10v4.2"/><path d="M12 17.3h.01"/>',tag:'<path d="M3.8 3.8h7L20.3 13.3a1.9 1.9 0 0 1 0 2.7l-4.3 4.3a1.9 1.9 0 0 1-2.7 0L3.8 10.8z"/><circle cx="8.2" cy="8.2" r="1.5"/>',chart:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',coin:'<circle cx="12" cy="12" r="8.6"/><path d="M15.3 9.3c-.6-1-1.8-1.6-3.3-1.6-1.9 0-3.4 1.1-3.4 2.6 0 3.5 6.8 1.9 6.8 4.5 0 1.5-1.5 2.5-3.4 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.2v13.6"/>',globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.6 2.5 3.9 5.4 3.9 8.8s-1.3 6.3-3.9 8.8c-2.6-2.5-3.9-5.4-3.9-8.8s1.3-6.3 3.9-8.8z"/>',logout:'<path d="M13.5 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h6.5"/><path d="M10 12h10.5"/><path d="M17.2 8.3L20.9 12l-3.7 3.7"/>',bell:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 11.6 0v5.4l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/>',belloff:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 10-4M17.8 16.2l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/><path d="M4 3.5l16 17"/>',trash:'<path d="M4 6.8h16"/><path d="M9.2 6.8V4.6A1.4 1.4 0 0 1 10.6 3.2h2.8a1.4 1.4 0 0 1 1.4 1.4v2.2"/><path d="M6.2 6.8l.9 12.4A1.6 1.6 0 0 0 8.7 20.7h6.6a1.6 1.6 0 0 0 1.6-1.5l.9-12.4"/><path d="M10 10.8v6M14 10.8v6"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.8-.6-1.4-.6-2.2 0-.9.7-1.6 1.7-1.6h1.7a4.3 4.3 0 0 0 4.3-4.3c0-3.8-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>',wifioff:'<path d="M2.5 9a15 15 0 0 1 5-3.4M21.5 9a15 15 0 0 0-8.3-3.9"/><path d="M5.2 12.8a10 10 0 0 1 3-2M18.8 12.8a10 10 0 0 0-2.5-1.7"/><path d="M8.6 16.2a5.2 5.2 0 0 1 4.9-.5"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.5 3.5l17 17"/>',note:'<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.6A2.4 2.4 0 0 0 7 9.2M17 5.8h2.4A2.4 2.4 0 0 1 17 9.2"/><path d="M12 14v2.8M8.8 20.5h6.4M12 16.8v3.7"/>'};
 const lic=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.22em;flex:none">${LIC[n]||''}</svg>`;
 // v44: the finance (fin) and language-study (study) pages are HIDDEN — their
 // tabbar / drawer / rail entries are removed, but the pages, their code and
@@ -1810,9 +1876,19 @@ const anchorYear=()=>['list','month','year'].includes(calView)?cm.getFullYear():
    smaller month number and FRAMELESS arrow glyphs (the tap area
    stays generous via padding). Week/day cards keep the framed
    buttons, and date-cell numbers are untouched (v34 lesson). */
-const navRow=(inner,cls)=>cls==='mnav'
-  ?`<div class="cm2 mnav"><button class="cnavb" data-a="cnav" data-v="-1" aria-label="‹">‹</button><b class="cmttl">${inner}</b><button class="cnavb" data-a="cnav" data-v="1" aria-label="›">›</button></div>`
-  :`<div class="cm2"><button class="sec ic" data-a="cnav" data-v="-1" aria-label="‹">‹</button><b class="cmttl">${inner}</b><button class="sec ic" data-a="cnav" data-v="1" aria-label="›">›</button></div>`;
+/* v57 item 5: EVERY calendar card's nav row now carries the year
+   picker on its LEFT (the standalone centred year row that used to
+   sit above the card is gone), with the ‹ title › cluster centred
+   via the .yrrow grid — the layout the user specified before v56
+   and v56's brief dropped. anchorYear() already resolves the right
+   year per view (cm for list/month/year, cs for week/day). */
+const navRow=(inner,cls)=>{
+  const yr=`<button class="yrpick" data-a="yrpick" aria-label="${t('yrSel')}">${anchorYear()} ▼</button>`;
+  const nav=cls==='mnav'
+    ?`<span class="mnavc"><button class="cnavb" data-a="cnav" data-v="-1" aria-label="‹">‹</button><b class="cmttl">${inner}</b><button class="cnavb" data-a="cnav" data-v="1" aria-label="›">›</button></span>`
+    :`<span class="mnavc"><button class="sec ic" data-a="cnav" data-v="-1" aria-label="‹">‹</button><b class="cmttl">${inner}</b><button class="sec ic" data-a="cnav" data-v="1" aria-label="›">›</button></span>`;
+  return `<div class="cm2${cls==='mnav'?' mnav':''} yrrow">${yr}${nav}<span></span></div>`;
+};
 function calPills(){
   // v32: ONE row — scope pills + today. v33: the export button is gone from
   // this row; export lives only in the top-right "…" menu (openMoreMenu).
@@ -1869,7 +1945,9 @@ function yearCard(){
   }
   // v34: no in-card year row — it duplicated the top-row year selector,
   // which is also how the year is switched in this view.
-  return `<div class="card calcard"><div class="yrgrid">${months}</div></div>`;
+  // v57 item 5: the top-row selector is gone, so the year view gets
+  // its own picker at the card's top-left (same .yrrow pattern).
+  return `<div class="card calcard"><div class="cm2 yrrow"><button class="yrpick" data-a="yrpick" aria-label="${t('yrSel')}">${Y} ▼</button><span></span><span></span></div><div class="yrgrid">${months}</div></div>`;
 }
 function daySection(d){
   const by=calBy(sod(d),sod(d)),{items,evs,tks}=dayParts(by,sod(d)),hn=holName(d);
@@ -1883,11 +1961,11 @@ function calHTML(){
      same blue .habttl style every other page wears (Shopping list /
      Plans / Habits all have one; this page was the odd one out).
      Layout: title row first (eye left, title centred, share right —
-     the standard habhd pattern), then the year picker on its own
-     centred row, so nothing fights: the 「2026 ▼」 selector keeps
-     working exactly as before, one row below the title. */
-  const head=drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="vmenu" aria-label="${t('views')}">${lic('eye',20)}</button></span><span class="habttl">${t('calendar')}</span><span class="habbtns">${shareV56&&shareCals.length?`<button class="sec ic ntfbtn" data-a="ntf" aria-label="${t('ntfTitle')}">${lic('bell',20)}${actUnread()?`<span class="ntbdg">${actUnread()>9?'9+':actUnread()}</span>`:''}</button>`:''}<button class="sec ic" data-a="mmenu" aria-label="${t('more')}">${lic('share',20)}</button></span></div>`
-  +`<div class="calhd"><button class="yrpick" data-a="yrpick" aria-label="${t('yrSel')}">${anchorYear()} ▼</button></div>`;
+     the standard habhd pattern). v57 item 5: the year picker no
+     longer sits on its own centred row below the title — it lives
+     INSIDE each calendar card's nav row, on the left (see navRow /
+     yearCard), exactly where the user asked for it. */
+  const head=drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="vmenu" aria-label="${t('views')}">${lic('eye',20)}</button></span><span class="habttl">${t('calendar')}</span><span class="habbtns">${shareV56&&shareCals.length?`<button class="sec ic ntfbtn" data-a="ntf" aria-label="${t('ntfTitle')}">${lic('bell',20)}${actUnread()?`<span class="ntbdg">${actUnread()>9?'9+':actUnread()}</span>`:''}</button>`:''}<button class="sec ic" data-a="mmenu" aria-label="${t('more')}">${lic('share',20)}</button></span></div>`;
   let main='',below='';
   if(calView==='list'){main=monthCard('list');below=daySection(cs)}
   // v37: month view shows the SAME selected-day detail section as list view,
@@ -2355,7 +2433,7 @@ ${evV24?`<div class="frow"><span>${t('evScope')}</span><select id="e-scope" aria
   }
   dlg.showModal();$('e-t').focus();
 }
-function loadGk(cb){if(window.google&&google.maps&&google.maps.places)return cb();if(window._gkL)return;window._gkL=true;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(localStorage.gk||'')+'&libraries=places';sc.onload=()=>cb();document.head.appendChild(sc)}
+function loadGk(cb){if(window.google&&google.maps&&google.maps.places)return cb();if(window._gkL)return;window._gkL=true;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(localStorage.gk||'')+'&libraries=places';let done=false;const fail=()=>{if(done)return;done=true;window._gkL=false;say(t('mapFail'))};sc.onload=()=>{done=true;cb()};sc.onerror=fail;setTimeout(()=>{if(!done&&!(window.google&&google.maps&&google.maps.places))fail()},10000);document.head.appendChild(sc)} // v57 item 10: lazy-load stays (only when the event editor opens AND the user saved their own key); a blocked/failed load now resets the guard and shows ONE hint instead of silently never working — the rest of the app is untouched either way
 function dayItems(d){const out=[];events.filter(evVisible).forEach(e=>{if(occursOn(e,d))out.push({t:+new Date(e.start_at),s:(e.all_day||e.no_time?'':hm(e.start_at)+' ')+(e.title||'')+(e.location?' 📍'+e.location:'')+(e.place_phone?' 📞'+e.place_phone:'')})});tasks.forEach(x=>{if(x.due_at&&!x.done&&+sod(x.due_at)===+sod(d))out.push({t:+new Date(x.due_at),s:'・'+(x.icon?x.icon+' ':'')+x.title})});return out.sort((a,b)=>a.t-b.t).map(o=>o.s)}
 function occursOn(e,d){const st=sod(e.start_at),en=sod(e.end_at||e.start_at),dd=sod(d),kind=e.repeat_kind||'none';if(kind==='none')return dd>=st&&dd<=en;if(dd<st)return false;const dur=Math.round((en-st)/864e5);let cur=new Date(st),g=0;const step=c=>{const n=new Date(c);if(kind==='daily')n.setDate(n.getDate()+1);else if(kind==='weekly')n.setDate(n.getDate()+7);else if(kind==='monthly')n.setMonth(n.getMonth()+1);else if(kind==='yearly')n.setFullYear(n.getFullYear()+1);return n};while(cur<=dd&&g++<900){if(dd>=cur&&dd<=new Date(+cur+dur*864e5))return true;cur=step(cur)}return false}
 /* ===== v32: calendar FAB action menu + event-category manager dialog =====
@@ -2591,7 +2669,13 @@ function planCatHTML(){
   const cats=planCatList();
   const rows=cats.map((ty,i)=>{const n=plans.filter(p=>p.type===ty).length;
     return `<div class="task pcatrow"><div class="pcn">${esc(ty)}</div><span class="pcc">${n}</span><button class="sec ic" data-a="pcup" data-v="${esc(ty)}" aria-label="↑"${i===0?' disabled':''}>↑</button><button class="sec ic" data-a="pcdn" data-v="${esc(ty)}" aria-label="↓"${i===cats.length-1?' disabled':''}>↓</button><button class="sec ic" data-a="pcren" data-v="${esc(ty)}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="pcdel" data-v="${esc(ty)}" aria-label="${t('del')}">${lic('trash',16)}</button></div>`}).join('');
-  return drawer()+`<div class="hd"><span><button class="sec ic" data-a="pcback" aria-label="‹">‹</button></span><b>${t('pcatTitle')}</b><span></span></div>`
+  /* v57 item 1: this header was a .hd flex row (back button left,
+     title, EMPTY right span) — space-between centred the title in
+     the space left over after the back button, pushing it right of
+     screen centre (measured 211 vs 195). It now uses the standard
+     .calhd.habhd grid like every other titled page: back button
+     flush left, title at the true screen centre. */
+  return drawer()+`<div class="calhd habhd"><button class="sec ic" data-a="pcback" aria-label="‹">‹</button><span class="habttl">${t('pcatTitle')}</span><span></span></div>`
   +`<div class="card">${rows||`<p class="meta">—</p>`}<div class="tbar"><input id="pc-n" type="text" maxlength="20" placeholder="${t('pcatNew')}"><button class="pri" data-a="pcadd" aria-label="${t('addOnly')}">＋</button></div></div>`;
 }
 function openPlanCatRename(old){
@@ -3048,6 +3132,18 @@ function shopManageHTML(){
    list. Same data model and copy semantics as the pool picker
    (ensureDayList + addPoolItemTo): the master items stay in the
    pool, copies land in the chosen attribution's list. ===== */
+/* v57 item 8: open a date input's native picker IMMEDIATELY (the
+   user tapped 「指定日期」 once — they should not have to tap a
+   blank field again). showPicker() where available; fallback is
+   focus + click, which is the native tap path on iOS Safari. */
+let _dpickOpenedAt=0;
+const openDatePicker=inp=>{
+  if(!inp)return;
+  _dpickOpenedAt=Date.now();
+  try{if(inp.showPicker){inp.showPicker();return}}catch(_){}
+  try{inp.focus()}catch(_){}
+  try{inp.click()}catch(_){}
+};
 async function doSched(ds){
   if(!ds||!poolSel.size)return;
   const its=litems.filter(i=>poolSel.has(i.id));
@@ -3095,26 +3191,49 @@ function shopShareModel(kind){
    a clean card — title, subtitle, rows with tick boxes and notes.
    Hand-drawn with the app colours, no libraries (offline rule). */
 async function drawListPNG(model){
-  const W=1080,pad=64,rowH=84,headH=200;
+  /* v57 item 4: the share/report image is redesigned after the
+     LOGIN screen — the whole canvas is the auth cream (#FAF5E9),
+     and the splash's row of six peanut-face trees (the 樹山仔)
+     stands along the bottom as the main visual. The old white card,
+     border and blue top bar are gone. The canvas is also BIGGER:
+     1620px wide (was 1080) with every measure scaled x1.5, so the
+     exported PNG stays crisp. Applies to the habit report AND all
+     three shopping shares — one renderer, one look. */
+  const W=1620,pad=96,rowH=126,headH=300,stripH=310;
   const rows=model.lines.length?model.lines:[{text:model.empty||'',muted:true}];
-  const H=headH+rows.length*rowH+56;
+  const H=headH+rows.length*rowH+stripH+30;
   if(typeof CanvasRenderingContext2D==='undefined')return null; // no canvas 2d anywhere (test DOM / ancient WebView): no PNG, never a crash
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const g=cv.getContext&&cv.getContext('2d');
   if(!g)return null;
-  g.fillStyle='#F6F9FB';g.fillRect(0,0,W,H);
-  g.fillStyle='#FFFFFF';g.fillRect(28,28,W-56,H-56);
-  g.strokeStyle='#E3EAF0';g.lineWidth=2;g.strokeRect(28,28,W-56,H-56);
-  g.fillStyle='#1E88E5';g.fillRect(28,28,W-56,10);
-  g.fillStyle='#263238';g.font='700 52px "Hiragino Sans","Noto Sans JP",sans-serif';
-  g.fillText(model.title,pad,120,W-2*pad-(model.trees?270:0));
-  if(model.sub){g.fillStyle='#78909C';g.font='400 34px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(model.sub,pad,168,W-2*pad-(model.trees?270:0))}
-  /* v56 item 7: the habit report wears the app's own peanut-face
-     trees in its header (hand-drawn on canvas from the same
-     geometry as the splash/icon SVG trees — trunk, blob canopy,
-     dot eyes, smile, pink cheeks). Kept in the header's right
-     corner, clear of the title and every row. */
-  if(model.trees&&typeof Path2D!=='undefined'){
+  g.fillStyle='#FAF5E9';g.fillRect(0,0,W,H);
+  g.fillStyle='#263238';g.font='700 78px "Hiragino Sans","Noto Sans JP",sans-serif';
+  g.fillText(model.title,pad,170,W-2*pad);
+  if(model.sub){g.fillStyle='#6E8896';g.font='400 51px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(model.sub,pad,248,W-2*pad)}
+  let y=headH;
+  for(const ln of rows){
+    if(ln.head){g.fillStyle='#1E88E5';g.font='700 57px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(ln.text,pad,y+78,W-2*pad)}
+    else{
+      if(!ln.muted){
+        g.strokeStyle=ln.done?'#43A047':'#A9BCC4';g.lineWidth=4.5;
+        g.strokeRect(pad,y+33,54,54);
+        if(ln.done){g.strokeStyle='#43A047';g.lineWidth=7.5;g.beginPath();g.moveTo(pad+12,y+60);g.lineTo(pad+24,y+75);g.lineTo(pad+45,y+42);g.stroke()}
+      }
+      g.fillStyle=ln.muted?'#8496A1':(ln.done?'#7A8F99':'#37474F');
+      g.font='400 60px "Hiragino Sans","Noto Sans JP",sans-serif';
+      const tx=ln.muted?pad:pad+84;
+      g.fillText(ln.text,tx,y+78,W-tx-pad-(ln.note?450:0));
+      if(ln.done&&!model.noStrike){const w=g.measureText(ln.text).width;g.strokeStyle='#7A8F99';g.lineWidth=3;g.beginPath();g.moveTo(tx,y+57);g.lineTo(tx+Math.min(w,W-tx-pad-(ln.note?450:0)),y+57);g.stroke()} // strike = "bought" semantics only; the habit report sets noStrike (a green tick already says done)
+      if(ln.note){g.fillStyle='#8496A1';g.font='400 45px "Hiragino Sans","Noto Sans JP",sans-serif';const nw=g.measureText(ln.note).width;g.fillText(ln.note,W-pad-Math.min(nw,420),y+78)}
+    }
+    y+=rowH;
+  }
+  /* The tree row: the splash's six trees in splash order, with the
+     splash canopy/ink colours and relative sizes, baseline-aligned
+     along the bottom — hand-drawn on canvas from the same geometry
+     as the splash/icon SVG trees (trunk, blob canopy, dot eyes,
+     smile, pink cheeks). */
+  if(typeof Path2D!=='undefined'){
     const tree=(x,y,s,canopy,ink)=>{g.save();g.translate(x,y);g.scale(s,s);
       g.fillStyle='#9A6B4F';g.beginPath();g.moveTo(49,90);g.lineTo(51,90);g.quadraticCurveTo(55,90,55,94);g.lineTo(55,106);g.quadraticCurveTo(55,110,51,110);g.lineTo(49,110);g.quadraticCurveTo(45,110,45,106);g.lineTo(45,94);g.quadraticCurveTo(45,90,49,90);g.fill();
       g.fillStyle=canopy;g.fill(new Path2D('M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z'));
@@ -3122,26 +3241,11 @@ async function drawListPNG(model){
       g.strokeStyle=ink;g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.arc(50,61,8.5,Math.PI*0.12,Math.PI*0.88);g.stroke();
       g.fillStyle='rgba(239,125,155,.55)';g.beginPath();g.arc(30,64,5,0,7);g.arc(70,64,5,0,7);g.fill();
       g.restore()};
-    tree(W-316,36,1.18,'#7FB069','#2F4A24');
-    tree(W-168,74,0.82,'#F2C94C','#6B5320');
-  }
-  let y=headH;
-  for(const ln of rows){
-    if(ln.head){g.fillStyle='#1E88E5';g.font='700 38px "Hiragino Sans","Noto Sans JP",sans-serif';g.fillText(ln.text,pad,y+52,W-2*pad)}
-    else{
-      if(!ln.muted){
-        g.strokeStyle=ln.done?'#43A047':'#B0BEC5';g.lineWidth=3;
-        g.strokeRect(pad,y+22,36,36);
-        if(ln.done){g.strokeStyle='#43A047';g.lineWidth=5;g.beginPath();g.moveTo(pad+8,y+40);g.lineTo(pad+16,y+50);g.lineTo(pad+30,y+28);g.stroke()}
-      }
-      g.fillStyle=ln.muted?'#90A4AE':(ln.done?'#78909C':'#37474F');
-      g.font='400 40px "Hiragino Sans","Noto Sans JP",sans-serif';
-      const tx=ln.muted?pad:pad+56;
-      g.fillText(ln.text,tx,y+52,W-tx-pad-(ln.note?300:0));
-      if(ln.done&&!model.noStrike){const w=g.measureText(ln.text).width;g.strokeStyle='#78909C';g.lineWidth=2;g.beginPath();g.moveTo(tx,y+38);g.lineTo(tx+Math.min(w,W-tx-pad-(ln.note?300:0)),y+38);g.stroke()} // strike = "bought" semantics only; the habit report sets noStrike (a green tick already says done)
-      if(ln.note){g.fillStyle='#90A4AE';g.font='400 30px "Hiragino Sans","Noto Sans JP",sans-serif';const nw=g.measureText(ln.note).width;g.fillText(ln.note,W-pad-Math.min(nw,280),y+52)}
-    }
-    y+=rowH;
+    const TS=[[58,'#B5E48C','#3E5A2A'],[76,'#86C756','#3E5A2A'],[64,'#F2C94C','#6B5320'],[84,'#7FB069','#2F4A24'],[62,'#F5A9C0','#7A3B4F'],[54,'#EF8F7B','#6E3527']];
+    const K=2.6,GAP=36,base=H-46;
+    const totW=TS.reduce((a,t)=>a+t[0]*K,0)+GAP*(TS.length-1);
+    let tx=(W-totW)/2;
+    for(const [w,canopy,ink] of TS){const s=w*K/100;tree(tx,base-110*s,s,canopy,ink);tx+=w*K+GAP}
   }
   return new Promise(res=>cv.toBlob?cv.toBlob(res,'image/png'):res(null));
 }
@@ -3344,7 +3448,7 @@ function shopHTML(){
   const histRows=[...dlists].filter(d=>isBought(d)).sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||(a.list_date<b.list_date?1:a.list_date>b.list_date?-1:0)||String(b.created_at||'').localeCompare(String(a.created_at||''))).slice(0,30);
   const hrow=d=>{const cnt=ditems.filter(i=>i.day_list_id===d.id).length;
     return `<div class="hrow"${dayColorV49&&d.color?` style="--lc:${esc(d.color)}"`:''}><button class="di" data-a="dgo2" data-id="${d.id}"><span class="ic2">${lic('cal')}</span><span class="nm hnm"><span class="ht1">${esc(dayName(d))}</span><span class="ht2">${fmtDayS(d.list_date)}</span>${dayMemoV49&&d.memo?`<span class="ht2">📝 ${esc(d.memo)}</span>`:''}</span><i>${cnt||''}</i></button>`
-    +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',16)}</button>`:'')
+    +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',18)}</button>`:'')
     // v48 (item 3): 記録 rows are directly EDITABLE (✎ opens the full
     // day-list editor: name, date assignment, items) and DELETABLE
     // (trash = delDayList, with the app's undo toast) — no more
@@ -3701,8 +3805,55 @@ function diaReadEdit(el){
   if(!blocks.some(b=>/<(b|i|u)>/.test(b)))return blocks.map(b=>diaUnesc(txt(b))).join('\n\n');
   return RICH_PRE+blocks.join('\n\n');
 }
-const diaEntryBlock=(e,q)=>`<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div><div class="diapaper">${e.title?`<div class="diatitlein">${esc(e.title)}</div>`:''}${diaParas(e.body,q)}</div></div>`;
-const diaMonNav=()=>`<div class="diamon"><button class="sec ic" data-a="diamo" data-v="-1" aria-label="‹">‹</button><b>${diaMon.toLocaleString(LOC[lang],{year:'numeric',month:'long'})}</b><span><button class="sec ic" data-a="diatoday">${t('ctoday')}</button> <button class="sec ic" data-a="diamo" data-v="1" aria-label="›">›</button></span></div>`;
+/* v57 item 7: diary entries in LISTS are preview blocks, not the
+   full paper — date/mood divider (centred, v56 item 4), then title
+   + a plain-text body excerpt on a pale paper card; tapping opens
+   the entry through the existing diago path (calendar day panel +
+   editor). An entry with no stored title borrows its first
+   sentence for the title line, and its preview starts after that
+   sentence. Search still FILTERS on the full plain text (see
+   diaSearchHTML) — only the rendering is excerpted, centred on the
+   match when a query is active. */
+const diaHLtxt=(s,q)=>{
+  if(!q)return esc(s);
+  const ls=String(s).toLowerCase(),lq=q.toLowerCase();let out='',i=0;
+  for(;;){const j=ls.indexOf(lq,i);if(j<0){out+=esc(s.slice(i));break}out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>';i=j+q.length}
+  return out;
+};
+const diaTitleOf=e=>{
+  const tt=String(e.title||'').trim();if(tt)return tt;
+  const p=diaPlain(e.body||'').trim();if(!p)return '';
+  const cut=p.search(/[。．.!?！？\n]/);
+  if(cut>0&&cut<=60)return p.slice(0,cut+1);
+  return p.slice(0,40)+(p.length>40?'…':'');
+};
+const diaPreviewOf=(e,q)=>{
+  const p=diaPlain(e.body||'').replace(/\s*\n\s*/g,' ').trim();
+  if(!p)return '';
+  if(q){const i=p.toLowerCase().indexOf(String(q).toLowerCase());if(i>=0){const st=Math.max(0,i-30),en=Math.min(p.length,i+String(q).length+70);return (st>0?'…':'')+p.slice(st,en)+(en<p.length?'…':'')}}
+  let rest=p;
+  if(!String(e.title||'').trim()){
+    const cut=p.search(/[。．.!?！？]/);
+    if(cut>0&&cut<=60)rest=p.slice(cut+1).trim();
+    else if(p.length>40)rest=p.slice(40).trim();
+  }
+  return rest.slice(0,100)+(rest.length>100?'…':'');
+};
+const diaEntryBlock=(e,q)=>{
+  const ttl=diaTitleOf(e),pv=diaPreviewOf(e,q);
+  return `<div class="diaent" data-a="diago" data-v="${e.entry_date}" role="button" tabindex="0" aria-label="${diaDiv(e.entry_date)}"><div class="diadiv"><span>${diaDiv(e.entry_date)}</span>${e.mood?`<span class="diaface">${moodSVG(e.mood,20)}</span>`:''}</div>${(ttl||pv)?`<div class="diaprev">${ttl?`<b class="diapt">${diaHLtxt(ttl,q)}</b>`:''}${pv?`<p class="diapp">${diaHLtxt(pv,q)}</p>`:''}</div>`:''}</div>`;
+};
+const diaMonthEnts=(y,m)=>diary.filter(e=>{const d=new Date(e.entry_date+'T12:00:00');return d.getFullYear()===y&&d.getMonth()===m}).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
+/* v57 item 7a: the calendar view's under-panel month list. A month
+   with no entries renders NOTHING here (the day panel above already
+   offers the Write button — no extra empty-state copy). */
+const diaMonthListHTML=(y,m)=>{const ents=diaMonthEnts(y,m);return ents.length?`<div class="diacallist">${ents.map(e=>diaEntryBlock(e)).join('')}</div>`:''};
+/* v57 item 6: the diary month nav is ONE row of text-sized,
+   frameless controls — ‹ 2026年12月 › grouped left, 今日 at the
+   far right — every glyph the same size as the month title itself
+   (the old boxed .sec.ic buttons dwarfed it). Padding keeps the
+   touch targets generous. */
+const diaMonNav=()=>`<div class="diamon"><span class="dmgrp"><button class="dmnavb" data-a="diamo" data-v="-1" aria-label="‹">‹</button><b>${diaMon.toLocaleString(LOC[lang],{year:'numeric',month:'long'})}</b><button class="dmnavb" data-a="diamo" data-v="1" aria-label="›">›</button></span><button class="dmnavb" data-a="diatoday">${t('ctoday')}</button></div>`;
 function diaCalHTML(){
   const y=diaMon.getFullYear(),m=diaMon.getMonth();
   const first=new Date(y,m,1),off=(first.getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),dpm=new Date(y,m,0).getDate();
@@ -3726,11 +3877,14 @@ function diaCalHTML(){
   +`<div class="diapanel">`
   +(se?`<div class="diapaper">${se.title?`<div class="diatitlein">${esc(se.title)}</div>`:''}${diaParas(se.body)}</div><div class="row"><button class="sec ic" data-a="diadel" data-v="${diaSel}" aria-label="${t('del')}">${lic('trash',18)}</button><button class="pri ic" data-a="diaedit" data-v="${diaSel}" aria-label="${t('edit')}">✎</button></div>`
       :`<div class="row"><button class="pri" data-a="diaedit" data-v="${diaSel}">✎ ${t('diaWrite')}</button></div>`)
-  +`</div>`;
+  +`</div>`
+  /* v57 item 7a: below the panel (and its Write button) — the
+     displayed month's written entries as preview blocks. */
+  +diaMonthListHTML(y,m);
 }
 function diaListHTML(){
   const y=diaMon.getFullYear(),m=diaMon.getMonth();
-  const ents=diary.filter(e=>{const d=new Date(e.entry_date+'T12:00:00');return d.getFullYear()===y&&d.getMonth()===m}).sort((a,b)=>a.entry_date<b.entry_date?1:-1);
+  const ents=diaMonthEnts(y,m);
   return diaMonNav()+(ents.length?ents.map(e=>diaEntryBlock(e)).join(''):`<p class="diaempty">${t('diaEmpty')}</p>`);
 }
 function diaSearchHTML(){
@@ -4485,14 +4639,14 @@ $('app').addEventListener('click',async e=>{
   // v51 item 13: dpickopen is GONE — the date input itself covers the
   // row (see .dpickcover), so taps land on it directly; its change
   // event is handled by the global change listener (data-dpick).
-  else if(a==='dassign'){shopHi=null;const v=b.dataset.v;if(v==='next'){shopDate=NEXT_DATE;shopPick=false;shopPickUnset=false}else if(v==='today'){shopDate=null;shopPick=false;shopPickUnset=false}else{shopPick=true;/* v55 item 11: pick mode never pre-fills today — until a date is chosen the zone shows the choose-a-date field (shopDate stays at today's fallback purely as state) */if(!shopDate||shopDate===NEXT_DATE){shopDate=ymd(new Date());shopPickUnset=true}}render()}
+  else if(a==='dassign'){shopHi=null;const v=b.dataset.v;if(v==='next'){shopDate=NEXT_DATE;shopPick=false;shopPickUnset=false}else if(v==='today'){shopDate=null;shopPick=false;shopPickUnset=false}else{shopPick=true;/* v55 item 11: pick mode never pre-fills today — until a date is chosen the zone shows the choose-a-date field (shopDate stays at today's fallback purely as state) */if(!shopDate||shopDate===NEXT_DATE){shopDate=ymd(new Date());shopPickUnset=true}}render();if(v==='pick')openDatePicker(document.querySelector('.dpickcover'))} // v57 item 8: tapping 指定日期 opens the picker in the SAME tap (the .dpickcover input in the date row)
   else if(a==='sladd')openSlist()
   else if(a==='sledit')openSlist(id)
   else if(a==='sldel')await delSlist(id)
   else if(a==='siadd'){const inp=$('si-n'),tx=inp?inp.value.trim():'';if(tx){const v={list_id:id,title:tx,sort_order:litems.filter(i=>i.list_id===id).length};const{data,error}=await sb.from('list_items').insert(v).select().single();if(error)alert(error.message);else{litems.push(data);render()}}}
   else if(a==='stog'){/* v55 item 8: a pool tick is now a plain SELECTION (the schedule bar below does the assigning); it no longer opens the day picker */
     if(litems.some(x=>x.id===id)){if(poolSel.has(id))poolSel.delete(id);else poolSel.add(id);render()}}
-  else if(a==='sched'){const v=b.dataset.v;if(v==='pick'){schedPick=true;schedDate='';render()}else{await doSched(v==='next'?NEXT_DATE:ymd(new Date()))}}
+  else if(a==='sched'){const v=b.dataset.v;if(v==='pick'){schedPick=true;schedDate='';render();openDatePicker($('sched-d'))}else{await doSched(v==='next'?NEXT_DATE:ymd(new Date()))}}
   else if(a==='schedgo'){const inp=$('sched-d');if(inp&&inp.value)await doSched(inp.value);else alert(t('chooseDate'))}
   else if(a==='slmanage'){shopManage=true;render()}
   else if(a==='smback'){shopManage=false;render()}
@@ -4590,7 +4744,16 @@ async function delCategory(id){
 }
 $('app').addEventListener('change',e=>{catFieldSave(e.target)});
 $('app').addEventListener('change',e=>{if(e.target.id==='bgf')upBg(e.target.files[0])});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.invcal){if(myInvite)saveInvite(e.target.value,myInvite.code);return}if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;poolSel.clear();schedPick=false;schedName='';render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;shopPickUnset=false;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='sched-d'){schedDate=e.target.value||'';return}if(e.target.dataset&&e.target.dataset.invcal){if(myInvite)saveInvite(e.target.value,myInvite.code);return}if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;poolSel.clear();schedPick=false;schedName='';render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;shopPickUnset=false;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
+/* v57 item 8: if the auto-opened schedule-bar picker is dismissed
+   WITHOUT a date (cancel / tap away), the bar collapses back to
+   the un-picked state instead of leaving a blank field behind.
+   The 400ms guard keeps a picker's own open/close focus churn from
+   collapsing it instantly; a chosen date (value non-empty) or any
+   other field is untouched. */
+document.addEventListener('focusout',e=>{
+  if(e.target&&e.target.id==='sched-d'&&schedPick&&!e.target.value&&Date.now()-_dpickOpenedAt>400){schedPick=false;schedDate='';render()}
+});
 // v42: plans keyword search filters as you type — only the list container
 // re-renders, so the input keeps focus and caret while typing.
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pq'){pQ=e.target.value;const pl=document.getElementById('plist');if(pl)pl.innerHTML=planListHTML([...plans].sort((a,b)=>String(a.start_at||'9999').localeCompare(String(b.start_at||'9999'))||String(a.created_at).localeCompare(String(b.created_at))))}});
