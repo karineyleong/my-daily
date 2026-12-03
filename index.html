@@ -599,7 +599,10 @@ input.pc{margin:0}
    zone tabs above it. Selected = pale-blue fill + accent text,
    not a solid accent block. */
 .dabtn{flex:1;padding:5px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--card);color:var(--mut);cursor:pointer;font-size:12.5px;white-space:nowrap}
-.dabtn.on{background:#DCE9F7;color:var(--ac);border-color:var(--ac);font-weight:700}
+/* v59 item 2a: the picked mode chip is a SOLID accent fill with
+   white text (v55's pale-blue fill superseded — one neutral chip
+   family, the accent only on the picked chip). */
+.dabtn.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
 dialog .dassign{margin:var(--sp3) 0}
 /* ===== v49 design pass =====
    Item 4 (row breathing room): item rows gain horizontal padding —
@@ -942,7 +945,87 @@ input.ined[type="date"]{font-weight:600}
 .diapt{display:block;font-weight:700;font-size:var(--fs3);color:#4A4033;overflow-wrap:anywhere}
 .diapp{margin:3px 0 0;font-size:var(--fs4);line-height:1.55;color:#6B5F49;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .diacallist{margin-top:var(--sp4)}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v58)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v58)</p></main><dialog id="dlg"></dialog>
+/* ================= v59 ================= */
+/* item 1: the 指定日期 chips carry a REAL date input spread over
+   the chip (.dpickchip > .dpickcover) so the tap itself opens the
+   platform picker — see the dassign/schedBar markup note. */
+.dpickchip{position:relative;flex:1;display:flex;min-width:0}
+.dpickchip .dabtn{flex:1}
+.dpickchip .dpickcover{border-radius:999px}
+/* item 2a: mode chips — the v56 pastel trio (lavender/blue/mint)
+   and its inset 2px "thick ring" picked state are overridden to
+   ONE neutral family: light grey fill, dark grey text; the picked
+   chip is the accent as a SOLID fill with white text (the user:
+   too many colours, and the thick outline looks ugly). Mirrors
+   every v56 nth-child selector so the cascade lands the same in
+   the plan-zone row, the pool schedule bar and the editor sheet. */
+.dassign .dabtn,.schedbar .dabtn{border-color:transparent}
+.dassign .dabtn:nth-child(1),.schedbar .dabtn:nth-child(1),
+.dassign .dabtn:nth-child(2),.schedbar .dabtn:nth-child(2),
+.dassign .dabtn:nth-child(3),.schedbar .dabtn:nth-child(3){background:#EDF1F5;color:#546E7A}
+.dassign .dabtn.on,.schedbar .dabtn.on{background:var(--ac);color:#fff;box-shadow:none}
+.dassign .dabtn:nth-child(1).on,.schedbar .dabtn:nth-child(1).on,
+.dassign .dabtn:nth-child(2).on,.schedbar .dabtn:nth-child(2).on,
+.dassign .dabtn:nth-child(3).on,.schedbar .dabtn:nth-child(3).on{background:var(--ac);color:#fff}
+/* item 2b: the planned-list title bar loses its saturated colour
+   fill (the v58 one-row shape is kept: name + progress + the
+   edit/delete pair + fold chevron). White bar, dark title, grey
+   progress, plain dark line-icon buttons with NO translucent
+   chip behind them, muted chevron — the list colour survives
+   ONLY as a 4px stripe on the left edge (inset shadow in --dlc). */
+.dlname{background:var(--card);color:var(--ink);box-shadow:inset 4px 0 0 var(--dlc,#43A047);border:0;border-bottom:1px solid var(--ln);padding:5px 8px 5px 14px}
+.dlname .dlprog{color:var(--mut);opacity:1}
+.dlname .dlic{background:transparent;color:var(--ink)}
+.dlname .dlic:active{background:rgba(34,48,60,.07)}
+.dlname .dlchev{color:var(--mut);opacity:1}
+/* item 2e: the memo tab's list-name bar follows the SAME rule as
+   2b (the simplification principle applied page-wide): the v56
+   solid colour bar becomes a light bar — pale neutral fill, dark
+   bold text, the list colour only as the 4px left stripe, and a
+   dark dropdown chevron. */
+.poolname{background:#F4F7FA;border:1px solid var(--ln);box-shadow:inset 4px 0 0 var(--lc,#43A047);padding-top:2px;padding-bottom:2px;padding-left:10px}
+.poolname select{color:var(--ink)}
+.poolname::after{border-right-color:var(--mut);border-bottom-color:var(--mut)}
+/* item 2f: the zone frames stop wearing the list colour — a
+   neutral hairline only; colour lives in the bars' stripes and
+   the 已購 rows' inset bar, nowhere else on the page. */
+.daybox{border:1px solid var(--ln)}
+.poolbox{border:1px solid var(--ln)}
+.poolbox .selrow select{border-color:var(--ln)}
+/* item 2c: shop item rows are a DIVIDER LIST, not stacked white
+   cards — inside the shopping page the swipe wrapper's inner
+   loses its card fill, so rows share the page background and
+   read as one list separated by the .task hairlines, like To Do
+   and habits. The red delete underlay still paints behind the
+   row while it slides. Scoped to .shop: other pages' swipe rows
+   keep their card inners. */
+.shop .swp{border-radius:0}
+.shop .swp-in{background:transparent}
+/* v59 acceptance fix: with the row face transparent (above), the
+   delete strip's WHITE glyphs (the .swp-del button is background:
+   none + color:#fff) painted straight through the face at rest —
+   a faint 刪除 + trash outline ghosted at the left of every shop
+   item row. The strip is only ever revealed while its wrapper is
+   .swiping or .open — the same two states that paint its red
+   backdrop — so it stays visibility:hidden in every other state:
+   at rest there is nothing under the row to show through, on any
+   surface colour. Scoped to .shop: other pages' swipe inners are
+   opaque cards and keep their always-rendered strips. */
+.shop .swp-bg{visibility:hidden}
+.shop .swp.open .swp-bg,.shop .swp.swiping .swp-bg{visibility:visible}
+/* the divider itself: with the card fill gone, each shop item
+   row carries the hairline on its bottom edge (the title bar's
+   own bottom border separates the first row; the line under the
+   last row separates the list from the action row / add form). */
+.shop .task{border-bottom:1px solid var(--ln)}
+/* item 2d: the 新增項目 / 已購買 pair stays side by side (v58)
+   but lighter — add is a borderless accent TEXT button; bought
+   keeps the accent fill at a normal button height instead of a
+   tall slab. */
+.dlact{margin-top:10px;align-items:center}
+.dlact button{padding:9px 10px}
+.dlact [data-a="diadd"]{background:none;border:0;color:var(--ac);font-weight:700}
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v59)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v59)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -3383,7 +3466,7 @@ function shopHTML(){
   /* v56 item 19: the bar's bottom row is a 清單名 field, prefilled
      with the current master list's name — scheduling lands in a
      planned list under the name AS TYPED. */
-  const schedBar=poolSel.size&&cur?`<div class="schedbar"><span class="sb-t">${t('schedWhen')} · ${t('selN')} ${poolSel.size}</span><span class="sb-btns"><button class="dabtn" data-a="sched" data-v="next">${t('nextTime')}</button><button class="dabtn" data-a="sched" data-v="today">${t('dToday')}</button><button class="dabtn" data-a="sched" data-v="pick">${t('pickDate')}</button></span>${schedPick?`<span class="sb-date"><input type="date" id="sched-d" value="${esc(schedDate)}" aria-label="${t('pickDate')}"><button class="pri" data-a="schedgo">${t('done')}</button></span>`:''}<span class="sb-name"><label for="sched-nm">${t('listName')}</label><input id="sched-nm" type="text" maxlength="20" value="${esc(schedName||catName(cur))}" autocomplete="off"></span></div>`:'';
+  const schedBar=poolSel.size&&cur?`<div class="schedbar"><span class="sb-t">${t('schedWhen')} · ${t('selN')} ${poolSel.size}</span><span class="sb-btns"><button class="dabtn" data-a="sched" data-v="next">${t('nextTime')}</button><button class="dabtn" data-a="sched" data-v="today">${t('dToday')}</button><span class="dpickchip"><button class="dabtn" data-a="sched" data-v="pick">${t('pickDate')}</button><input type="date" class="dpickcover" data-dpickbtn="sched" aria-label="${t('pickDate')}"></span></span>${schedPick?`<span class="sb-date"><input type="date" id="sched-d" value="${esc(schedDate)}" aria-label="${t('pickDate')}"><button class="pri" data-a="schedgo">${t('done')}</button></span>`:''}<span class="sb-name"><label for="sched-nm">${t('listName')}</label><input id="sched-nm" type="text" maxlength="20" value="${esc(schedName||catName(cur))}" autocomplete="off"></span></div>`:'';
   // v49: the 預定 zone's dropdown holds the date's PLANNED lists only —
   // a purchased list of the same date lives in the 已購 zone.
   const dgs=daysOf(vd).filter(d=>!isBought(d));
@@ -3432,7 +3515,7 @@ function shopHTML(){
        progress slot does not exist either — the plain meta line is
        then the ONLY progress display, so it stays for that case. */
     +(its.length?(dayNameV27?'':`<div class="meta">${dn2}/${its.length}</div>`)+its.map(ditemRow).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`)
-    +`<div class="row"><button class="sec" data-a="diadd" data-id="${d.id}">${lic('plus',14)} ${t('liAdd')}</button>${dayStatV49?`<button class="pri" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:''}</div>`)
+    +`<div class="row dlact"><button class="sec" data-a="diadd" data-id="${d.id}">${lic('plus',14)} ${t('liAdd')}</button>${dayStatV49?`<button class="pri" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:''}</div>`)
     +`</div>`};
   const addRow=''; // v54 item 4: the standalone ＋ row under the date row is REMOVED (the user's red-pen edit) — new planned lists still come from pool taps / the target picker; the blocks below now sit straight under the day head
   /* v55 item 11: pick mode entered via the chip with no date chosen
@@ -3457,7 +3540,18 @@ function shopHTML(){
   // ‹ date › row). The nav row's date label itself now opens the
   // picker (data-a="dpickopen" → the row's hidden date input).
   const dmode=shopDate===NEXT_DATE?'next':(shopPick||(shopDate&&shopDate!==td)?'pick':'today');
-  const assign=`<div class="dassign" role="group" aria-label="${t('pickDate')}"><button class="dabtn${dmode==='next'?' on':''}" data-a="dassign" data-v="next">${t('nextTime')}</button><button class="dabtn${dmode==='today'?' on':''}" data-a="dassign" data-v="today">${t('dToday')}</button><button class="dabtn${dmode==='pick'?' on':''}" data-a="dassign" data-v="pick">${t('pickDate')}</button></div>`;
+  /* v59 item 1: the 指定日期 chip carries a REAL date input spread
+     over it (.dpickchip). Root cause of the v58-era breakage: the
+     picker was opened PROGRAMMATICALLY (showPicker()/focus+click
+     on an input created by the same tap's render) — WKWebView
+     (the Muse app's in-app browser / iOS PWA) does not reliably
+     honour that, so the chip felt dead on the user's phone. Now
+     the user's tap lands on the input itself and the platform
+     opens its picker natively; the input's change (data-dpickbtn
+     branch in the change listener) applies the date. The button
+     underneath keeps the dassign handler as the no-input
+     fallback (keyboard / automation). */
+  const assign=`<div class="dassign" role="group" aria-label="${t('pickDate')}"><button class="dabtn${dmode==='next'?' on':''}" data-a="dassign" data-v="next">${t('nextTime')}</button><button class="dabtn${dmode==='today'?' on':''}" data-a="dassign" data-v="today">${t('dToday')}</button><span class="dpickchip"><button class="dabtn${dmode==='pick'?' on':''}" data-a="dassign" data-v="pick">${t('pickDate')}</button><input type="date" class="dpickcover" data-dpickbtn="assign" value="${esc(isNextD(vd)?td:vd)}" aria-label="${t('pickDate')}"></span></div>`;
   // v51 (item 11a): the old 下次 dayHead — a big centred 「下次」
   // repeating the attribution tab right above it — is GONE. In its
   // place, item 12's pager appears when 2+ next lists exist (list
@@ -3618,7 +3712,7 @@ function openDayList(id){
     +(dayMemoV49?`<label for="dl-m">${t('memo')}</label><input id="dl-m" type="text" maxlength="200" placeholder="${t('memoPh')}" value="${esc(mv)}">`:'')
     +(dayColorV49?`<label for="dl-cl">${t('color')}</label><input id="dl-cl" type="color" value="${esc(cv)}">`:'')
     +`<div class="row"><button class="sec" id="dl-x">${t('cancel')}</button><button class="pri" id="dl-s">${t('save')}</button></div>`;
-    dlg.querySelectorAll('[data-dlm]').forEach(b=>b.onclick=()=>{nm=$('dl-n').value;mode=b.dataset.dlm;draw();$('dl-n').focus()});
+    dlg.querySelectorAll('[data-dlm]').forEach(b=>b.onclick=()=>{nm=$('dl-n').value;mode=b.dataset.dlm;draw();/* v59 item 1b: entering pick mode surfaces the picker on the freshly drawn date field (the field itself is a plain visible input — a direct tap always works too); other modes keep the name focus. */if(mode==='pick'){const dtf=$('dl-dt');if(dtf)openDatePicker(dtf)}else $('dl-n').focus()});
     const dt=$('dl-dt');if(dt)dt.onchange=()=>{dv=dt.value||td};
     const mi=$('dl-m');if(mi)mi.oninput=e=>{mv=e.target.value};
     const ci=$('dl-cl');if(ci)ci.oninput=e=>{cv=e.target.value};
@@ -3675,7 +3769,7 @@ function openDayEditor(id){
     $('dl-n').oninput=e=>{nm=e.target.value};
     const mi=$('dl-m');if(mi)mi.oninput=e=>{mm=e.target.value};
     const ci=$('dl-cl');if(ci)ci.oninput=e=>{cv=e.target.value};
-    dlg.querySelectorAll('[data-dlm]').forEach(b=>b.onclick=()=>{nm=$('dl-n').value;mode=b.dataset.dlm;draw()});
+    dlg.querySelectorAll('[data-dlm]').forEach(b=>b.onclick=()=>{nm=$('dl-n').value;mode=b.dataset.dlm;draw();/* v59 item 1b: same as openDayList — pick mode surfaces the picker on the date field. */if(mode==='pick'){const dtf=$('dl-dt');if(dtf)openDatePicker(dtf)}});
     const dt=$('dl-dt');if(dt)dt.onchange=()=>{dv=dt.value||td};
     $('dl-del').onclick=async()=>{dlg.close();await delDayList(id)};
     $('dl-x').onclick=()=>dlg.close();
@@ -4843,7 +4937,7 @@ async function delCategory(id){
 }
 $('app').addEventListener('change',e=>{catFieldSave(e.target)});
 $('app').addEventListener('change',e=>{if(e.target.id==='bgf')upBg(e.target.files[0])});
-document.addEventListener('change',e=>{if(e.target.id==='sched-d'){schedDate=e.target.value||'';return}if(e.target.dataset&&e.target.dataset.invcal){if(myInvite)saveInvite(e.target.value,myInvite.code);return}if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;poolSel.clear();schedPick=false;schedName='';render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;shopPickUnset=false;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='sched-d'){schedDate=e.target.value||'';return}/* v59 item 1: the chip-cover inputs — a REAL tap opened the platform picker natively; its change applies the date (plan zone: jump straight to the picked day; schedule bar: reveal the date row pre-filled, ready for 完成). */if(e.target.dataset&&e.target.dataset.dpickbtn==='assign'){if(e.target.value){shopDate=e.target.value;shopPick=true;shopPickUnset=false;render()}return}if(e.target.dataset&&e.target.dataset.dpickbtn==='sched'){if(e.target.value){schedDate=e.target.value;schedPick=true;render()}return}if(e.target.dataset&&e.target.dataset.invcal){if(myInvite)saveInvite(e.target.value,myInvite.code);return}if(e.target.dataset&&e.target.dataset.shopsel){shopList=e.target.value||null;poolSel.clear();schedPick=false;schedName='';render();return}if(e.target.dataset&&e.target.dataset.dpick!==undefined){shopDate=e.target.value||ymd(new Date());shopPick=true;shopPickUnset=false;render();return}if(e.target.dataset&&e.target.dataset.dsel){if(e.target.dataset.dsel==='A')dA=e.target.value;else dB=e.target.value;render()}if(e.target.dataset&&e.target.dataset.pf){if(e.target.dataset.pf==='status')pFStatus=e.target.value;else if(e.target.dataset.pf==='type')pFType=e.target.value;else if(e.target.dataset.pf==='tag')pFTag=e.target.value;render()}});
 /* v57 item 8: if the auto-opened schedule-bar picker is dismissed
    WITHOUT a date (cancel / tap away), the bar collapses back to
    the un-picked state instead of leaving a blank field behind.
