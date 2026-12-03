@@ -320,7 +320,7 @@ dialog.full{height:93dvh;max-height:93dvh}
 .cd2.on{box-shadow:inset 0 0 0 2px var(--ac)}
 .hn{font-size:9px;line-height:1.2;color:#D0483E;text-align:center;overflow-wrap:anywhere}
 .hn2{font-size:var(--fs5);color:#D0483E;font-weight:600}
-/* v34: month view marks days with event BARS (category colour + title),
+/* v34: month view marks days with event BARS (scope colour since v58 + title),
    replacing the old single-dot marker. Max 3 bars + a "+N" overflow.
    v35: the 88px cell floor is GONE — month cells are content-height
    compact again (the v33 feel the user asked back); the bars were
@@ -336,6 +336,11 @@ dialog.full{height:93dvh;max-height:93dvh}
    v33: the export button left this row — export lives in the "…" menu only. */
 .calpills{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin:0 0 16px}
 .calpills .chip{padding:6px;font-size:var(--fs5);flex:none;height:32px;display:inline-flex;align-items:center}
+/* v58 item 1: each scope pill lights up in its OWN scope colour */
+.calpills .chip.scp-p.on{background:#E5537A;border-color:#E5537A;color:#fff}
+.calpills .chip.scp-s.on{background:#8FA382;border-color:#8FA382;color:#fff}
+.calpills .chip.scp-c.on{background:#1E88E5;border-color:#1E88E5;color:#fff}
+.evsc{font-weight:600}
 .calpills .mini{flex:none;padding:6px 8px!important;height:32px;display:inline-flex;align-items:center}
 @media (max-width:374px){.calpills .ck{display:none}}
 .wkrow{display:grid;gap:0}
@@ -349,7 +354,7 @@ dialog.full{height:93dvh;max-height:93dvh}
 .wkcol .wkh{font-size:8.5px;line-height:1.15;color:#D0483E;overflow-wrap:anywhere}
 .wkcol i{font-style:normal;font-size:10.5px;line-height:1.35;color:var(--ink);width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wkcol i.more2{color:var(--mut)}
-/* v34: week columns list events as colour bars (category colour + title). */
+/* v34: week columns list events as colour bars (scope colour since v58 + title). */
 .wkcol i.wb{background:var(--bc,#8FA382);color:#fff;border-radius:3px;padding:0 3px;font-size:9.5px;line-height:1.5;text-align:left;min-width:0}
 .yrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .yrmon{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 7px;text-align:left;cursor:pointer;color:var(--ink)}
@@ -641,6 +646,13 @@ dialog .dassign{margin:var(--sp3) 0}
 .dlcdot{width:10px;height:10px;border-radius:50%;flex:none}
 .swp-bg{background:transparent}
 .swp.open .swp-bg,.swp.swiping .swp-bg{background:var(--del)}
+/* v58 item 2: the event left-swipe strip — two self-coloured
+   action buttons on the right edge, no painted backdrop. */
+.swp-bg.swpl-bg{justify-content:flex-end;align-items:stretch;background:transparent}
+.swp.open .swpl-bg,.swp.swiping .swpl-bg{background:transparent}
+.swp-act{flex:none;width:76px;border:0;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 4px}
+.swp-copy{background:var(--ac)}
+.swp-del2{background:var(--del)}
 .hswp-bg{background:transparent}
 .hswp.go-r .hswp-bg{background:#43A047}
 .hswp.go-l .hswp-bg{background:#8A96A0}
@@ -833,8 +845,14 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 /* items 14/21: a planned list's name header is the same solid
    colour bar (white text); folded blocks show progress + chevron
    on the bar and hide the body. */
-.dlname{display:flex;align-items:center;gap:8px;background:var(--dlc,#43A047);color:#fff;font-weight:700;font-size:15px;border-radius:var(--r-md);padding:9px 12px;margin-bottom:6px}
+.dlname{display:flex;align-items:center;gap:8px;background:var(--dlc,#43A047);color:#fff;font-weight:700;font-size:15px;border-radius:var(--r-md);padding:5px 8px 5px 12px;margin-bottom:6px}
 .dlname .dlprog{margin-left:auto;font-weight:600;font-size:13px;opacity:.92;flex:none}
+/* v58 item 5: the in-bar edit/delete buttons — 38px squares in the
+   app's icon-button size, white glyphs on a translucent white
+   chip so they read on any list colour; the bar's slimmer vertical
+   padding keeps its height at 48px, not stretched by the buttons. */
+.dlname .dlic{flex:none;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:rgba(255,255,255,.20);color:#fff;font-size:15px;cursor:pointer;padding:0}
+.dlname .dlic:active{background:rgba(255,255,255,.40)}
 .dlname .dlchev{flex:none;font-size:13px;opacity:.92}
 .dlblock.folded .dlbody{display:none}
 .dlblock .dlname{cursor:pointer}
@@ -924,12 +942,12 @@ input.ined[type="date"]{font-weight:600}
 .diapt{display:block;font-weight:700;font-size:var(--fs3);color:#4A4033;overflow-wrap:anywhere}
 .diapp{margin:3px 0 0;font-size:var(--fs4);line-height:1.55;color:#6B5F49;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .diacallist{margin-top:var(--sp4)}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v57)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v57)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v58)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v58)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
 let _errT=null;
-const showErr=m=>{try{const s=String(m&&m.message||m||'');if(!s||/offline|failed to fetch|network|load failed/i.test(s))return;let d=document.querySelector('.errbar');if(!d){d=document.createElement('div');d.className='errbar';document.body.appendChild(d)}d.textContent='⚠ '+s.slice(0,90);clearTimeout(_errT);_errT=setTimeout(()=>{if(d.parentNode)d.remove()},6000)}catch(_){}};
+const showErr=m=>{try{const s=String(m&&m.message||m||'');if(!s||/offline|failed to fetch|network|load failed/i.test(s))return;let d=document.querySelector('.errbar');if(!d){d=document.createElement('div');d.className='errbar';document.body.appendChild(d)}d.innerHTML=lic('alert',14)+' ';d.appendChild(document.createTextNode(s.slice(0,90)));clearTimeout(_errT);_errT=setTimeout(()=>{if(d.parentNode)d.remove()},6000)}catch(_){}};
 addEventListener('error',e=>showErr(e.message));addEventListener('unhandledrejection',e=>showErr(e.reason&&e.reason.message||e.reason));
 const SB_URL='https://gogkijhkxbdinddmooli.supabase.co';
 const SB_KEY='sb_publishable_T3jL6eAMlJ72rRk3lOq0tA_dePoGFIs';
@@ -1401,6 +1419,17 @@ const tabVisible=k=>k==='set'||!tabHidden.has(k);
 let calView='list';try{const _cv=localStorage.mdcalview;if(['list','year','month','week','day'].includes(_cv))calView=_cv}catch(e){}
 const myCal=id=>shareCals.find(c=>c.id===id),calName=id=>(myCal(id)||{}).name||'';
 const evVisible=e=>e.calendar_id?(visShared&&calVis[e.calendar_id]!==false&&!!myCal(e.calendar_id)):(e.scope==='company'?visComp:e.scope==='shared'?visShared:visPriv);
+/* v58 item 1: events are colour-coded by SCOPE （區分）, per event —
+   company blue (the app accent), private rose (the diary rose),
+   shared sage (the green the chips already wore). An event on a
+   shared calendar counts as shared. The scope colour drives the
+   month/week bars, the day-row bar + scope tag and the filter
+   pills; it REPLACES the event-category colour in those spots
+   (the category still shows as its own name line in the row).
+   Plain tasks (no scope) keep a neutral grey bar. */
+const scopeOf=e=>e.calendar_id?'shared':(e.scope==='company'?'company':e.scope==='shared'?'shared':'private');
+const SCOPEC={private:'#E5537A',company:'#1E88E5',shared:'#8FA382'};
+const TASKBC='#8A96A0';
 const kids=id=>tasks.filter(x=>x.parent_id===id),catOf=id=>cats.find(c=>c.id===id);
 const T0=d=>d?+new Date(d):1e18;
 const cmp=(a,b)=>(b.importance-a.importance)||(T0(a.due_at)-T0(b.due_at))||(a.created_at<b.created_at?-1:1);
@@ -1652,8 +1681,8 @@ function drawer(){
   // Its glyph is now ＋ (tap = open list management, the old ✎ edit mode);
   // while managing it flips to ✓ (done), exactly as before. Other pages'
   // drawers keep the app title and have no such button.
-  const head=`<div class="ov${dr?' op':''}" data-a="dr"></div><aside class="dr${dr?' op':''}" aria-label="${t('menu')}"><div class="dh">${(tab==='todo'||tab==='habit')?`<button class="sec ic" data-a="dredit" style="margin-left:auto" aria-label="${t('edit')}">${drEdit?'✓':'＋'}</button>`:`<b>${tab==='lists'?t('history'):appTitle()}</b>`}</div>`;
-  const editRows=(arr,kind)=>arr.map(c=>`<div class="row" style="align-items:center"><input type="text" class="em" maxlength="8" value="${esc(c.icon||'')}" data-ci="${c.id}" aria-label="${t('emoji')}"><input type="text" maxlength="20" value="${esc(catName(c))}" data-cn="${c.id}" aria-label="${t('listName')}"><input type="color" value="${c.color||'#8FA382'}" data-cc="${c.id}" aria-label="${t('color')}"><button class="sec" data-a="cdel" data-id="${c.id}" aria-label="${t('del')}">✕</button></div>`).join('')+`<div class="row"><button class="sec" data-a="${kind==='habit'?'nlh':'nl'}">＋ ${t('addOnly')}</button></div>`;
+  const head=`<div class="ov${dr?' op':''}" data-a="dr"></div><aside class="dr${dr?' op':''}" aria-label="${t('menu')}"><div class="dh">${(tab==='todo'||tab==='habit')?`<button class="sec ic" data-a="dredit" style="margin-left:auto" aria-label="${t('edit')}">${drEdit?lic('check',16):lic('plus',16)}</button>`:`<b>${tab==='lists'?t('history'):appTitle()}</b>`}</div>`;
+  const editRows=(arr,kind)=>arr.map(c=>`<div class="row" style="align-items:center"><input type="text" class="em" maxlength="8" value="${esc(c.icon||'')}" data-ci="${c.id}" aria-label="${t('emoji')}"><input type="text" maxlength="20" value="${esc(catName(c))}" data-cn="${c.id}" aria-label="${t('listName')}"><input type="color" value="${c.color||'#8FA382'}" data-cc="${c.id}" aria-label="${t('color')}"><button class="sec" data-a="cdel" data-id="${c.id}" aria-label="${t('del')}">${lic('x',14)}</button></div>`).join('')+`<div class="row"><button class="sec" data-a="${kind==='habit'?'nlh':'nl'}">${lic('plus',13)} ${t('addOnly')}</button></div>`;
   if(tab==='habit'){
     const act=habits.filter(h=>!h.archived);
     return head+(drEdit?editRows(hlists,'habit'):`${it('hnav','all',lic('inbox'),t('all'),act.length,hlistView==='all')}${hlists.map(c=>it('hnav',c.id,c.icon||'📁',esc(catName(c)),act.filter(h=>h.list_id===c.id).length,hlistView===c.id)).join('')}`)+'</aside>';
@@ -1697,7 +1726,7 @@ function drawer(){
     const hrow=d=>{const on=(shopDate||ymd(new Date()))===d.list_date&&curDayList(d.list_date)===d,cnt=ditems.filter(i=>i.day_list_id===d.id).length;
       return `<div class="hrow"><button class="di${on?' on':''}" data-a="dgo2" data-id="${d.id}"><span class="ic2">${lic('cal')}</span><span class="nm hnm"><span class="ht1">${esc(dayName(d))}</span><span class="ht2">${fmtDayS(d.list_date)}</span></span><i>${cnt||''}</i></button>`
       +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',18)}</button>`:'')
-      +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">✎</button>`:'')
+      +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">${lic('edit',16)}</button>`:'')
       +`</div>`};
     return head
       +(rows.length?rows.map(hrow).join(''):`<p class="meta" style="padding:4px 2px">${t('histNone')}</p>`)
@@ -1751,7 +1780,33 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
   +`<p class="meta">${esc(session.user.email)}</p><div class="row setrow">${nBtn}<button class="sec" data-a="lo">${lic('logout',15)} ${t('out')}</button></div>`};
 const LOC={zh:'zh-TW',ja:'ja-JP',en:'en-US'},WK={zh:'一二三四五六日',ja:'月火水木金土日',en:'MTWTFSS'};
 const ICON={habit:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',study:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9.5 4a2.5 2.5 0 0 1 5 0M9 11h6M9 15h4"/>',lists:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',fin:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',diary:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17"/><path d="M12.5 8.5h4M12.5 12h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
-const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',share:'<path d="M12 15V3.5"/><path d="M7 7.3L12 2.6l5 4.7"/><path d="M5 12.5V20a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.6-3 2.7-4.7 5.4-4.7s4.8 1.7 5.4 4.7"/><path d="M15.6 5.1a3.4 3.4 0 0 1 0 5.8M17.9 15.3c1.5.8 2.4 2.2 2.7 4.3"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3.5h2.2l2.2 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L20 7.5H6"/>',stopw:'<path d="M9.5 2.8h5"/><path d="M12 2.8V6"/><circle cx="12" cy="13.2" r="7.3"/><path d="M12 9.9v3.3l2.5 1.7"/>',pin:'<path d="M8.5 3.8h7a1.7 1.7 0 0 1 0 3.4h-7a1.7 1.7 0 0 1 0-3.4z"/><path d="M10.2 7.2h3.6l-.7 4.4a1.3 1.3 0 0 1-2.2 0z"/><path d="M12 13.2v7.4"/>',sliders:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15" cy="8.5" r="2.3"/><circle cx="9" cy="15.5" r="2.3"/>',inbox:'<path d="M3.5 13.5L5.8 5A1.5 1.5 0 0 1 7.3 4h9.4a1.5 1.5 0 0 1 1.5 1l2.3 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H9l1.3 2h3.4l1.3-2h5.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',calplus:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13.2v5M9.5 15.7h5"/>',sunrise:'<path d="M12 8.5V3"/><path d="M9.2 5.8L12 3l2.8 2.8"/><path d="M5.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M2.5 20h19"/><path d="M5 16.5H3M21 16.5h-2"/>',checkc:'<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.8-5.4"/>',alert:'<path d="M12 4.2L2.9 19.5h18.2z"/><path d="M12 10v4.2"/><path d="M12 17.3h.01"/>',tag:'<path d="M3.8 3.8h7L20.3 13.3a1.9 1.9 0 0 1 0 2.7l-4.3 4.3a1.9 1.9 0 0 1-2.7 0L3.8 10.8z"/><circle cx="8.2" cy="8.2" r="1.5"/>',chart:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',coin:'<circle cx="12" cy="12" r="8.6"/><path d="M15.3 9.3c-.6-1-1.8-1.6-3.3-1.6-1.9 0-3.4 1.1-3.4 2.6 0 3.5 6.8 1.9 6.8 4.5 0 1.5-1.5 2.5-3.4 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.2v13.6"/>',globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.6 2.5 3.9 5.4 3.9 8.8s-1.3 6.3-3.9 8.8c-2.6-2.5-3.9-5.4-3.9-8.8s1.3-6.3 3.9-8.8z"/>',logout:'<path d="M13.5 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h6.5"/><path d="M10 12h10.5"/><path d="M17.2 8.3L20.9 12l-3.7 3.7"/>',bell:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 11.6 0v5.4l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/>',belloff:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 10-4M17.8 16.2l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/><path d="M4 3.5l16 17"/>',trash:'<path d="M4 6.8h16"/><path d="M9.2 6.8V4.6A1.4 1.4 0 0 1 10.6 3.2h2.8a1.4 1.4 0 0 1 1.4 1.4v2.2"/><path d="M6.2 6.8l.9 12.4A1.6 1.6 0 0 0 8.7 20.7h6.6a1.6 1.6 0 0 0 1.6-1.5l.9-12.4"/><path d="M10 10.8v6M14 10.8v6"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.8-.6-1.4-.6-2.2 0-.9.7-1.6 1.7-1.6h1.7a4.3 4.3 0 0 0 4.3-4.3c0-3.8-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>',wifioff:'<path d="M2.5 9a15 15 0 0 1 5-3.4M21.5 9a15 15 0 0 0-8.3-3.9"/><path d="M5.2 12.8a10 10 0 0 1 3-2M18.8 12.8a10 10 0 0 0-2.5-1.7"/><path d="M8.6 16.2a5.2 5.2 0 0 1 4.9-.5"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.5 3.5l17 17"/>',note:'<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.6A2.4 2.4 0 0 0 7 9.2M17 5.8h2.4A2.4 2.4 0 0 1 17 9.2"/><path d="M12 14v2.8M8.8 20.5h6.4M12 16.8v3.7"/>'};
+const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',share:'<path d="M12 15V3.5"/><path d="M7 7.3L12 2.6l5 4.7"/><path d="M5 12.5V20a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7.5"/>',lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',users:'<circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.6-3 2.7-4.7 5.4-4.7s4.8 1.7 5.4 4.7"/><path d="M15.6 5.1a3.4 3.4 0 0 1 0 5.8M17.9 15.3c1.5.8 2.4 2.2 2.7 4.3"/>',brief:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',cart:'<circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 3.5h2.2l2.2 11a1.6 1.6 0 0 0 1.6 1.3h7.7a1.6 1.6 0 0 0 1.6-1.3L20 7.5H6"/>',stopw:'<path d="M9.5 2.8h5"/><path d="M12 2.8V6"/><circle cx="12" cy="13.2" r="7.3"/><path d="M12 9.9v3.3l2.5 1.7"/>',pin:'<circle cx="15.9" cy="8.1" r="3.3"/><path d="M13.7 10.5 9.8 14.4"/><path d="M18.1 10.5 14.2 14.4"/><path d="M12 14.4 5.6 20.8"/>',sliders:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15" cy="8.5" r="2.3"/><circle cx="9" cy="15.5" r="2.3"/>',inbox:'<path d="M3.5 13.5L5.8 5A1.5 1.5 0 0 1 7.3 4h9.4a1.5 1.5 0 0 1 1.5 1l2.3 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H9l1.3 2h3.4l1.3-2h5.5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',calplus:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 13.2v5M9.5 15.7h5"/>',sunrise:'<path d="M12 8.5V3"/><path d="M9.2 5.8L12 3l2.8 2.8"/><path d="M5.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M2.5 20h19"/><path d="M5 16.5H3M21 16.5h-2"/>',checkc:'<circle cx="12" cy="12" r="8.6"/><path d="M8.4 12.4l2.5 2.5 4.8-5.4"/>',alert:'<path d="M12 4.2L2.9 19.5h18.2z"/><path d="M12 10v4.2"/><path d="M12 17.3h.01"/>',tag:'<path d="M3.8 3.8h7L20.3 13.3a1.9 1.9 0 0 1 0 2.7l-4.3 4.3a1.9 1.9 0 0 1-2.7 0L3.8 10.8z"/><circle cx="8.2" cy="8.2" r="1.5"/>',chart:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',coin:'<circle cx="12" cy="12" r="8.6"/><path d="M15.3 9.3c-.6-1-1.8-1.6-3.3-1.6-1.9 0-3.4 1.1-3.4 2.6 0 3.5 6.8 1.9 6.8 4.5 0 1.5-1.5 2.5-3.4 2.5-1.5 0-2.8-.6-3.5-1.7M12 5.2v13.6"/>',globe:'<circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c2.6 2.5 3.9 5.4 3.9 8.8s-1.3 6.3-3.9 8.8c-2.6-2.5-3.9-5.4-3.9-8.8s1.3-6.3 3.9-8.8z"/>',logout:'<path d="M13.5 4.5H7A1.5 1.5 0 0 0 5.5 6v12A1.5 1.5 0 0 0 7 19.5h6.5"/><path d="M10 12h10.5"/><path d="M17.2 8.3L20.9 12l-3.7 3.7"/>',bell:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 11.6 0v5.4l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/>',belloff:'<path d="M6.2 16.2v-5.4a5.8 5.8 0 0 1 10-4M17.8 16.2l1.3 3.1H4.9z"/><path d="M10.1 21a2.1 2.1 0 0 0 3.8 0"/><path d="M4 3.5l16 17"/>',trash:'<path d="M4 6.8h16"/><path d="M9.2 6.8V4.6A1.4 1.4 0 0 1 10.6 3.2h2.8a1.4 1.4 0 0 1 1.4 1.4v2.2"/><path d="M6.2 6.8l.9 12.4A1.6 1.6 0 0 0 8.7 20.7h6.6a1.6 1.6 0 0 0 1.6-1.5l.9-12.4"/><path d="M10 10.8v6M14 10.8v6"/>',palette:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.9 1.9-1.9 0-.8-.6-1.4-.6-2.2 0-.9.7-1.6 1.7-1.6h1.7a4.3 4.3 0 0 0 4.3-4.3c0-3.8-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="11" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/>',wifioff:'<path d="M2.5 9a15 15 0 0 1 5-3.4M21.5 9a15 15 0 0 0-8.3-3.9"/><path d="M5.2 12.8a10 10 0 0 1 3-2M18.8 12.8a10 10 0 0 0-2.5-1.7"/><path d="M8.6 16.2a5.2 5.2 0 0 1 4.9-.5"/><circle cx="12" cy="19.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.5 3.5l17 17"/>',note:'<rect x="4.5" y="4" width="15" height="16" rx="2"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.8H4.6A2.4 2.4 0 0 0 7 9.2M17 5.8h2.4A2.4 2.4 0 0 1 17 9.2"/><path d="M12 14v2.8M8.8 20.5h6.4M12 16.8v3.7"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.24.6.86 1 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09c-.65 0-1.27.4-1.51 1z"/>',copy:'<rect x="9" y="9" width="11.5" height="11.5" rx="2"/><path d="M5.5 15h-1A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/>',
+/* v58 item 8: the icon-unification set — every button glyph that
+   used to be a raw text character (✎ ✕ ✓ ＋ − ↑ ↓ ☰ ▶ ↗ 🔊) or a
+   one-off hand-rolled SVG now lives HERE, in the same stroke
+   style (1.8 width, round caps, currentColor) as the rest of LIC.
+   pin (above) was also redrawn: a DIAGONAL pushpin (round head at
+   the top-right, stem, point to the bottom-left) per the user's
+   📌 reference, replacing the v57 frontal thumbtack. */
+edit:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+x:'<path d="M5 5l14 14"/><path d="M19 5L5 19"/>',
+check:'<path d="M4.5 12.5l5 5L19.5 7"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+minus:'<path d="M5 12h14"/>',
+up:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
+dn:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+play:'<path d="M7.5 4.6 19 12 7.5 19.4z"/>',
+ext:'<path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/>',
+vol:'<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.2 9.7a3.8 3.8 0 0 1 0 4.6"/><path d="M17.8 7.2a7.4 7.4 0 0 1 0 9.6"/>',
+vwlist:'<path d="M9 6.2h11M9 12h11M9 17.8h11"/><path d="M4.2 6.2h.01M4.2 12h.01M4.2 17.8h.01"/>',
+vwyear:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>',
+vwmonth:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 8h16M4 12h16M4 16h16"/>',
+vwweek:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M12 4v16M16 4v16"/>',
+vwday:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 12h.01"/>',
+col1:'<rect x="6" y="4" width="12" height="16" rx="2"/>',
+col2:'<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/>',
+layout:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>'};
 const lic=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.22em;flex:none">${LIC[n]||''}</svg>`;
 // v44: the finance (fin) and language-study (study) pages are HIDDEN — their
 // tabbar / drawer / rail entries are removed, but the pages, their code and
@@ -1855,22 +1910,23 @@ const evViewer=e=>!!(e.calendar_id&&myCal(e.calendar_id)&&myCal(e.calendar_id).r
 function evRow(e){
   // v45 (item 7): virtual plan rows — private scope tag, plan chip, and
   // the tap target is the PLAN (data-a="pcal"), never the event editor.
-  if(e._pv)return `<div class="task ev" style="--hc:#8FA382"><span class="bar2"></span><div class="tt" data-a="pcal" data-id="${e._plan}">${e.no_time?'':`<div class="meta evtime">${hm(e.start_at)}</div>`}<div class="evtr"><b>${esc(e.title||'')}</b><span class="evsc">🔒 ${t('privCal')}</span></div>${e.location?`<div class="meta">📍 ${esc(e.location)}</div>`:''}${e.note?`<div class="meta evnote">📝 ${esc(e.note)}</div>`:''}<div class="meta"><span class="ptag">🗂 ${t('plan')}</span></div></div></div>`;
+  if(e._pv)return `<div class="task ev" style="--hc:${SCOPEC.private}"><span class="bar2"></span><div class="tt" data-a="pcal" data-id="${e._plan}">${e.no_time?'':`<div class="meta evtime">${hm(e.start_at)}</div>`}<div class="evtr"><b>${esc(e.title||'')}</b><span class="evsc" style="color:${SCOPEC.private}">🔒 ${t('privCal')}</span></div>${e.location?`<div class="meta">📍 ${esc(e.location)}</div>`:''}${e.note?`<div class="meta evnote">📝 ${esc(e.note)}</div>`:''}<div class="meta"><span class="ptag">🗂 ${t('plan')}</span></div></div></div>`;
   const c=ecats.find(x=>x.id===e.category_id),map=e.location?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}`:'';
   const _ro=evViewer(e);
+  const _sc=scopeOf(e),_scc=SCOPEC[_sc];
   const scope=e.calendar_id?(calName(e.calendar_id)?`👥 ${esc(calName(e.calendar_id))}`:`👥 ${t('shareCal')}`):(e.scope==='company'?`💼 ${t('compCal')}`:e.scope==='shared'?`👥 ${t('shareCal')}`:`🔒 ${t('privCal')}`);
   // v33: a no-time event shows NO time line at all (a repeat marker still shows).
   // v38: the scope tag rides the title row (.evtr); the category gets its
   // own meta line only when one is set — no trailing half-empty row.
   const _tm=e.all_day?t('allDay'):(e.no_time?'':hm(e.start_at)+(e.end_at?' – '+hm(e.end_at):'')),_rp=e.repeat_kind&&e.repeat_kind!=='none';
-  const _h=`<div class="task ev" style="--hc:${esc(c&&c.color||'#8FA382')}"><span class="bar2"></span><div class="tt" data-a="eedit" data-id="${e.id}">${_tm||_rp?`<div class="meta evtime">${_tm}${_rp?' 🔁':''}</div>`:''}<div class="evtr"><b>${esc(e.title||'')}</b><span class="evsc">${scope}</span></div>${e.location?`<div class="meta">📍 ${esc(e.location)}</div>`:''}${e.url&&safeLink(e.url)?`<div class="meta evurl">🔗 <a data-a="evurl" href="${esc(safeLink(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a></div>`:''}${e.note?`<div class="meta evnote">📝 ${esc(e.note)}</div>`:''}${c?`<div class="meta evcat">${esc((c.icon||'')+' '+c.name)}</div>`:''}${e.plan_id&&planOf(e.plan_id)?`<div class="meta"><span class="ptag">🗂 ${t('plan')}</span></div>`:''}${e.place_phone?`<div class="meta">📞 <a href="tel:${esc(e.place_phone.replace(/[^+0-9]/g,''))}">${esc(e.place_phone)}</a></div>`:''}${e.place_hours?`<div class="meta">🕐 ${esc(e.place_hours.split(' / ')[0]||'')}</div>`:''}</div>${map?`<a class="go" href="${map}" target="_blank" rel="noopener" aria-label="${t('openMap')}">🗺</a>`:''}</div>`;
-  return _ro?_h:swpWrap('event',e.id,_h);
+  const _h=`<div class="task ev" style="--hc:${_scc}"><span class="bar2"></span><div class="tt" data-a="eedit" data-id="${e.id}">${_tm||_rp?`<div class="meta evtime">${_tm}${_rp?' 🔁':''}</div>`:''}<div class="evtr"><b>${esc(e.title||'')}</b><span class="evsc" style="color:${_scc}">${scope}</span></div>${e.location?`<div class="meta">📍 ${esc(e.location)}</div>`:''}${e.url&&safeLink(e.url)?`<div class="meta evurl">🔗 <a data-a="evurl" href="${esc(safeLink(e.url))}" target="_blank" rel="noopener">${esc(e.url)}</a></div>`:''}${e.note?`<div class="meta evnote">📝 ${esc(e.note)}</div>`:''}${c?`<div class="meta evcat">${esc((c.icon||'')+' '+c.name)}</div>`:''}${e.plan_id&&planOf(e.plan_id)?`<div class="meta"><span class="ptag">🗂 ${t('plan')}</span></div>`:''}${e.place_phone?`<div class="meta">📞 <a href="tel:${esc(e.place_phone.replace(/[^+0-9]/g,''))}">${esc(e.place_phone)}</a></div>`:''}${e.place_hours?`<div class="meta">🕐 ${esc(e.place_hours.split(' / ')[0]||'')}</div>`:''}</div>${map?`<a class="go" href="${map}" target="_blank" rel="noopener" aria-label="${t('openMap')}">🗺</a>`:''}</div>`;
+  return _ro?_h:swpWrapEv(e.id,_h);
 }
 /* ===== v30: calendar views (list / year / month / week / day) =====
    v34: the old 3-day view is removed; a stored choice for it no longer
    matches the boot whitelist and falls back to 'list'. */
-const VIEWS=[['list','vwList','☰'],['year','vwYear','▦'],['month','vwMonth','▤'],['week','vwWeek','▥'],['day','vwDay','▢']];
-const viewGlyph=v=>(VIEWS.find(x=>x[0]===v)||VIEWS[0])[2];
+const VIEWS=[['list','vwList','vwlist'],['year','vwYear','vwyear'],['month','vwMonth','vwmonth'],['week','vwWeek','vwweek'],['day','vwDay','vwday']];
+const viewGlyph=v=>lic((VIEWS.find(x=>x[0]===v)||VIEWS[0])[2],16);
 const anchorYear=()=>['list','month','year'].includes(calView)?cm.getFullYear():cs.getFullYear();
 /* v56 item 9: the MONTH card's nav gets the 'mnav' variant — a
    smaller month number and FRAMELESS arrow glyphs (the tap area
@@ -1893,12 +1949,12 @@ function calPills(){
   // v32: ONE row — scope pills + today. v33: the export button is gone from
   // this row; export lives only in the top-right "…" menu (openMoreMenu).
   const ck=on=>on?'<span class="ck">✓ </span>':'';
-  return `<div class="calpills"><button class="chip${visPriv?' on':''}" data-a="calvis" data-v="priv">${ck(visPriv)}${lic('lock',13)} ${t('privCal')}</button><button class="chip${visShared?' on':''}" data-a="calvis" data-v="shared">${ck(visShared)}${lic('users',13)} ${t('shareCal')}</button>${evV24?`<button class="chip${visComp?' on':''}" data-a="calvis" data-v="comp">${ck(visComp)}${lic('brief',13)} ${t('compCal')}</button>`:''}<button class="sec mini" data-a="ctd">${t('ctoday')}</button></div>`;
+  return `<div class="calpills"><button class="chip scp-p${visPriv?' on':''}" data-a="calvis" data-v="priv">${ck(visPriv)}${lic('lock',13)} ${t('privCal')}</button><button class="chip scp-s${visShared?' on':''}" data-a="calvis" data-v="shared">${ck(visShared)}${lic('users',13)} ${t('shareCal')}</button>${evV24?`<button class="chip scp-c${visComp?' on':''}" data-a="calvis" data-v="comp">${ck(visComp)}${lic('brief',13)} ${t('compCal')}</button>`:''}<button class="sec mini" data-a="ctd">${t('ctoday')}</button></div>`;
 }
 function monthCard(mode){
   const y=cm.getFullYear(),m=cm.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),pn=new Date(y,m,0).getDate();
   const by=calBy(new Date(y,m,1),new Date(y,m,n));
-  // v34: month-view cells carry event BARS (category colour + title, events
+  // v34: month-view cells carry event BARS (scope colour since v58 + title, events
   // first in time order, then due tasks in the default colour), max 3 + "+N".
   // Bars are plain spans inside the cell button — tapping a bar taps the cell
   // (month: selects the day, detail section below refreshes — v37), same as
@@ -1906,7 +1962,7 @@ function monthCard(mode){
   const barsFor=dt=>{
     const{evs,tks}=dayParts(by,dt),items=[...evs,...tks];
     if(!items.length)return '';
-    const bars=items.slice(0,3).map(x=>{const c=x.start_at?ecats.find(k=>k.id===x.category_id):null;return `<span class="evbar" style="--bc:${esc(c&&c.color||'#8FA382')}">${esc(x.title||'')}</span>`}).join('');
+    const bars=items.slice(0,3).map(x=>{const bc=x.start_at?SCOPEC[scopeOf(x)]:TASKBC;return `<span class="evbar" style="--bc:${bc}">${esc(x.title||'')}</span>`}).join('');
     return `<span class="evbars">${bars}${items.length>3?`<span class="evmore">+${items.length-3}</span>`:''}</span>`;
   };
   const cell=(yy,mm,d,dim)=>{
@@ -1925,9 +1981,9 @@ function rangeCard(n){
   const by=calBy(days[0],days[n-1]);
   const cols=days.map(dt=>{
     const{evs,tks}=dayParts(by,dt),items=[...evs,...tks],hn=holName(dt);
-    // v34: week columns list events as colour bars (category colour + title,
+    // v34: week columns list events as colour bars (scope colour since v58 + title,
     // truncated by the narrow column), max 3 + "+N" — same cap as month view.
-    const bars=items.slice(0,3).map(x=>{const c=x.start_at?ecats.find(k=>k.id===x.category_id):null;return `<i class="wb" style="--bc:${esc(c&&c.color||'#8FA382')}">${esc(x.title||'')}</i>`}).join('');
+    const bars=items.slice(0,3).map(x=>{const bc=x.start_at?SCOPEC[scopeOf(x)]:TASKBC;return `<i class="wb" style="--bc:${bc}">${esc(x.title||'')}</i>`}).join('');
     return `<button class="wkcol${dkOf(cs)===dkOf(dt)?' on':''}${dkOf(new Date())===dkOf(dt)?' td':''}" data-a="cday" data-v="${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}"><span class="wkw">${[...WK[lang]][(dt.getDay()+6)%7]}</span><span class="dn">${dt.getDate()}</span>${hn?`<span class="wkh">${esc(hn)}</span>`:''}${bars}${items.length>3?`<i class="more2">+${items.length-3}</i>`:''}</button>`}).join('');
   const last=days[n-1],rng=`${first.getMonth()+1}/${first.getDate()} – ${last.getMonth()+1}/${last.getDate()}`;
   return `<div class="card calcard">${navRow(rng)}<div class="wkrow n${n}">${cols}</div></div>`;
@@ -1974,11 +2030,11 @@ function calHTML(){
   else if(calView==='year'){main=yearCard()}
   else if(calView==='week'){main=rangeCard(7);below=daySection(cs)}
   else{const hn=holName(cs);main=`<div class="card calcard">${navRow(fmtDayS(ymd(cs))+(hn?` <span class="hn2">${esc(hn)}</span>`:''))}</div>`;below=daySection(cs)}
-  return head+main+calPills()+below+(evErr?'':`<button class="fab" data-a="calfab" aria-label="${t('events')}">＋</button>`);
+  return head+main+calPills()+below+(evErr?'':`<button class="fab" data-a="calfab" aria-label="${t('events')}">${lic('plus',26)}</button>`);
 }
 function openViewMenu(){
   const dlg=$('dlg');
-  dlg.innerHTML=`<h3 style="margin:2px 0 10px">${t('views')}</h3>`+VIEWS.map(([v,k,g])=>`<button class="di" data-vm="${v}"><span class="ic2">${calView===v?'✓':''}</span><span class="ic2">${g}</span><span class="nm">${t(k)}</span></button>`).join('')+`<div class="row"><button class="sec" id="vm-x">${t('cancel')}</button></div>`;
+  dlg.innerHTML=`<h3 style="margin:2px 0 10px">${t('views')}</h3>`+VIEWS.map(([v,k,g])=>`<button class="di" data-vm="${v}"><span class="ic2">${calView===v?lic('check',14):''}</span><span class="ic2">${lic(g,16)}</span><span class="nm">${t(k)}</span></button>`).join('')+`<div class="row"><button class="sec" id="vm-x">${t('cancel')}</button></div>`;
   dlg.showModal();
   dlg.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{calView=b.dataset.vm;try{localStorage.mdcalview=calView}catch(e){}dlg.close();render()});
   $('vm-x').onclick=()=>dlg.close();
@@ -2160,7 +2216,7 @@ function openShare(){
 ${shareCals.length?shareCals.map(c=>`<div class="card" style="margin-bottom:10px"><div class="rw"><b>${esc(c.name)}</b><span class="tag" style="background:var(--ln)">${t(c.role==='owner'?'roleOwner':c.role==='editor'?'roleEditor':'roleViewer')}</span></div>
 ${c.role==='owner'?`<div class="meta">${t('inviteCode')}：<b>${esc(c.invite_code||'')}</b> <button class="lnk" data-copy="${esc(c.invite_code||'')}">${t('copy')}</button></div>`:''}
 <div class="meta">${t('members')}（${mem(c.id).length}）：${mem(c.id).map(mname).join('、')||'—'}</div>
-<div class="acts">${c.role==='owner'?mem(c.id).filter(m=>m.user_id!==session.user.id).map(m=>`<button class="sec" data-rmm="${c.id}:${m.user_id}">✕ ${mname(m)}</button>`).join(''):''}${c.role==='owner'?`<button class="sec" data-dcal="${c.id}">${t('delCal')}</button>`:`<button class="sec" data-lcal="${c.id}">${t('leave')}</button>`}</div></div>`).join(''):`<p class="meta">${t('noShareYet')}</p>`}
+<div class="acts">${c.role==='owner'?mem(c.id).filter(m=>m.user_id!==session.user.id).map(m=>`<button class="sec" data-rmm="${c.id}:${m.user_id}">${lic('x',12)} ${mname(m)}</button>`).join(''):''}${c.role==='owner'?`<button class="sec" data-dcal="${c.id}">${t('delCal')}</button>`:`<button class="sec" data-lcal="${c.id}">${t('leave')}</button>`}</div></div>`).join(''):`<p class="meta">${t('noShareYet')}</p>`}
 <label for="sh-n">${t('createCal')}</label><div class="tbar"><input id="sh-n" type="text" maxlength="30" placeholder="${t('calName')}"><button class="pri" id="sh-c">${t('create')}</button></div>
 <label for="sh-j">${t('joinCal')}</label><div class="tbar"><input id="sh-j" type="text" maxlength="12" placeholder="CODE" style="text-transform:uppercase"><button class="pri" id="sh-jb">${t('joinBtn')}</button></div>
 <div class="row"><button class="sec" id="sh-x">${t('cancel')}</button></div>`;
@@ -2225,7 +2281,7 @@ function openFocus(habit){
   let tmpGone=false;
   dlg.innerHTML=`<h3 style="margin:2px 0 6px">${lic('stopw',18)} ${habit?esc((habit.icon?habit.icon+' ':'')+habit.name):t('focus')}</h3>
 <div class="pchips lpchips" id="f-chips"></div>
-<div class="frow"><span>✎ ${t('fCustom')}</span><span class="dt"><input id="f-cm" type="number" min="1" max="9999" style="width:76px;margin:0" value="${customSec?Math.round(customSec/(unit==='h'?3600:unit==='s'?1:60)):''}" aria-label="${t('fCustom')}"><button type="button" class="sec" id="f-cset" style="padding:6px 14px">OK</button></span></div>
+<div class="frow"><span>${lic('edit',13)} ${t('fCustom')}</span><span class="dt"><input id="f-cm" type="number" min="1" max="9999" style="width:76px;margin:0" value="${customSec?Math.round(customSec/(unit==='h'?3600:unit==='s'?1:60)):''}" aria-label="${t('fCustom')}"><button type="button" class="sec" id="f-cset" style="padding:6px 14px">OK</button></span></div>
 <div class="frow"><span>${t('fUnit')}</span><span class="seg">${[['h','uH'],['m','uM'],['s','uS']].map(([u,k])=>`<button type="button" class="segbtn${unit===u?' on':''}" data-fu="${u}">${t(k)}</button>`).join('')}</span></div>
 <div class="frow"><span>${t('fAlert')}</span><span class="seg"><button type="button" class="segbtn" id="f-snd">${lic('bell',14)} ${t('fSound')}</button><button type="button" class="segbtn" id="f-sil">${lic('belloff',14)} ${t('fSilent')}</button></span></div>
 <div style="position:relative;width:200px;height:200px;margin:6px auto">
@@ -2306,12 +2362,18 @@ function openFocus(habit){
   dlg.onclose=()=>{stop();if(actx){try{actx.close()}catch(_){}actx=null}};
   renderChips();paintSnd();paint();
 }
+let _evCopy=null;
+function openEventCopy(id){const e=events.find(x=>x.id===id);if(!e)return;_evCopy=e;openEvent(null)}
 function openEvent(id){
   const dlg=$('dlg'),b=new Date(cs);b.setHours(0,0,0,0);
   // v46 (item 3): a NEW event starts at 00:00 on the selected day and its
   // end mirrors the start (same day, 00:00) until the user edits the end
   // directly — never the current time, never a stray +1h default.
-  const x=id?events.find(e=>e.id===id):{start_at:b.toISOString(),end_at:new Date(+b).toISOString(),category_id:ecats[0]?ecats[0].id:null,remind_min:null,all_day:false,repeat_kind:'none'};
+  // v58 items 2+3: a COPY opens the same editor with the source event
+  // prefilled (id stays null, so Save inserts a NEW event), and a new
+  // event's end now starts at start+1h (see the onStart rule below).
+  const _cp=!id&&_evCopy?_evCopy:null;_evCopy=null;
+  const x=id?events.find(e=>e.id===id):(_cp?{..._cp}:{start_at:b.toISOString(),end_at:new Date(+b+36e5).toISOString(),category_id:ecats[0]?ecats[0].id:null,remind_min:null,all_day:false,repeat_kind:'none'});
   const L0=toL(x.start_at),L1=x.end_at?toL(x.end_at):L0;
   // v33: the カレンダー picker row is gone. 区分 is the single 3-way scope
   // (私人/共享/公司); an event on a shared calendar derives 共享 from its
@@ -2323,7 +2385,7 @@ ${evV24?`<div class="frow"><span>${t('evScope')}</span><select id="e-scope" aria
 <div class="frow"><span>${t('allDay')}</span><input type="checkbox" id="e-a" class="sw"${x.all_day?' checked':''} aria-label="${t('allDay')}"></div>
 <div class="frow"><span>${t('start')}</span><span class="dt"><input type="date" id="e-sd" value="${L0.slice(0,10)}" aria-label="${t('start')}"><input type="time" id="e-st" value="${x.no_time?'':L0.slice(11,16)}"></span></div>
 <div class="frow"><span>${t('end')}</span><span class="dt"><input type="date" id="e-ed" value="${L1.slice(0,10)}" aria-label="${t('end')}"><input type="time" id="e-et" value="${x.no_time?'':L1.slice(11,16)}"></span></div>
-<div class="frow"><span>${t('remind')}</span><span class="dt"><input id="e-rc" type="number" min="1" max="9999" style="width:84px;margin:0" placeholder="${t('customMin')}"><button type="button" class="sec" id="e-radd" style="padding:6px 12px">＋</button></span></div><div class="pchips" id="e-rems" style="margin-top:2px"></div>
+<div class="frow"><span>${t('remind')}</span><span class="dt"><input id="e-rc" type="number" min="1" max="9999" style="width:84px;margin:0" placeholder="${t('customMin')}"><button type="button" class="sec" id="e-radd" style="padding:6px 12px">${lic('plus',14)}</button></span></div><div class="pchips" id="e-rems" style="margin-top:2px"></div>
 <div class="frow"><span>${t('rpt')}</span><select id="e-rp" aria-label="${t('rpt')}">${RPT.map(([v,k])=>`<option value="${v}"${(x.repeat_kind||'none')===v?' selected':''}>${t(k)}</option>`).join('')}</select></div>
 <div class="fchips"><button type="button" class="sec fchip" id="c-loc">${t('place')}</button><button type="button" class="sec fchip" id="c-url">URL</button><button type="button" class="sec fchip" id="c-note">${t('note')}</button></div>
 <div id="w-loc"><label for="e-l">${t('place')}</label><input id="e-l" type="text" maxlength="120" placeholder="${t('placeHint')}" value="${esc(x.location||'')}"></div>
@@ -2339,26 +2401,24 @@ ${evV24?`<div class="frow"><span>${t('evScope')}</span><select id="e-scope" aria
   // moves, so no-time spans stay timeless). An end at/before the start snaps
   // to start+1h. Filling the start time while the end time is empty (same
   // day) fills end = start+1h. Save below enforces the same rules.
+  // v58 item 3 SUPERSEDES the v33 shift + the v46 mirror: EVERY start
+  // change (date or time) re-derives the end as start+1h — the end
+  // stays hand-editable afterwards, and touching the start again
+  // re-derives it. Guards: all-day events and no-time events (start
+  // time empty) only shift the end DATE by the start-date delta, as
+  // before — the +1h rule never invents times for them, and their
+  // save paths below are untouched.
   const _p2=n=>String(n).padStart(2,'0'),HHMM=d=>_p2(d.getHours())+':'+_p2(d.getMinutes()),_dt=(d,t)=>new Date(d+'T'+(t||'00:00'));
-  let pvS={d:$('e-sd').value,t:$('e-st').value};
-  // v46 (item 3): for a NEW event the end is on auto-pilot (mirrors the
-  // start's date AND time) until the user edits an end field directly;
-  // from then on the v33 duration-preserving shift applies, exactly as
-  // it always has for existing events (etAuto starts false for edits).
-  let etAuto=!id;
+  let pvD=$('e-sd').value;
   const onStart=()=>{
     const nd=$('e-sd').value,nt=$('e-st').value,edEl=$('e-ed'),etEl=$('e-et');
-    if(!nd||!pvS.d){pvS={d:nd,t:nt};return}
-    if(etAuto){edEl.value=nd;etEl.value=nt;pvS={d:nd,t:nt};return}
-    if(nt&&pvS.t){const delta=+_dt(nd,nt)-+_dt(pvS.d,pvS.t);
-      if(delta&&edEl.value){const ne=new Date(+_dt(edEl.value,etEl.value)+delta);edEl.value=ymd(ne);if(etEl.value)etEl.value=HHMM(ne)}
-    }else{const dd=Math.round((new Date(nd)-new Date(pvS.d))/864e5);
-      if(dd&&edEl.value){const ne=new Date(edEl.value+'T12:00');ne.setDate(ne.getDate()+dd);edEl.value=ymd(ne)}}
-    if(nt&&!etEl.value&&edEl.value===nd){const ne=new Date(+_dt(nd,nt)+36e5);edEl.value=ymd(ne);etEl.value=HHMM(ne)}
-    pvS={d:nd,t:nt};
+    if(!nd){pvD=nd;return}
+    if(!$('e-a').checked&&nt){const ne=new Date(+_dt(nd,nt)+36e5);edEl.value=ymd(ne);etEl.value=HHMM(ne)}
+    else if(pvD&&edEl.value){const dd=Math.round((new Date(nd)-new Date(pvD))/864e5);
+      if(dd){const ne=new Date(edEl.value+'T12:00');ne.setDate(ne.getDate()+dd);edEl.value=ymd(ne)}}
+    pvD=nd;
   };
   const onEnd=()=>{
-    etAuto=false; // v46: a direct end edit ends the auto-mirror for good
     const sdEl=$('e-sd'),edEl=$('e-ed'),stEl=$('e-st'),etEl=$('e-et');
     if(!sdEl.value||!edEl.value||!stEl.value||!etEl.value)return;
     const s=_dt(sdEl.value,stEl.value),e=_dt(edEl.value,etEl.value);
@@ -2457,7 +2517,7 @@ function openCalFab(){
 function evCatMgrInto(){
   const dlg=$('dlg');
   dlg.innerHTML=`<h3 style="margin:2px 0 10px">${lic('tag',18)} ${t('evCats')}</h3>`
-    +ecats.map(c=>`<div class="row" style="align-items:center"><input type="text" class="em" maxlength="8" value="${esc(c.icon||'')}" data-ci="${c.id}" aria-label="${t('emoji')}"><input type="text" maxlength="20" value="${esc(c.name)}" data-cn="${c.id}" aria-label="${t('listName')}"><input type="color" value="${c.color||'#8FA382'}" data-cc="${c.id}" aria-label="${t('color')}"><button class="sec" data-ecdel="${c.id}" aria-label="${t('del')}">✕</button></div>`).join('')
+    +ecats.map(c=>`<div class="row" style="align-items:center"><input type="text" class="em" maxlength="8" value="${esc(c.icon||'')}" data-ci="${c.id}" aria-label="${t('emoji')}"><input type="text" maxlength="20" value="${esc(c.name)}" data-cn="${c.id}" aria-label="${t('listName')}"><input type="color" value="${c.color||'#8FA382'}" data-cc="${c.id}" aria-label="${t('color')}"><button class="sec" data-ecdel="${c.id}" aria-label="${t('del')}">${lic('x',14)}</button></div>`).join('')
     +`<div class="row"><button class="sec" id="ecm-x">${t('done')}</button></div>`;
   if(!dlg.open)dlg.showModal();
   // dialog inputs live outside #app, so the app-level change delegation does
@@ -2479,7 +2539,7 @@ function mmHTML(){
 }
 function openNode(id){
   const x=ideas.find(i=>i.id===id);if(!x)return;const dlg=$('dlg');
-  dlg.innerHTML=`<h3 style="margin:2px 0 10px">${esc(x.title||'')}</h3>${x.body?`<p class="meta" style="white-space:pre-wrap">${esc(x.body)}</p>`:''}<div class="acts"><button class="sec ic" id="n-e" aria-label="${t('edit')}">✎</button><button class="sec" id="n-c">＋ ${t('mmChild')}</button><button class="sec" id="n-col">${lic('palette',14)} ${t('color')}</button><button class="sec" id="n-u">⬆ ${t('mvUp')}</button><button class="sec" id="n-dn">⬇ ${t('mvDn')}</button><button class="sec" id="n-t">✓ ${t('toTodo')}</button><button class="sec ic" id="n-d" aria-label="${t('del')}">${lic('trash',16)}</button></div><div class="acts"><button class="pri" id="n-x">${t('cancel')}</button></div>`;
+  dlg.innerHTML=`<h3 style="margin:2px 0 10px">${esc(x.title||'')}</h3>${x.body?`<p class="meta" style="white-space:pre-wrap">${esc(x.body)}</p>`:''}<div class="acts"><button class="sec ic" id="n-e" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="sec" id="n-c">${lic('plus',13)} ${t('mmChild')}</button><button class="sec" id="n-col">${lic('palette',14)} ${t('color')}</button><button class="sec" id="n-u">${lic('up',13)} ${t('mvUp')}</button><button class="sec" id="n-dn">${lic('dn',13)} ${t('mvDn')}</button><button class="sec" id="n-t">${lic('check',13)} ${t('toTodo')}</button><button class="sec ic" id="n-d" aria-label="${t('del')}">${lic('trash',16)}</button></div><div class="acts"><button class="pri" id="n-x">${t('cancel')}</button></div>`;
   if(!dlg.open)dlg.showModal();
   $('n-x').onclick=()=>dlg.close();
   $('n-e').onclick=()=>openIdea(id);
@@ -2497,7 +2557,7 @@ function ideaHTML(){
   if(ideaErr)main=`<div class="card"><p class="meta">${t('ideaSql')}</p></div>`;
   else if(iview==='map')main=mmHTML();
   else{const flat=[];const walk=(n,d)=>{flat.push([n.i,d]);n.kids.forEach(k=>walk(k,d+1))};mmTree().forEach(n=>walk(n,0));main=`<div style="display:flex;justify-content:flex-end;margin-bottom:8px">${tog}</div>`+(flat.length?`<div class="card">${flat.map(([i,d])=>`<div class="trow" style="padding-left:${8+d*20}px" data-a="node" data-id="${i.id}"><span class="dot" style="background:${esc(i.color||'#D9A441')}"></span><b>${esc(i.title||'')}</b><span class="meta">${i.body?esc(i.body.slice(0,34)):''}</span></div>`).join('')}</div>`:`<div class="card"><p class="meta">${t('ideaEmpty')}</p></div>`)}
-  return main+(ideaErr?'':`<button class="fab" data-a="nidea" aria-label="${t('newIdea')}">＋</button>`);
+  return main+(ideaErr?'':`<button class="fab" data-a="nidea" aria-label="${t('newIdea')}">${lic('plus',26)}</button>`);
 }
 
 // ================= v23: Plans + Finance =================
@@ -2573,10 +2633,10 @@ function planHTML(){
   const ptab=(v,nm,c)=>`<button class="ptab${planFlt===v?' on':''}" style="--tc:${ptabColor(v==='all'?'__all':nm)}" data-a="pflt" data-v="${v}"><span class="ptl">${nm}</span>${c!=null?`<span class="ptn">${c}</span>`:''}</button>`;
   const rail=ptab('all',t('all'),list0.length)+types.map(ty=>ptab('type:'+ty,esc(ty),cnt(p=>p.type===ty))).join('')
     +`<button class="ptab addb" data-a="ptabadd" aria-label="${t('pNewType')}"><span class="ptl">＋ ${t('addOnly')}</span></button>`
-    +`<button class="ptab" data-a="ptabset" aria-label="${t('pcatTitle')}"><span class="ptl">⚙ ${t('settings')}</span></button>`;
+    +`<button class="ptab" data-a="ptabset" aria-label="${t('pcatTitle')}"><span class="ptl">${lic('gear',15)} ${t('settings')}</span></button>`;
   return `<div class="calhd habhd"><span></span><span class="habttl">${t('plans')}</span><span></span></div>`
   +`<div class="planwrap"><nav class="prail" aria-label="${t('plans')}">${rail}</nav><div class="planmain">${planSearchHTML(types)}<div id="plist">${planListHTML(list0)}</div></div></div>`
-  +`<button class="fab" data-a="nplan" aria-label="${t('planNew')}">＋</button>`;
+  +`<button class="fab" data-a="nplan" aria-label="${t('planNew')}">${lic('plus',26)}</button>`;
 }
 // v42: keyword search + funnel button + (collapsible) filter panel, sitting
 // at the top of the plans main column. Search, funnel and rail all AND.
@@ -2668,7 +2728,7 @@ function planCatList(){const store=planTypeStore();return[...store,...new Set(pl
 function planCatHTML(){
   const cats=planCatList();
   const rows=cats.map((ty,i)=>{const n=plans.filter(p=>p.type===ty).length;
-    return `<div class="task pcatrow"><div class="pcn">${esc(ty)}</div><span class="pcc">${n}</span><button class="sec ic" data-a="pcup" data-v="${esc(ty)}" aria-label="↑"${i===0?' disabled':''}>↑</button><button class="sec ic" data-a="pcdn" data-v="${esc(ty)}" aria-label="↓"${i===cats.length-1?' disabled':''}>↓</button><button class="sec ic" data-a="pcren" data-v="${esc(ty)}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="pcdel" data-v="${esc(ty)}" aria-label="${t('del')}">${lic('trash',16)}</button></div>`}).join('');
+    return `<div class="task pcatrow"><div class="pcn">${esc(ty)}</div><span class="pcc">${n}</span><button class="sec ic" data-a="pcup" data-v="${esc(ty)}" aria-label="↑"${i===0?' disabled':''}>${lic('up',14)}</button><button class="sec ic" data-a="pcdn" data-v="${esc(ty)}" aria-label="↓"${i===cats.length-1?' disabled':''}>${lic('dn',14)}</button><button class="sec ic" data-a="pcren" data-v="${esc(ty)}" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="sec ic" data-a="pcdel" data-v="${esc(ty)}" aria-label="${t('del')}">${lic('trash',16)}</button></div>`}).join('');
   /* v57 item 1: this header was a .hd flex row (back button left,
      title, EMPTY right span) — space-between centred the title in
      the space left over after the back button, pushing it right of
@@ -2676,7 +2736,7 @@ function planCatHTML(){
      .calhd.habhd grid like every other titled page: back button
      flush left, title at the true screen centre. */
   return drawer()+`<div class="calhd habhd"><button class="sec ic" data-a="pcback" aria-label="‹">‹</button><span class="habttl">${t('pcatTitle')}</span><span></span></div>`
-  +`<div class="card">${rows||`<p class="meta">—</p>`}<div class="tbar"><input id="pc-n" type="text" maxlength="20" placeholder="${t('pcatNew')}"><button class="pri" data-a="pcadd" aria-label="${t('addOnly')}">＋</button></div></div>`;
+  +`<div class="card">${rows||`<p class="meta">—</p>`}<div class="tbar"><input id="pc-n" type="text" maxlength="20" placeholder="${t('pcatNew')}"><button class="pri" data-a="pcadd" aria-label="${t('addOnly')}">${lic('plus',16)}</button></div></div>`;
 }
 function openPlanCatRename(old){
   const dlg=$('dlg');
@@ -2717,23 +2777,23 @@ function planDetailHTML(p){
     M.time&&pPeriod(p)?`<div class="meta">🗓 ${pPeriod(p)}</div>`:'',
     M.loc&&p.location?`<div class="meta">📍 ${esc(p.location)}</div>`:'',
     M.people&&p.people!=null?`<div class="meta">👥 ${p.people}</div>`:''].join('');
-  return drawer()+`<div class="hd"><span><button class="sec ic" data-a="pback" aria-label="‹">‹</button> <button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button></span><span class="meta">${pr.st}${pr.ts.length?` · ${pr.dn}/${pr.ts.length} · ${pr.pct}%`:''}</span></div>
+  return drawer()+`<div class="hd"><span><button class="sec ic" data-a="pback" aria-label="‹">‹</button> <button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button></span><span class="meta">${pr.st}${pr.ts.length?` · ${pr.dn}/${pr.ts.length} · ${pr.pct}%`:''}</span></div>
 <div class="card tap" data-a="pedit" data-id="${p.id}" role="button" tabindex="0" aria-label="${t('edit')}"><b style="font-size:19px">${esc(p.title)}</b>${info}${p.image?`<img class="pimg" src="${p.image}" alt="">`:''}${pr.ts.length?`<div class="pbar"><i style="width:${pr.pct}%"></i></div>`:''}</div>
 ${M.tasks?`<div class="card"><b>${t('pTasks')}</b>${ts.length?ts.map(planTaskRow).join(''):`<p class="meta">—</p>`}</div>`:''}
 ${M.funds?`<div class="card"><b>${t('pFunds')}</b>${fes.length?fes.map(f=>`<div class="task"><span class="tag" style="background:${f.kind==='in'?'#E3F2E6':'#FDE8E8'}">${f.kind==='in'?t('pIn'):t('pOut')}</span><div class="tt"><b>${esc(f.content||'')}</b><div class="meta">${esc(f.entry_date||'')}</div></div><b>${(+f.amount||0).toLocaleString()} ${esc(f.currency||'JPY')}</b></div>`).join(''):`<p class="meta">—</p>`}</div>${curs.map(c=>finPie(fes.filter(f=>(f.currency||'JPY')===c).map(f=>({...f,_k:f.content||'—'})),t('pOut')+' · '+c,'out')).join('')}`:''}
-<div class="card"><div class="row"><button class="sec ic" data-a="pedit" data-id="${p.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="pdel" data-id="${p.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div></div>`;
+<div class="card"><div class="row"><button class="sec ic" data-a="pedit" data-id="${p.id}" aria-label="${t('edit')}">${lic('edit',18)}</button><button class="sec ic" data-a="pdel" data-id="${p.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div></div>`;
 }
 function finHTML(){
   if(planErr)return drawer()+`<div class="card"><p class="meta">${t('planSql')}</p></div>`;
   const curs=[...new Set(pfin.map(f=>f.currency||'JPY'))];
-  if(!curs.length)return drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button><span></span></div><div class="card"><p class="meta">${t('planEmpty')}</p></div>`;
+  if(!curs.length)return drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button><span></span></div><div class="card"><p class="meta">${t('planEmpty')}</p></div>`;
   const cur=finCur&&curs.includes(finCur)?finCur:curs[0];
   const es0=pfin.filter(f=>(f.currency||'JPY')===cur);
   const es=finPlan==='all'?es0:es0.filter(f=>f.plan_id===finPlan);
   const ti=es.filter(f=>f.kind==='in').reduce((a,f)=>a+(+f.amount||0),0),to=es.filter(f=>f.kind!=='in').reduce((a,f)=>a+(+f.amount||0),0);
   const byPlan=es.map(f=>({...f,_k:(planOf(f.plan_id)||{}).title||'—'}));
   const perPlan=(finPlan==='all'?plans:plans.filter(p=>p.id===finPlan)).map(p=>{const pe=es.filter(f=>f.plan_id===p.id);if(!pe.length)return '';const pi=pe.filter(f=>f.kind==='in').reduce((a,f)=>a+(+f.amount||0),0),po=pe.filter(f=>f.kind!=='in').reduce((a,f)=>a+(+f.amount||0),0);return `<div class="task"><div class="tt" data-a="pview" data-id="${p.id}"><b>${esc(p.title)}</b><div class="meta">${t('pIn')} ${pi.toLocaleString()} · ${t('pOut')} ${po.toLocaleString()}</div></div><b>${(pi-po).toLocaleString()}</b></div>`}).join('');
-  return drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button><span></span></div>
+  return drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button><span></span></div>
 <div class="card"><b>${t('finance')} · ${cur}</b><div class="finstat"><div class="stat"><span>${t('pIn')}</span><b style="color:#43A047">${ti.toLocaleString()}</b></div><div class="stat"><span>${t('pOut')}</span><b style="color:#E5484D">${to.toLocaleString()}</b></div><div class="stat"><span>${t('pBal')}</span><b>${(ti-to).toLocaleString()}</b></div></div></div>
 ${perPlan?`<div class="card"><b>${t('pByPlan')}</b>${perPlan}</div>`:''}
 ${finPie(byPlan,t('pOut')+' · '+t('pByPlan'),'out')}
@@ -2773,7 +2833,7 @@ function openPlan(id){
   dlg.innerHTML=`<label>${t('pModules')}</label><div class="modsw">${modDefs.map(([k,lk])=>`<button type="button" class="pchip${M[k]?' on':''}" data-mod="${k}">${t(lk)}</button>`).join('')}</div>
 <label for="p-t">${t('planName')}</label><textarea id="p-t" rows="1" maxlength="60" placeholder="${t('title')}" aria-label="${t('planName')}">${esc(x?x.title:'')}</textarea>
 <div id="w-type"><div class="tbar" style="align-items:flex-start"><div style="flex:1;min-width:0"><label for="p-type">${t('pType')}</label><select id="p-type"><option value="">—</option>${typeOpts.map(ty=>`<option value="${esc(ty)}"${x&&x.type===ty?' selected':''}>${esc(ty)}</option>`).join('')}<option value="__new">${t('pNewType')}</option></select></div><div style="flex:1;min-width:0"><label for="p-tag">${t('pTag')}</label><input id="p-tag" type="text" maxlength="60" placeholder="#" value="${esc(x&&x.tag||'')}"></div></div>
-<div id="p-newtype" style="display:none"><div class="tbar"><input id="p-typenew" type="text" maxlength="20" placeholder="${t('pType')}"><button type="button" class="pri" id="p-typeadd">＋</button></div></div>
+<div id="p-newtype" style="display:none"><div class="tbar"><input id="p-typenew" type="text" maxlength="20" placeholder="${t('pType')}"><button type="button" class="pri" id="p-typeadd">${lic('plus',16)}</button></div></div>
 ${allTags.length?`<div class="dchips" id="p-tagpick" aria-label="${t('pPickTag')}">${allTags.map(g=>`<button type="button" class="pchip" data-ptag="${esc(g)}">#${esc(g)}</button>`).join('')}</div>`:''}</div>
 <div id="w-loc"><label>${t('pLoc')}</label><input id="p-loc" type="text" maxlength="120" value="${esc(x&&x.location||'')}"></div>
 ${planImgV46?`<div id="w-img"><label>${t('pImg')}</label><div id="p-imgprev">${x&&x.image?`<img class="pimgprev" src="${x.image}" alt="">`:''}</div><div class="row"><button type="button" class="sec" id="p-imgup">${t('pImgAdd')}</button><button type="button" class="sec" id="p-imgdel" style="${x&&x.image?'':'display:none'}">${t('pImgDel')}</button></div><input type="file" id="p-imgf" accept="image/*" style="display:none"></div>`:''}
@@ -2789,7 +2849,7 @@ ${planImgV46?`<div id="w-img"><label>${t('pImg')}</label><div id="p-imgprev">${x
      through to the tasks row (existing plan) so the To Do lists, the
      card timeline and the calendar all see the same values; for a new
      plan the values ride along in pTasks and are inserted at plan save. */
-  const paintTasks=()=>{const w=$('p-tasks');if(!w)return;w.innerHTML=pTasks.length?pTasks.map(z=>`<div class="task"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-pt="${z.id}"${z.done?' checked':''}><div class="tt"><b>${esc(z.title)}</b>${z.due_at?`<div class="meta">${fmtDue(z.due_at)}</div>`:''}${z.note?`<div class="meta">${esc(z.note)}</div>`:''}</div><button type="button" class="sec" data-ptedit="${z.id}" aria-label="${t('edit')}">✎</button><button type="button" class="sec" data-ptdel="${z.id}" aria-label="${t('del')}">✕</button></div>${z._open?`<div class="ptedit"><label>${t('due')}</label><div class="dtf"><input type="date" data-ptd="${z.id}" value="${z.due_at?toL(z.due_at).slice(0,10):''}"><input type="time" data-ptt="${z.id}" value="${z.due_at?toL(z.due_at).slice(11,16):'00:00'}"></div><label>${t('memo')}</label><input type="text" data-ptm="${z.id}" maxlength="200" value="${esc(z.note||'')}"><div class="row"><button type="button" class="pri" data-ptsave="${z.id}">${t('save')}</button></div></div>`:''}`).join(''):`<p class="meta">—</p>`;
+  const paintTasks=()=>{const w=$('p-tasks');if(!w)return;w.innerHTML=pTasks.length?pTasks.map(z=>`<div class="task"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-pt="${z.id}"${z.done?' checked':''}><div class="tt"><b>${esc(z.title)}</b>${z.due_at?`<div class="meta">${fmtDue(z.due_at)}</div>`:''}${z.note?`<div class="meta">${esc(z.note)}</div>`:''}</div><button type="button" class="sec" data-ptedit="${z.id}" aria-label="${t('edit')}">${lic('edit',14)}</button><button type="button" class="sec" data-ptdel="${z.id}" aria-label="${t('del')}">${lic('x',14)}</button></div>${z._open?`<div class="ptedit"><label>${t('due')}</label><div class="dtf"><input type="date" data-ptd="${z.id}" value="${z.due_at?toL(z.due_at).slice(0,10):''}"><input type="time" data-ptt="${z.id}" value="${z.due_at?toL(z.due_at).slice(11,16):'00:00'}"></div><label>${t('memo')}</label><input type="text" data-ptm="${z.id}" maxlength="200" value="${esc(z.note||'')}"><div class="row"><button type="button" class="pri" data-ptsave="${z.id}">${t('save')}</button></div></div>`:''}`).join(''):`<p class="meta">—</p>`;
     w.querySelectorAll('[data-pt]').forEach(cb=>cb.onchange=async()=>{const z=pTasks.find(q=>q.id===cb.dataset.pt);if(!z)return;z.done=cb.checked;if(id){const{error}=await sb.from('tasks').update({done:z.done,progress:z.done?100:0}).eq('id',z.id);if(error)return alert(error.message);const rt=tasks.find(q=>q.id===z.id);if(rt){rt.done=z.done;rt.progress=z.done?100:0}}});
     w.querySelectorAll('[data-ptedit]').forEach(b=>b.onclick=()=>{const z=pTasks.find(q=>q.id===b.dataset.ptedit);if(!z)return;z._open=!z._open;paintTasks()});
     w.querySelectorAll('[data-ptsave]').forEach(b=>b.onclick=async()=>{const z=pTasks.find(q=>q.id===b.dataset.ptsave);if(!z)return;const dv=w.querySelector(`[data-ptd="${z.id}"]`).value,tv=w.querySelector(`[data-ptt="${z.id}"]`).value,mv=w.querySelector(`[data-ptm="${z.id}"]`).value.trim();
@@ -2797,7 +2857,7 @@ ${planImgV46?`<div id="w-img"><label>${t('pImg')}</label><div id="p-imgprev">${x
       if(id&&!String(z.id).startsWith('tmp')){const{error}=await sb.from('tasks').update({due_at:z.due_at,note:z.note}).eq('id',z.id);if(error)return alert(error.message);const rt=tasks.find(q=>q.id===z.id);if(rt){rt.due_at=z.due_at;rt.note=z.note}}
       paintTasks()});
     w.querySelectorAll('[data-ptdel]').forEach(b=>b.onclick=async()=>{const zid=b.dataset.ptdel;if(id){const{error}=await sb.from('tasks').delete().eq('id',zid);if(error)return alert(error.message);tasks=tasks.filter(q=>q.id!==zid)}pTasks=pTasks.filter(q=>q.id!==zid);paintTasks()});};
-  const paintFins=()=>{const w=$('p-fins');if(!w)return;w.innerHTML=pFin.length?pFin.map(f=>`<div class="task"><span class="tag" style="background:${f.kind==='in'?'#E3F2E6':'#FDE8E8'}">${f.kind==='in'?t('pIn'):t('pOut')}</span><div class="tt"><b>${esc(f.content||'')}</b><div class="meta">${esc(f.entry_date||'')}</div></div><b>${(+f.amount||0).toLocaleString()} ${esc(f.currency||'JPY')}</b><button type="button" class="sec" data-pfdel="${f.id}" aria-label="${t('del')}">✕</button></div>`).join(''):`<p class="meta">—</p>`;
+  const paintFins=()=>{const w=$('p-fins');if(!w)return;w.innerHTML=pFin.length?pFin.map(f=>`<div class="task"><span class="tag" style="background:${f.kind==='in'?'#E3F2E6':'#FDE8E8'}">${f.kind==='in'?t('pIn'):t('pOut')}</span><div class="tt"><b>${esc(f.content||'')}</b><div class="meta">${esc(f.entry_date||'')}</div></div><b>${(+f.amount||0).toLocaleString()} ${esc(f.currency||'JPY')}</b><button type="button" class="sec" data-pfdel="${f.id}" aria-label="${t('del')}">${lic('x',14)}</button></div>`).join(''):`<p class="meta">—</p>`;
     w.querySelectorAll('[data-pfdel]').forEach(b=>b.onclick=async()=>{const fid=b.dataset.pfdel;if(id){const{error}=await sb.from('plan_finance').delete().eq('id',fid);if(error)return alert(error.message);pfin=pfin.filter(q=>q.id!==fid)}pFin=pFin.filter(q=>q.id!==fid);paintFins()});};
   $('p-at').onclick=async()=>{const tt=$('p-nt').value.trim();if(!tt)return;const dv=$('p-ntd').value,due=dv?new Date(dv+'T'+($('p-ntt').value||'00:00')).toISOString():null,ntm=$('p-ntm').value.trim()||null;
     if(id){const v={title:tt,due_at:due,note:ntm};if(planV23)v.plan_id=id;const{data,error}=await sb.from('tasks').insert(v).select().single();if(error)return alert(error.message);tasks.push(data);pTasks.push({...data})}
@@ -3124,7 +3184,7 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='sched-nm')sche
    the existing delete semantics (delSlist via sldelm — confirm
    included); 新增 reuses openSlist (sladd). ===== */
 function shopManageHTML(){
-  const rows=slists.map(c=>`<div class="card"><div class="row" style="margin:0"><span style="flex:1;min-width:0"><b>${esc(c.icon||'🛒')} ${esc(catName(c))}</b></span><button class="sec ic" data-a="sledit" data-id="${c.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="sldelm" data-id="${c.id}" aria-label="${t('del')}">${lic('trash',16)}</button></div></div>`).join('');
+  const rows=slists.map(c=>`<div class="card"><div class="row" style="margin:0"><span style="flex:1;min-width:0"><b>${esc(c.icon||'🛒')} ${esc(catName(c))}</b></span><button class="sec ic" data-a="sledit" data-id="${c.id}" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="sec ic" data-a="sldelm" data-id="${c.id}" aria-label="${t('del')}">${lic('trash',16)}</button></div></div>`).join('');
   return `<div class="calhd habhd"><button class="sec ic" data-a="smback" aria-label="${t('back')}">‹</button><span class="habttl">${t('manageLists')}</span><span></span></div>`
   +`<div class="shop">`+(rows||`<p class="meta">${t('slNone')}</p>`)+`<button class="pri" data-a="sladd" style="width:100%">＋ ${t('newList')}</button></div>`;
 }
@@ -3316,8 +3376,8 @@ function shopHTML(){
      plain SELECTION tick — scheduling happens through the item-8
      bar below the frame, not on the tap itself. */
   const masterBody=cur
-    ?(mIts.length?mIts.map(i=>swpWrap('litem',i.id,`<div class="task srow${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#43A047" data-a="stog" data-id="${i.id}"${poolSel.has(i.id)?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="stog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('smemo',i.id,i.note)}</div><button class="sec mini" data-a="siedit" data-id="${i.id}" aria-label="${t('edit')}">✎</button></div>`)).join(''):`<p class="meta">${t('liEmpty')}</p>`)
-      +`<div class="tbar"><input id="si-n" type="text" maxlength="120" placeholder="${t('slPh')}"><button class="pri" data-a="siadd" data-id="${cur.id}" aria-label="${t('liAdd')}">＋</button></div>`
+    ?(mIts.length?mIts.map(i=>swpWrap('litem',i.id,`<div class="task srow${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#43A047" data-a="stog" data-id="${i.id}"${poolSel.has(i.id)?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="stog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('smemo',i.id,i.note)}</div><button class="sec mini" data-a="siedit" data-id="${i.id}" aria-label="${t('edit')}">${lic('edit',13)}</button></div>`)).join(''):`<p class="meta">${t('liEmpty')}</p>`)
+      +`<div class="tbar"><input id="si-n" type="text" maxlength="120" placeholder="${t('slPh')}"><button class="pri" data-a="siadd" data-id="${cur.id}" aria-label="${t('liAdd')}">${lic('plus',16)}</button></div>`
     :`<p class="meta">${t('slNone')}</p>`;
   const poolNameBar=cur?`<div class="poolname"${cur.color?` style="--lc:${esc(cur.color)}"`:''}><select data-shopsel="master" aria-label="${t('master')}">${slists.map(c=>`<option value="${c.id}"${c.id===shopList?' selected':''}>${esc(c.icon||'🛒')} ${esc(catName(c))}</option>`).join('')}</select></div>`:'';
   /* v56 item 19: the bar's bottom row is a 清單名 field, prefilled
@@ -3344,7 +3404,7 @@ function shopHTML(){
   // memo, progress, items and 定案 button. The CURRENT list (planCur —
   // the shopDay pick when valid, else the earliest; the list pool taps
   // land in) stacks FIRST, the rest follow in creation order.
-  const ditemRow=i=>swpWrap('ditem',i.id,`<div class="task srow${i.done?' done':''}${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="dtog" data-id="${i.id}"${i.done?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="dtog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('dmemo',i.id,i.note)}</div><button class="sec mini" data-a="diedit" data-id="${i.id}" aria-label="${t('edit')}">✎</button></div>`);
+  const ditemRow=i=>swpWrap('ditem',i.id,`<div class="task srow${i.done?' done':''}${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="dtog" data-id="${i.id}"${i.done?' checked':''} aria-label="${t('chk')}"><div class="tt" data-a="dtog" data-id="${i.id}"><b>${esc(i.title)}</b>${memoLine('dmemo',i.id,i.note)}</div><button class="sec mini" data-a="diedit" data-id="${i.id}" aria-label="${t('edit')}">${lic('edit',13)}</button></div>`);
   const ordered=dl?[dl,...dgs.filter(d=>d.id!==dl.id)]:dgs;
   /* v56 item 21: when the attribution holds MORE THAN ONE list, the
      blocks FOLD — each shows only its colour-bar header (name +
@@ -3357,13 +3417,22 @@ function shopHTML(){
   const blockOf=(d,first)=>{const its=dayItemsOf(d),dn2=its.filter(i=>i.done).length;
     const folded=foldMode&&!shopOpen.has(d.id);
     const barCol=dayColorV49&&d.color?d.color:(cur&&cur.color?cur.color:'#43A047');
+    /* v58 item 5: the edit/delete pair now lives INSIDE the title
+       bar (name left, progress next, the two white-on-colour icon
+       buttons right, fold chevron at the edge) in BOTH folded and
+       unfolded states — the separate button row under the bar and
+       the duplicated progress line under it are GONE. The buttons
+       carry their own data-a, so the delegated handler hits them
+       first and the bar's fold toggle never fires from a button
+       tap. The add / mark-bought pair shares ONE row, half each. */
     return `<div class="dlblock${first?' first':''}${folded?' folded':''}" data-dlid="${d.id}">`
-    +(dayNameV27?`<div class="dlname" style="--dlc:${esc(barCol)}"${foldMode?` data-a="dfold" data-id="${d.id}" role="button" tabindex="0" aria-expanded="${!folded}"`:''}><span>${esc(dayName(d))}</span>${its.length?`<span class="dlprog">${dn2}/${its.length}</span>`:''}${foldMode?`<span class="dlchev">${folded?'▸':'▾'}</span>`:''}</div>`:'')
-    +(folded?'':(dayNameV27?`<div class="row" style="margin:0 0 4px"><button class="sec ic" data-a="dledit" data-id="${d.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="dldel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button></div>`:'')
-    +(dayMemoV49&&d.memo?`<div class="dlmemo" data-a="dledit" data-id="${d.id}">📝 ${esc(d.memo)}</div>`:'')
-    +(its.length?`<div class="meta">${dn2}/${its.length}</div>`+its.map(ditemRow).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`)
-    +`<div class="row"><button class="sec" data-a="diadd" data-id="${d.id}">＋ ${t('liAdd')}</button></div>`
-    +(dayStatV49?`<button class="pri buybtn" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:''))
+    +(dayNameV27?`<div class="dlname" style="--dlc:${esc(barCol)}"${foldMode?` data-a="dfold" data-id="${d.id}" role="button" tabindex="0" aria-expanded="${!folded}"`:''}><span>${esc(dayName(d))}</span>${its.length?`<span class="dlprog">${dn2}/${its.length}</span>`:''}<button class="dlic" data-a="dledit" data-id="${d.id}" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="dlic" data-a="dldel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button>${foldMode?`<span class="dlchev">${folded?'▸':'▾'}</span>`:''}</div>`:'')
+    +(folded?'':(dayMemoV49&&d.memo?`<div class="dlmemo" data-a="dledit" data-id="${d.id}">📝 ${esc(d.memo)}</div>`:'')
+    /* when there is no title bar (pre-v27 degraded mode) the bar's
+       progress slot does not exist either — the plain meta line is
+       then the ONLY progress display, so it stays for that case. */
+    +(its.length?(dayNameV27?'':`<div class="meta">${dn2}/${its.length}</div>`)+its.map(ditemRow).join(''):`<p class="meta">${vd===td||isNextD(vd)?t('dayEmpty'):t('dayNone')}</p>`)
+    +`<div class="row"><button class="sec" data-a="diadd" data-id="${d.id}">${lic('plus',14)} ${t('liAdd')}</button>${dayStatV49?`<button class="pri" data-a="dbuy" data-id="${d.id}">${t('markBought')}</button>`:''}</div>`)
     +`</div>`};
   const addRow=''; // v54 item 4: the standalone ＋ row under the date row is REMOVED (the user's red-pen edit) — new planned lists still come from pool taps / the target picker; the blocks below now sit straight under the day head
   /* v55 item 11: pick mode entered via the chip with no date chosen
@@ -3453,7 +3522,7 @@ function shopHTML(){
     // day-list editor: name, date assignment, items) and DELETABLE
     // (trash = delDayList, with the app's undo toast) — no more
     // detour through the list's own date.
-    +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="ddel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button>`:'')
+    +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="sec ic" data-a="ddel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button>`:'')
     +`</div>`};
   const hist=`<div class="shopflat">`+(histRows.length?histRows.map(hrow).join(''):`<p class="meta">${t('boughtNone')}</p>`)+`</div>`;
   // v49: THREE segmented tabs — the lifecycle zones 備忘 ▶︎ 預定 ▶︎ 已購.
@@ -3574,6 +3643,9 @@ function openDayList(id){
 // the same rule as the pages themselves; name + date land on Save.
 // This is what makes 記録 lists directly editable instead of forcing
 // a jump to the list's own date first.
+// v58 item 6: the item editing described above moved OUT of this
+// sheet (see the note inside openDayEditor) — the sheet is now
+// list-level fields only.
 function openDayEditor(id){
   const d=dlists.find(z=>z.id===id);if(!d)return;
   const dlg=$('dlg'),td=ymd(new Date());
@@ -3584,34 +3656,27 @@ function openDayEditor(id){
   // editor (each item's title — and memo, with sql-v29 — is editable
   // in place, as the 已購 zone requires), and the lifecycle button:
   // 定案 (planned -> purchased) or 退回預定 (purchased -> planned).
-  let mm=d.memo||'',cv=d.color||'#4A7FB5',editId=null;
+  // v58 item 6 SUPERSEDES the item half of that: the whole ITEM
+  // section (item rows, the add-item row, the lifecycle button) is
+  // GONE from this sheet — items already show, and are edited, in
+  // the expanded list outside; lifecycle changes happen there too
+  // (the block's 已購買 button). The sheet keeps name / assignment
+  // / memo / colour and the delete-cancel-save row, and Save only
+  // ever patches day_lists fields, so opening the sheet and saving
+  // untouched can never disturb the list's items.
+  let mm=d.memo||'',cv=d.color||'#4A7FB5';
   const draw=()=>{
-    const its=dayItemsOf(d);
-    const itemRow=i=>editId===i.id
-      ?`<div class="task"><div class="tt"><input type="text" data-dei="t" maxlength="120" value="${esc(i.title||'')}" aria-label="${t('title')}">${noteV29?`<input type="text" data-dei="n" maxlength="200" placeholder="${t('memoPh')}" value="${esc(i.note||'')}" aria-label="${t('memo')}">`:''}</div><button class="pri ic" data-de="esave" data-id="${i.id}" aria-label="${t('save')}">✓</button><button class="sec ic" data-de="ex" aria-label="${t('cancel')}">✕</button></div>`
-      :`<div class="task${i.done?' done':''}"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-de="tog" data-id="${i.id}"${i.done?' checked':''} aria-label="${t('chk')}"><div class="tt"><b>${esc(i.title)}</b>${memoLine('',i.id,i.note,1)}</div><button class="sec ic" data-de="edit" data-id="${i.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-de="del" data-id="${i.id}" aria-label="${t('del')}">${lic('trash',16)}</button></div>`;
     dlg.innerHTML=`<label for="dl-n">${t('listName')}</label><input id="dl-n" type="text" maxlength="20" value="${esc(nm)}">`
     +`<div class="dassign" role="group" aria-label="${t('pickDate')}"><button class="dabtn${mode==='next'?' on':''}" data-dlm="next">${t('nextTime')}</button><button class="dabtn${mode==='today'?' on':''}" data-dlm="today">${t('dToday')}</button><button class="dabtn${mode==='pick'?' on':''}" data-dlm="pick">${t('pickDate')}</button></div>`
     +(mode==='pick'?`<input type="date" id="dl-dt" value="${dv}" aria-label="${t('pickDate')}">`:'')
     +(dayMemoV49?`<label for="dl-m">${t('memo')}</label><input id="dl-m" type="text" maxlength="200" placeholder="${t('memoPh')}" value="${esc(mm)}">`:'')
     +(dayColorV49?`<label for="dl-cl">${t('color')}</label><input id="dl-cl" type="color" value="${esc(cv)}">`:'')
-    +(its.length?its.map(itemRow).join(''):`<p class="meta">${t('dayEmpty')}</p>`)
-    +`<div class="tbar"><input id="dl-ai" type="text" maxlength="120" placeholder="${t('slPh')}"><button class="pri" id="dl-ab" aria-label="${t('liAdd')}">＋</button></div>`
-    +(dayStatV49?`<div class="row">${isBought(d)?`<button class="sec" id="dl-back">${t('backPlan')}</button>`:`<button class="pri" id="dl-buy">${t('markBought')}</button>`}</div>`:'')
     +`<div class="row"><button class="sec ic" id="dl-del" aria-label="${t('del')}">${lic('trash',18)}</button><button class="sec" id="dl-x">${t('cancel')}</button><button class="pri" id="dl-s">${t('save')}</button></div>`;
     $('dl-n').oninput=e=>{nm=e.target.value};
     const mi=$('dl-m');if(mi)mi.oninput=e=>{mm=e.target.value};
     const ci=$('dl-cl');if(ci)ci.oninput=e=>{cv=e.target.value};
     dlg.querySelectorAll('[data-dlm]').forEach(b=>b.onclick=()=>{nm=$('dl-n').value;mode=b.dataset.dlm;draw()});
     const dt=$('dl-dt');if(dt)dt.onchange=()=>{dv=dt.value||td};
-    dlg.querySelectorAll('[data-de="tog"]').forEach(cb=>cb.onclick=async()=>{const it=ditems.find(x=>x.id===cb.dataset.id);if(!it)return;const nv=cb.checked;const{error}=await sb.from('day_list_items').update({done:nv}).eq('id',it.id);if(error)return alert(error.message);it.done=nv;draw();render()});
-    dlg.querySelectorAll('[data-de="del"]').forEach(b=>b.onclick=async()=>{const it=ditems.find(x=>x.id===b.dataset.id);if(!it)return;const{error}=await sb.from('day_list_items').delete().eq('id',it.id);if(error)return alert(error.message);ditems=ditems.filter(x=>x.id!==it.id);draw();render();showUndo('ditem',[it])});
-    dlg.querySelectorAll('[data-de="edit"]').forEach(b=>b.onclick=()=>{editId=b.dataset.id;draw();const inp=dlg.querySelector('[data-dei="t"]');if(inp){inp.focus();try{inp.select()}catch(_){}}});
-    dlg.querySelectorAll('[data-de="ex"]').forEach(b=>b.onclick=()=>{editId=null;draw()});
-    dlg.querySelectorAll('[data-de="esave"]').forEach(b=>b.onclick=async()=>{const it=ditems.find(x=>x.id===b.dataset.id);if(!it)return;const ti=dlg.querySelector('[data-dei="t"]'),ni=dlg.querySelector('[data-dei="n"]');const n=ti?ti.value.trim():'';if(!n)return alert(t('nameReq'));const patch={title:n};if(noteV29&&ni)patch.note=ni.value.trim()||null;const{error}=await sb.from('day_list_items').update(patch).eq('id',it.id);if(error)return alert(error.message);it.title=n;if(noteV29&&ni)it.note=patch.note;editId=null;draw();render()});
-    $('dl-ab').onclick=async()=>{const n=$('dl-ai').value.trim();if(!n)return;const v={day_list_id:d.id,title:n,sort_order:dayItemsOf(d).length};const{data,error}=await sb.from('day_list_items').insert(v).select().single();if(error)return alert(error.message);ditems.push(data);draw();render()};
-    const bb=$('dl-buy');if(bb)bb.onclick=async()=>{if(await setDayStatus(id,'bought'))dlg.close()};
-    const bk=$('dl-back');if(bk)bk.onclick=async()=>{if(await setDayStatus(id,'planned'))dlg.close()};
     $('dl-del').onclick=async()=>{dlg.close();await delDayList(id)};
     $('dl-x').onclick=()=>dlg.close();
     $('dl-s').onclick=async()=>{const n=$('dl-n').value.trim();if(dayNameV27&&!n)return alert(t('nameReq'));
@@ -3632,7 +3697,7 @@ function openDayView(id){
   const d=dlists.find(z=>z.id===id);if(!d)return;
   const its=dayItemsOf(d);
   const dlg=$('dlg');
-  dlg.innerHTML=`<div class="hd"><div class="hnm"><b>${esc(dayName(d))}</b><span class="ht2">${fmtDayS(d.list_date)}</span></div><button class="sec ic" id="dv-x" aria-label="✕">✕</button></div>`
+  dlg.innerHTML=`<div class="hd"><div class="hnm"><b>${esc(dayName(d))}</b><span class="ht2">${fmtDayS(d.list_date)}</span></div><button class="sec ic" id="dv-x" aria-label="✕">${lic('x',16)}</button></div>`
     +(its.length?its.map(i=>`<div class="task${i.done?' done':''}${i.id===shopHi?' hi':''}"${i.id===shopHi?' id="shop-hi"':''}><input type="checkbox" class="pc" style="--pc:#8A96A0" disabled${i.done?' checked':''}><div class="tt"><b>${esc(i.title)}</b>${memoLine('',i.id,i.note,1)}</div></div>`).join(''):`<p class="meta">${t('dayEmpty')}</p>`);
   $('dv-x').onclick=()=>dlg.close();
   if(!dlg.open)dlg.showModal();
@@ -3808,8 +3873,8 @@ function diaReadEdit(el){
 /* v57 item 7: diary entries in LISTS are preview blocks, not the
    full paper — date/mood divider (centred, v56 item 4), then title
    + a plain-text body excerpt on a pale paper card; tapping opens
-   the entry through the existing diago path (calendar day panel +
-   editor). An entry with no stored title borrows its first
+   the entry through the diago path (v58 item 4: the read-only view
+   sheet, with the editor one tap further inside it). An entry with no stored title borrows its first
    sentence for the title line, and its preview starts after that
    sentence. Search still FILTERS on the full plain text (see
    diaSearchHTML) — only the rendering is excerpted, centred on the
@@ -3873,11 +3938,12 @@ function diaCalHTML(){
   +`<div class="diagrid">${cells}</div>`
   /* v56 items 2/3: the selected-day panel no longer carries its own
      date line (the "2026/12/02 W" divider is GONE) and an empty day
-     shows ONLY the Write button — no "no entry yet" sentence. */
-  +`<div class="diapanel">`
-  +(se?`<div class="diapaper">${se.title?`<div class="diatitlein">${esc(se.title)}</div>`:''}${diaParas(se.body)}</div><div class="row"><button class="sec ic" data-a="diadel" data-v="${diaSel}" aria-label="${t('del')}">${lic('trash',18)}</button><button class="pri ic" data-a="diaedit" data-v="${diaSel}" aria-label="${t('edit')}">✎</button></div>`
-      :`<div class="row"><button class="pri" data-a="diaedit" data-v="${diaSel}">✎ ${t('diaWrite')}</button></div>`)
-  +`</div>`
+     shows ONLY the Write button — no "no entry yet" sentence.
+     v58 item 4: a day WITH an entry shows NO panel at all — the
+     month list below carries the entry as a preview block, and
+     tapping it opens the read-only view sheet (openDiaryView).
+     The Write button stays for empty days only. */
+  +(se?'':`<div class="diapanel"><div class="row"><button class="pri" data-a="diaedit" data-v="${diaSel}">${lic('edit',14)} ${t('diaWrite')}</button></div></div>`)
   /* v57 item 7a: below the panel (and its Write button) — the
      displayed month's written entries as preview blocks. */
   +diaMonthListHTML(y,m);
@@ -3947,6 +4013,26 @@ async function delDiary(ds){
   const{error}=await sb.from('diary_entries').delete().eq('id',ex.id);if(error)return alert(error.message);
   diary=diary.filter(x=>x.id!==ex.id);cacheData();render();
 }
+/* v58 item 4: the READ-ONLY diary view sheet. Tapping a preview
+   block (calendar month list, list view, search results) opens
+   THIS — the full entry on its yellow paper, date + mood on top —
+   never the editor directly. The bottom row carries the same
+   delete/edit pair the old day panel had: delete runs the usual
+   confirm + delDiary (the sheet closes, the lists re-render
+   without the entry); edit closes the sheet and only THEN opens
+   the editor. */
+function openDiaryView(ds){
+  const ex=diaOf(ds);if(!ex)return;
+  const dlg=$('dlg');
+  dlg.innerHTML=`<div class="hd"><div class="hnm"><b>${diaDiv(ds)}</b>${ex.mood?`<span class="diaface">${moodSVG(ex.mood,22)}</span>`:''}</div><button class="sec ic" id="dvw-x" aria-label="✕">${lic('x',16)}</button></div>`
+  +`<div class="diapaper">${ex.title?`<div class="diatitlein">${esc(ex.title)}</div>`:''}${diaParas(ex.body)}</div>`
+  +`<div class="row"><button class="sec ic" id="dvw-del" aria-label="${t('del')}">${lic('trash',18)}</button><button class="pri ic" id="dvw-edit" aria-label="${t('edit')}">${lic('edit',18)}</button></div>`;
+  $('dvw-x').onclick=()=>dlg.close();
+  $('dvw-del').onclick=async()=>{if(!confirm(t('confirmDel')))return;dlg.close();await delDiary(ds)};
+  $('dvw-edit').onclick=()=>{dlg.close();openDiaryEditor(ds)};
+  if(!dlg.open)dlg.showModal();
+  dlgUnfocus();
+}
 function openDiaryEditor(ds){
   if(!diaryV51)return;
   ds=ds||diaSel||ymd(new Date());
@@ -4005,7 +4091,7 @@ function appView(){
   // button left, centred i18n title, the 單版/雙版 switch in the right slot.
   // The old two-row header (big list-name title + .hd row) is gone; the
   // current list stays identifiable by the drawer's selected row.
-  else body=drawer()+`<div class="calhd habhd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button><span class="habttl">${t('todoTitle')}</span><span class="habbtns"><span class="dmwrap"><button class="sec ic${dual?'':' on'}" data-a="dmode" data-v="1" aria-label="${t('sv')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/></svg></button><button class="sec ic${dual?' on':''}" data-a="dmode" data-v="2" aria-label="${t('dv')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></button></span></span></div>`+listHTML()+todoShopHTML()+(view==='done'?'':`<button class="fab" data-a="add" aria-label="${t('addTask')}">＋</button>`)+`<button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`;
+  else body=drawer()+`<div class="calhd habhd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button><span class="habttl">${t('todoTitle')}</span><span class="habbtns"><span class="dmwrap"><button class="sec ic${dual?'':' on'}" data-a="dmode" data-v="1" aria-label="${t('sv')}">${lic('col1',18)}</button><button class="sec ic${dual?' on':''}" data-a="dmode" data-v="2" aria-label="${t('dv')}">${lic('col2',18)}</button></span></span></div>`+listHTML()+todoShopHTML()+(view==='done'?'':`<button class="fab" data-a="add" aria-label="${t('addTask')}">${lic('plus',26)}</button>`)+`<button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`;
   const _pt=pageTitle();$('app').innerHTML=(_pt?`<div class="appt">${_pt}</div>`:'')+(OFFLINE?`<div class="offbar">${lic('wifioff',13)} ${t('offMsg')}</div>`:'')+body+tabbar();requestAnimationFrame(()=>{fitMM();bindDrag()})+(toastMsg?`<div class="toast">${esc(toastMsg)}</div>`:'');
   if(session&&Date.now()-_cacheAt>1500){_cacheAt=Date.now();cacheData()}
   if(tab==='set')bind();
@@ -4102,7 +4188,7 @@ ${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" 
   // instead of the done/total count; rows no longer carry a check box —
   // check-in lives on the swipe gestures (right = complete, left = undo).
   // Archived habits surface only in the list page's archived tab.
-  return drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button><button class="sec ic" data-a="hreport" aria-label="${t('habitReport')}">${lic('note',20)}</button></span><span class="habttl">${t('habits')}</span><span class="habbtns"><button class="sec ic" data-a="hstats" aria-label="${t('stats')}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.2 2.7A9 9 0 0 1 21.3 8.8h-6.1z" fill="currentColor"/></svg></button><button class="sec ic" data-a="hlistp" aria-label="${t('hListT')}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="9.5" y1="4.5" x2="9.5" y2="19.5" stroke="currentColor" stroke-width="2"/></svg></button></span></div>`+(habitErr?`<div class="card"><p class="meta">${t('habitSql')}</p></div>`:act.length?strip+groups:`<div class="card"><p class="meta">${t('habitEmpty')}</p><b>${t('presets')}</b><div class="pchips">${PRESETS().map((p,i)=>`<button class="pchip" data-a="hpreset" data-v="${i}">${p.icon} ${esc(p.name)}${p.goal?' · '+p.goal+p.unit:''}</button>`).join('')}</div></div>`)+(habitErr?'':`<button class="fab" data-a="nhabit" aria-label="${t('newHabit')}">＋</button><button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`);
+  return drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button><button class="sec ic" data-a="hreport" aria-label="${t('habitReport')}">${lic('note',20)}</button></span><span class="habttl">${t('habits')}</span><span class="habbtns"><button class="sec ic" data-a="hstats" aria-label="${t('stats')}">${lic('chart',20)}</button><button class="sec ic" data-a="hlistp" aria-label="${t('hListT')}">${lic('layout',20)}</button></span></div>`+(habitErr?`<div class="card"><p class="meta">${t('habitSql')}</p></div>`:act.length?strip+groups:`<div class="card"><p class="meta">${t('habitEmpty')}</p><b>${t('presets')}</b><div class="pchips">${PRESETS().map((p,i)=>`<button class="pchip" data-a="hpreset" data-v="${i}">${p.icon} ${esc(p.name)}${p.goal?' · '+p.goal+p.unit:''}</button>`).join('')}</div></div>`)+(habitErr?'':`<button class="fab" data-a="nhabit" aria-label="${t('newHabit')}">${lic('plus',26)}</button><button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`);
 }
 function habitDetail(hid){
   const h=habits.find(x=>x.id===hid);if(!h){hview=null;return habitHTML()}
@@ -4126,13 +4212,13 @@ function habitDetail(hid){
   const maxV=Math.max(goal||0,...mLogs.map(l=>+l.amount||1),1);
   const bars=[...Array(isCurM?new Date().getDate():n)].map((_,i)=>{const a=amtD(ymd(new Date(y,mo,i+1)));return `<i style="height:${a?Math.max(3,Math.round(a/maxV*100)):0}%"></i>`}).join('');
   const a0=amtD(today),tile=(lb,v)=>`<div class="stat"><span>${lb}</span><b>${v}</b></div>`;
-  return drawer()+`<div class="hd"><span><button class="sec ic" data-a="hback" aria-label="‹">‹</button> <button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button></span><span></span></div>
-<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>${t('ctoday')}：${goal?a0+' / '+goal+(h.unit?' '+esc(h.unit):''):(a0?'✓':'—')}</b><span>${goal?`<button class="sec ic" data-a="hamt" data-v="-1" data-id="${h.id}" aria-label="−">−</button> <button class="sec ic" data-a="hamt" data-v="1" data-id="${h.id}" aria-label="＋">＋</button>`:`<button class="sec" data-a="htog" data-id="${h.id}">${a0?t('cancel'):t('chk')}</button>`}</span></div></div>
+  return drawer()+`<div class="hd"><span><button class="sec ic" data-a="hback" aria-label="‹">‹</button> <button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button></span><span></span></div>
+<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>${t('ctoday')}：${goal?a0+' / '+goal+(h.unit?' '+esc(h.unit):''):(a0?'✓':'—')}</b><span>${goal?`<button class="sec ic" data-a="hamt" data-v="-1" data-id="${h.id}" aria-label="−">${lic('minus',16)}</button> <button class="sec ic" data-a="hamt" data-v="1" data-id="${h.id}" aria-label="＋">${lic('plus',16)}</button>`:`<button class="sec" data-a="htog" data-id="${h.id}">${a0?t('cancel'):t('chk')}</button>`}</span></div></div>
 <div class="card"><div class="cm"><button class="sec ic" data-a="hmo" data-v="-1" aria-label="‹">‹</button><b>${new Date(y,mo,1).toLocaleDateString(LOC[lang],{year:'numeric',month:'long'})}</b><button class="sec ic" data-a="hmo" data-v="1" aria-label="›">›</button></div>
 <div class="cw">${[...WK[lang]].map(w=>`<span>${w}</span>`).join('')}</div><div class="hcg">${cells}</div></div>
 <div class="card"><b>${t('stats')}</b><div class="stats">${tile('✅ '+t('st_m'),mDays+' '+t('times'))}${tile('🗓 '+t('st_t'),tDays+' '+t('times'))}${tile('％ '+t('st_r'),rate+' %')}${tile('🔥 '+t('st_s'),streak()+' '+t('days'))}${goal?tile('📊 '+t('st_ma'),String(mAmt)+(h.unit?' '+esc(h.unit):''))+tile('📈 '+t('st_ta'),String(tAmt)+(h.unit?' '+esc(h.unit):'')):''}${h.target_days?tile('🎯 '+t('td'),tDays+' / '+h.target_days+(tDays>=h.target_days?' 🎉':'')):''}</div></div>
 ${goal?`<div class="card"><b>${t('chart')}</b><div class="bars" style="--hc:${col}">${bars}<span class="gline" style="bottom:${Math.round(goal/maxV*100)}%"></span></div></div>`:''}
-<div class="card"><div class="row">${habV21&&h.timer_min?`<button class="sec" data-a="hfocus" data-id="${h.id}">▶ ${lic('stopw',14)} ${h.timer_min} ${t('min')}</button>`:''}<button class="sec ic" data-a="hedit" data-id="${h.id}" aria-label="${t('edit')}">✎</button><button class="sec ic" data-a="hdel" data-id="${h.id}" aria-label="${t('del')}">${lic('trash',18)}</button>${safeLink(h.link)?`<a class="go" href="${esc(safeLink(h.link))}" aria-label="${t('open')}">↗</a>`:''}</div></div>`;
+<div class="card"><div class="row">${habV21&&h.timer_min?`<button class="sec" data-a="hfocus" data-id="${h.id}">${lic('play',12)} ${lic('stopw',14)} ${h.timer_min} ${t('min')}</button>`:''}<button class="sec ic" data-a="hedit" data-id="${h.id}" aria-label="${t('edit')}">${lic('edit',18)}</button><button class="sec ic" data-a="hdel" data-id="${h.id}" aria-label="${t('del')}">${lic('trash',18)}</button>${safeLink(h.link)?`<a class="go" href="${esc(safeLink(h.link))}" aria-label="${t('open')}">${lic('ext',15)}</a>`:''}</div></div>`;
 }
 async function hSetAmt(id,nv){
   const td=ymd(new Date());nv=Math.max(0,nv);
@@ -4269,7 +4355,7 @@ function paintHStats(){
         return `<div class="hstr"><span>${esc(h.icon||'')}</span><div class="rn"><b>${esc(h.name)}</b><div class="rbar"><i style="width:${Math.round(frac*100)}%;background:${col}"></i></div></div><span class="rst">${dn?t('hChkd'):t('hUnchkd')}${h.goal?`<br>${a} / ${h.goal}${h.unit?' '+esc(h.unit):''}`:''}</span></div>`}).join('');
       return rows?`<div class="card hstrd"><div class="rd-h">${dt.toLocaleDateString(LOC[lang],{month:'long',day:'numeric'})}（${WK[lang][(dt.getDay()+6)%7]}）</div>${rows}</div>`:''}).join('')||`<div class="card"><p class="meta">${t('habitEmpty')}</p></div>`;
   }
-  dlg.innerHTML=`<div class="hsttop"><button class="sec ic" id="hs-x" aria-label="✕">✕</button>${seg}<span style="width:40px;flex:none"></span></div>`+body;
+  dlg.innerHTML=`<div class="hsttop"><button class="sec ic" id="hs-x" aria-label="✕">${lic('x',16)}</button>${seg}<span style="width:40px;flex:none"></span></div>`+body;
   $('hs-x').onclick=()=>dlg.close();
   dlg.querySelectorAll('[data-hst]').forEach(b=>b.onclick=()=>{hstTab=b.dataset.hst;paintHStats()});
   const pv=$('hs-p'),nx=$('hs-n');
@@ -4367,6 +4453,14 @@ dlg.addEventListener('pointerup',end);dlg.addEventListener('pointercancel',end);
 })();
 const hswpWrap=(id,inner)=>`<div class="hswp" data-hid="${id}"><div class="hswp-bg"><span class="hb-l">✓ ${''}</span><span class="hb-r">✗</span></div><div class="hswp-in">${inner}</div></div>`;
 const swpWrap=(kind,id,inner)=>`<div class="swp" data-kind="${kind}" data-id="${id}"><div class="swp-bg"><button class="swp-del" data-a="swdel" data-kind="${kind}" data-id="${id}" tabindex="-1">${lic('trash',14)} ${t('del')}</button></div><div class="swp-in">${inner}</div></div>`;
+/* v58 item 2: EVENT rows swipe LEFT (the other kinds keep their
+   right-swipe delete) and reveal TWO actions on the right edge —
+   複製 (accent) and 刪除 (red). The gesture lives in the same .swp
+   pointer system below, direction-aware via the .swpl class; the
+   page-back gesture is a RIGHT swipe and skips .swp zones anyway,
+   so the two never fight. */
+const SWPL_W=152;
+const swpWrapEv=(id,inner)=>`<div class="swp swpl" data-kind="event" data-id="${id}"><div class="swp-bg swpl-bg"><button class="swp-act swp-copy" data-a="swcopy" data-id="${id}" tabindex="-1">${lic('copy',14)} ${t('copy')}</button><button class="swp-act swp-del2" data-a="swdel" data-kind="event" data-id="${id}" tabindex="-1">${lic('trash',14)} ${t('del')}</button></div><div class="swp-in">${inner}</div></div>`;
 let _swCur=null,_swSup=false,_undoEl=null,_undoTimer=null;
 function swCloseAll(ex){document.querySelectorAll('.swp.open').forEach(w=>{if(w!==ex){w.classList.remove('open');const i=w.querySelector('.swp-in');if(i)i.style.transform=''}});if(_swCur&&_swCur!==ex)_swCur=null}
 function hideUndo(){if(_undoTimer){clearTimeout(_undoTimer);_undoTimer=null}if(_undoEl){_undoEl.remove();_undoEl=null}}
@@ -4464,31 +4558,35 @@ async function undoDelete(kind,snaps){
     const inn=e.target.closest&&e.target.closest('.swp-in');
     if(_swCur&&(!inn||inn.parentElement!==_swCur))swCloseAll();
     if(!inn)return;
-    const was=inn.parentElement.classList.contains('open');
-    st={inn,x0:e.clientX,y0:e.clientY,dx:was?96:0,base:was?96:0,lock:false,was};
+    // v58 item 2: direction is per-wrapper — .swpl (events) opens
+    // LEFTWARD onto its two action buttons, everything else keeps
+    // the original rightward delete strip.
+    const wrap=inn.parentElement,lf=wrap.classList.contains('swpl'),W=lf?SWPL_W:96,sgn=lf?-1:1;
+    const was=wrap.classList.contains('open');
+    st={inn,wrap,lf,W,sgn,x0:e.clientX,y0:e.clientY,dx:was?sgn*W:0,base:was?sgn*W:0,lock:false,was};
   },{passive:true});
   app.addEventListener('pointermove',e=>{
     if(!st)return;
     const dx=e.clientX-st.x0,dy=e.clientY-st.y0;
     if(!st.lock){
-      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){st.lock=true;swCloseAll(st.inn.parentElement);st.inn.parentElement.classList.add('swiping')}
+      if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.2){st.lock=true;swCloseAll(st.wrap);st.wrap.classList.add('swiping')}
       else if(Math.abs(dy)>10){st=null;return}
       else return;
     }
-    st.dx=Math.max(0,Math.min(96,st.base+dx));
+    st.dx=st.sgn<0?Math.max(-st.W,Math.min(0,st.base+dx)):Math.max(0,Math.min(st.W,st.base+dx));
     st.inn.style.transition='none';st.inn.style.transform='translateX('+st.dx+'px)';
     if(e.cancelable)e.preventDefault();
   },{passive:false});
   const up=()=>{
     if(!st)return;const q=st;st=null;
-    q.inn.style.transition='';q.inn.parentElement.classList.remove('swiping');
+    q.inn.style.transition='';q.wrap.classList.remove('swiping');
     if(!q.lock){
-      if(q.was){q.inn.style.transform='';q.inn.parentElement.classList.remove('open');if(_swCur===q.inn.parentElement)_swCur=null;_swSup=true;setTimeout(()=>{_swSup=false},400)}
+      if(q.was){q.inn.style.transform='';q.wrap.classList.remove('open');if(_swCur===q.wrap)_swCur=null;_swSup=true;setTimeout(()=>{_swSup=false},400)}
       return;
     }
     _swSup=true;setTimeout(()=>{_swSup=false},400);
-    if(q.dx>52){q.inn.style.transform='translateX(96px)';q.inn.parentElement.classList.add('open');_swCur=q.inn.parentElement}
-    else{q.inn.style.transform='';q.inn.parentElement.classList.remove('open');if(_swCur===q.inn.parentElement)_swCur=null}
+    if(q.sgn<0?q.dx<-52:q.dx>52){q.inn.style.transform='translateX('+(q.sgn*q.W)+'px)';q.wrap.classList.add('open');_swCur=q.wrap}
+    else{q.inn.style.transform='';q.wrap.classList.remove('open');if(_swCur===q.wrap)_swCur=null}
   };
   app.addEventListener('pointerup',up);
   app.addEventListener('pointercancel',()=>{if(st){st.inn.style.transition='';st.inn.style.transform='';st.inn.parentElement.classList.remove('swiping');st=null}});
@@ -4590,7 +4688,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='diaview'){diaView=b.dataset.v;diaQ='';render()}
   else if(a==='diaedit')openDiaryEditor(b.dataset.v||diaSel);
   else if(a==='diadel'){if(confirm(t('confirmDel')))await delDiary(b.dataset.v)}
-  else if(a==='diago'){const ds=b.dataset.v;diaQ='';diaView='cal';diaSel=ds;const d=new Date(ds+'T12:00:00');diaMon=new Date(d.getFullYear(),d.getMonth(),1);render();openDiaryEditor(ds)}
+  else if(a==='diago'){const ds=b.dataset.v;diaSel=ds;const d=new Date(ds+'T12:00:00');diaMon=new Date(d.getFullYear(),d.getMonth(),1);render();openDiaryView(ds)} // v58 item 4: a preview tap opens the READ-ONLY view sheet (edit lives inside it) — the user stays in their current view/search, no direct jump to the editor
   else if(a==='cday'){const[y,m,d]=b.dataset.v.split('-').map(Number);cs=new Date(y,m,d);cm=new Date(y,m,1);render()}
   else if(a==='cmo'){cm=new Date(cm.getFullYear(),cm.getMonth()+ +b.dataset.v,1);calFollow();render()}
   else if(a==='ctd'){cm=new Date();cs=new Date();render()}
@@ -4624,6 +4722,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='hreport')openHabitReport() // v56 item 6: today's-completed picker -> report PNG
   else if(a==='hlistp')openHList()
   else if(a==='swdel')await swDelete(b.dataset.kind,id)
+  else if(a==='swcopy'){swCloseAll();openEventCopy(id)} // v58 item 2: duplicate = the editor prefilled with the event, saved as a NEW event
   else if(a==='calvis'){const v=b.dataset.v;const ons=()=>(visPriv?1:0)+(visShared?1:0)+(evV24&&visComp?1:0);
     if(v==='priv'){if(visPriv&&ons()<=1){render();return}visPriv=!visPriv}
     else if(v==='shared'){if(visShared&&ons()<=1){render();return}visShared=!visShared}
@@ -4902,7 +5001,7 @@ function drawExportImg(sub,list){
   });
 }
 function studyHTML(){
-  const head=drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">☰</button><span></span></div>`;
+  const head=drawer()+`<div class="hd"><button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button><span></span></div>`;
   if(langErr)return head+`<div class="card"><p class="meta">${t('studySql')}</p></div>`;
   const act=langs.filter(l=>!l.archived),arc=langs.filter(l=>l.archived);
   const arcSec=arc.length?`<div class="card"><b>${t('arcSec')}</b>${arc.map(l=>`<div class="task"><div class="tt"><b>${esc(l.name)}</b></div><button class="sec" data-a="lunarc" data-id="${l.id}">${t('unarc')}</button></div>`).join('')}</div>`:'';
@@ -4915,14 +5014,14 @@ function studyHTML(){
   if(studyView==='words'){
     const fw=wordF==='all'?lw:wordF==='manual'?lw.filter(w=>w.source!=='builtin'):lw.filter(w=>w.level===wordF);
     const fchips=`<div class="pchips">${[['all',t('wAll')],['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['manual',t('wManual')]].map(([v,lb])=>`<button class="pchip${wordF===v?' on':''}" data-a="wfil" data-v="${v}">${lb}</button>`).join('')}</div>`;
-    main=fchips+`<div class="card"><div class="hd"><b>${t('vWords')} · ${fw.length}</b><button class="pri" data-a="nword">＋ ${t('addWord')}</button></div>${fw.length?fw.map(w=>`<div class="task"><div class="tt"><b>${esc(w.word||'')}</b>${TTS?` <button class="lnk" data-a="tts" data-v="${esc(w.word||'')}" aria-label="play">🔊</button>`:''}${w.meaning?`<div class="meta">${esc(w.meaning)}</div>`:''}${w.example?`<div class="meta">${esc(w.example)}</div>`:''}<div class="meta">${w.level?esc(w.level)+' · ':''}${w.pack?esc(w.pack)+' · ':''}${(w.stage||0)>=4?t('mastered')+' · ':''}${t('nextRev')}：${esc(w.next_review||'')}</div></div><button class="sec" data-a="wdel" data-id="${w.id}" aria-label="${t('del')}">✕</button></div>`).join(''):`<p class="meta">${t('wordsEmpty')}</p>`}</div>`;
+    main=fchips+`<div class="card"><div class="hd"><b>${t('vWords')} · ${fw.length}</b><button class="pri" data-a="nword">＋ ${t('addWord')}</button></div>${fw.length?fw.map(w=>`<div class="task"><div class="tt"><b>${esc(w.word||'')}</b>${TTS?` <button class="lnk" data-a="tts" data-v="${esc(w.word||'')}" aria-label="play">${lic('vol',15)}</button>`:''}${w.meaning?`<div class="meta">${esc(w.meaning)}</div>`:''}${w.example?`<div class="meta">${esc(w.example)}</div>`:''}<div class="meta">${w.level?esc(w.level)+' · ':''}${w.pack?esc(w.pack)+' · ':''}${(w.stage||0)>=4?t('mastered')+' · ':''}${t('nextRev')}：${esc(w.next_review||'')}</div></div><button class="sec" data-a="wdel" data-id="${w.id}" aria-label="${t('del')}">${lic('x',14)}</button></div>`).join(''):`<p class="meta">${t('wordsEmpty')}</p>`}</div>`;
   }else if(studyView==='review'){
     const due=lw.filter(w=>(w.reviews||0)>0&&(w.next_review||'')<=today),newN=lw.filter(w=>(w.reviews||0)===0).length;
     if(revQ===null)main=`<div class="card"><p>${t('sDue')}：<b>${due.length}</b>　${t('sNew')}：<b>${newN}</b></p>${due.length||newN?'':`<p class="meta">${t('noDue')}</p>`}<div class="row"><button class="pri" data-a="rvgo">${t('reviewDue')}</button><button class="sec" data-a="rvall">${t('reviewAll')}</button></div></div>`;
     else if(revI>=revQ.length)main=`<div class="card"><p><b>${t('revDone')}</b></p><div class="row"><button class="sec" data-a="sview" data-v="home">${t('vHome')}</button><button class="sec" data-a="rvall">${t('reviewAll')}</button></div></div>`;
     else{const w=words.find(x=>x.id===revQ[revI]);
       if(!w)main=`<div class="card"><p><b>${t('revDone')}</b></p></div>`;
-      else main=`<p class="meta">${revI+1} / ${revQ.length}</p><div class="card fcard"><div class="fw">${esc(w.word||'')}</div>${TTS?`<div><button class="lnk" data-a="tts" data-v="${esc(w.word||'')}" style="font-size:22px" aria-label="play">🔊</button></div>`:''}${revFlip?`<div class="fm">${esc(w.meaning||'')}</div>${w.example?`<div class="meta fe">${esc(w.example)}</div>`:''}`:''}</div>${revFlip?`<div class="row"><button class="sec" data-a="rvdont">${t('dontKnow')}</button><button class="pri" data-a="rvknow">${t('know')}</button></div>`:`<div class="row"><button class="pri" data-a="rvflip">${t('flip')}</button></div>`}`;
+      else main=`<p class="meta">${revI+1} / ${revQ.length}</p><div class="card fcard"><div class="fw">${esc(w.word||'')}</div>${TTS?`<div><button class="lnk" data-a="tts" data-v="${esc(w.word||'')}" aria-label="play">${lic('vol',22)}</button></div>`:''}${revFlip?`<div class="fm">${esc(w.meaning||'')}</div>${w.example?`<div class="meta fe">${esc(w.example)}</div>`:''}`:''}</div>${revFlip?`<div class="row"><button class="sec" data-a="rvdont">${t('dontKnow')}</button><button class="pri" data-a="rvknow">${t('know')}</button></div>`:`<div class="row"><button class="pri" data-a="rvflip">${t('flip')}</button></div>`}`;
     }
   }else if(studyView==='quiz'&&quiz){
     main=quizHTML();
@@ -4938,7 +5037,7 @@ function studyHTML(){
     const tile=(lb,v)=>`<div class="stat"><span>${lb}</span><b>${v}</b></div>`;
     main=`<div class="card"><b>${esc(L.name)}${L.level?' · '+esc(L.level):''}</b><div class="stats">${tile('📅 '+t('sToday'),tMin+' '+t('min'))}${tile('🗓 '+t('sWeek'),wkMin+' '+t('min'))}${tile('🔥 '+t('streak'),stk+' '+t('days'))}${tile('📖 '+t('sWords'),String(lw.length))}${tile('🃏 '+t('sDue'),String(dueN))}</div></div>
 <div class="card"><b>${lic('stopw',16)} ${t('logTime')}</b><div class="pchips">${[10,15,25,45,60].map(m=>`<button class="pchip" data-a="logq" data-v="${m}">+${m} ${t('min')}</button>`).join('')}</div><div class="tbar"><input id="lg-min" type="number" min="1" max="600" placeholder="25" aria-label="${t('min')}"><button class="pri" data-a="logm">${t('logTime')}</button></div></div>
-<div class="card"><div class="row"><button class="sec ic" data-a="ledit" data-id="${L.id}" aria-label="${t('edit')}">✎</button><button class="sec" data-a="larc" data-id="${L.id}">${t('arc')}</button><button class="sec ic" data-a="ldel" data-id="${L.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div></div>`;
+<div class="card"><div class="row"><button class="sec ic" data-a="ledit" data-id="${L.id}" aria-label="${t('edit')}">${lic('edit',18)}</button><button class="sec" data-a="larc" data-id="${L.id}">${t('arc')}</button><button class="sec ic" data-a="ldel" data-id="${L.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div></div>`;
   }
   return head+seg+main+arcSec;
 }
@@ -5059,7 +5158,7 @@ function courseHTML(L){
   const qDoneN=new Set(squiz.filter(r=>r.language_id===L.id&&r.level===courseLvl).map(r=>r.topic)).size;
   const qcard=`<div class="card"><b>${lic('note',16)} ${t('quizT')} · ${courseLvl}</b><p class="meta">${t('qProg')}：${qDoneN} / ${lv.grammar.length}</p><div class="row"><button class="pri" data-a="qmix" data-v="${courseLvl}">${t('mixQuiz')}（10）</button></div></div>`;
   const gram=`<div class="ghd"><b>${t('grammarL')}</b><span class="meta">${lv.grammar.length}</span></div><div class="card">${lv.grammar.map((g,i)=>{const k=courseLvl+'-'+i,open=expG.has(k),lr=squiz.find(r=>r.language_id===L.id&&r.level===courseLvl&&r.topic===g.t);return `<div class="task"><div class="tt" data-a="gtog" data-v="${k}" style="cursor:pointer"><b>${open?'▾':'▸'} ${esc(g.t)}</b>${open?`<div class="meta" style="white-space:pre-wrap">${esc(g.d)}</div>${g.ex.map(e=>`<div class="meta">🇮🇹 ${esc(e[0])}<br>　${esc(e[1])}</div>`).join('')}<div class="row" style="margin-top:8px"><button class="sec" data-a="qstart" data-v="${i}">${lic('note',14)} ${t('doQuiz')}${g.q?'（'+g.q.length+'）':''}</button>${lr?`<span class="meta">${t('qLast')}：${lr.score}/${lr.total}</span>`:''}</div>`:''}</div></div>`}).join('')}</div>`;
-  const packs=lv.packs.map((p,pi)=>`<div class="ghd"><b>${esc(p.n)}</b>${p.w.every(w=>have.has(w[0].trim().toLowerCase()))?`<span class="meta">${t('addedW')} ✓</span>`:`<button class="sec" data-a="caddall" data-v="${pi}">${t('addAll')}</button>`}</div><div class="card">${p.w.map((wd,wi)=>{const has=have.has(wd[0].trim().toLowerCase());return `<div class="task"><div class="tt"><b>${esc(wd[0])}</b> <span class="meta">${esc(wd[1])} · ${esc(wd[2])}</span>${TTS?` <button class="lnk" data-a="tts" data-v="${esc(wd[0])}" aria-label="play">🔊</button>`:''}<div class="meta">${esc(wd[3])}${TTS?` <button class="lnk" data-a="tts" data-v="${esc(wd[3])}" aria-label="play">🔊</button>`:''}</div><div class="meta">${esc(wd[4])}</div></div>${has?`<span class="meta">${t('addedW')}</span>`:`<button class="sec" data-a="cadd" data-v="${pi}:${wi}">${t('addW')}</button>`}</div>`}).join('')}</div>`).join('');
+  const packs=lv.packs.map((p,pi)=>`<div class="ghd"><b>${esc(p.n)}</b>${p.w.every(w=>have.has(w[0].trim().toLowerCase()))?`<span class="meta">${t('addedW')} ✓</span>`:`<button class="sec" data-a="caddall" data-v="${pi}">${t('addAll')}</button>`}</div><div class="card">${p.w.map((wd,wi)=>{const has=have.has(wd[0].trim().toLowerCase());return `<div class="task"><div class="tt"><b>${esc(wd[0])}</b> <span class="meta">${esc(wd[1])} · ${esc(wd[2])}</span>${TTS?` <button class="lnk" data-a="tts" data-v="${esc(wd[0])}" aria-label="play">${lic('vol',15)}</button>`:''}<div class="meta">${esc(wd[3])}${TTS?` <button class="lnk" data-a="tts" data-v="${esc(wd[3])}" aria-label="play">${lic('vol',15)}</button>`:''}</div><div class="meta">${esc(wd[4])}</div></div>${has?`<span class="meta">${t('addedW')}</span>`:`<button class="sec" data-a="cadd" data-v="${pi}:${wi}">${t('addW')}</button>`}</div>`}).join('')}</div>`).join('');
   return chips+exam+qcard+gram+`<div class="ghd"><b>${t('packL')}</b><span class="meta">${allW.length}</span></div>`+packs;
 }
 let firedRem={};try{firedRem=JSON.parse(localStorage.firedRem||'{}')}catch(e){}
@@ -5081,7 +5180,7 @@ function remBanner(e,os){
   const old=document.querySelector('.remb');if(old)old.remove();
   const d=document.createElement('div');d.className='remb';
   const s=document.createElement('span');s.textContent='🔔 '+fmt(os)+' '+(e.title||'');
-  const b=document.createElement('button');b.textContent='✕';b.setAttribute('aria-label','close');b.onclick=()=>d.remove();
+  const b=document.createElement('button');b.innerHTML=lic('x',18);b.setAttribute('aria-label','close');b.onclick=()=>d.remove();
   d.appendChild(s);d.appendChild(b);document.body.appendChild(d);
   setTimeout(()=>{if(d.parentNode)d.remove()},20000);
 }
