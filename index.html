@@ -860,22 +860,23 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .dlname .dlchev{flex:none;font-size:13px;opacity:.92}
 .dlblock.folded .dlbody{display:none}
 .dlblock .dlname{cursor:pointer}
-/* v62 item 4: the pre-order board — three columns side by side
-   （未定 / 今天 / 指定日期）, compact folded rows inside, full-width
-   expansion underneath. The name flexes and ellipsises; the count
-   and the chevron are flex:none so they can never be covered. */
-.plancols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start}
-.pcol{min-width:0}
-.pcolhd{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin:2px 1px 8px;font-size:13px}
-.pcolhd b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.pcolrow{display:flex;align-items:center;gap:5px;background:var(--card);box-shadow:inset 3px 0 0 var(--dlc,#43A047);border-bottom:1px solid var(--ln);border-radius:8px;padding:7px 6px 7px 9px;margin-bottom:6px;cursor:pointer;font-size:13px;font-weight:700}
-.pcolrow .pcnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
-.pcolrow .pcdt{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
-.pcolrow .pccnt{flex:none;color:var(--mut);font-weight:600;font-size:12px}
-.pcolrow .dlchev{flex:none;color:var(--mut);font-size:12px}
-.pcolrow.open{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+/* v63: the pre-order zone is TWO full-width groups — Today and
+   Next time — stacked diary-style, each a pastel-tinted section
+   (Today pale blue #EAF2FB / Next time pale lavender #F2EEFA,
+   tints of the app's pastel family) so the two groups read apart
+   at a glance. Rows mirror the purchased page's .hrow shape
+   (calendar icon, name, date line under the name, item count on
+   the right); the expanded list block renders inline under its
+   own row. Undated lists show NO date line. */
+.plangrp{border-radius:var(--r-xl);padding:10px 12px 6px;margin-bottom:14px}
+.plangrp.today{background:#EAF2FB}
+.plangrp.next{background:#F2EEFA}
+.plangrphd{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin:2px 2px 4px;font-size:14px}
+.plangrphd b{font-weight:700}
+.plangrp .hrow:last-child{border-bottom:0}
+.prow .dlchev{flex:none;color:var(--mut);font-size:12px}
+.prow.open .di{background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:12px}
 .pcolempty{font-size:11.5px;margin:2px;line-height:1.4}
-.planopen{margin-top:var(--sp4)}
 /* item 22: the assignment mode row wears the plan-rail PASTEL tab
    language (one soft colour per mode, dark text) so it can no
    longer be mistaken for the solid segmented row above it. The
@@ -1282,6 +1283,8 @@ Object.assign(T.ja,{compCal:'会社',listsPage:'買い物リスト',liAdd:'項�
 Object.assign(T.en,{compCal:'Company',listsPage:'Shopping list',liAdd:'Add item',liEmpty:'No items yet. Add the first one below.',evScope:'Scope'});
 Object.assign(T.zh,{master:'備忘錄',todayList:'今日預購',dayTab:'購買清單',slPh:'要買的東西…',slNone:'備忘錄還沒有清單，按上方 ＋ 建立第一張（例如：超市、藥妝、網購）。',dayEmpty:'還沒有選購項目。',dayNone:'這天沒有購買清單。',backToday:'回到今日',shareBtn:'分享',copied2:'已複製 ✓',shopSql:'購買清單的資料表還沒建立，請先在 Supabase 執行 sql-v29.sql。',history:'已購',histNone:'還沒有已購清單。',nameReq:'名稱不可空白',memo:'備註',memoPh:'寫低備註（例如：2 包、特價先買）…',shopListTab:'購買清單',records:'記錄',nextTime:'未定',dToday:'今天',pickDate:'指定日期',tabMemo:'備忘錄',tabPlan:'預購',tabBought:'已購',markBought:'已購買',backPlan:'退回預購',poolTarget:'加入目標',poolNew:'新清單',boughtNone:'還沒有已購清單。'});
 Object.assign(T.ja,{master:'備忘録',todayList:'今日の予約購入',dayTab:'買い物',slPh:'買うもの…',slNone:'備忘録にはまだリストがありません。上の＋で最初の1つを作成（例：スーパー、薬局、通販）。',dayEmpty:'まだ選んでいません。',dayNone:'この日の買い物リストはありません。',backToday:'今日に戻る',shareBtn:'共有',copied2:'コピーしました ✓',shopSql:'買い物リストのテーブルが未作成です。先にSupabaseで sql-v29.sql を実行してください。',history:'購入済み',histNone:'購入済みのリストはまだありません。',nameReq:'名前を入力してください',memo:'メモ',memoPh:'メモを書く（例：2パック、特売なら買う）…',shopListTab:'買い物リスト',records:'記録',nextTime:'未定',dToday:'今日',pickDate:'日付指定',tabMemo:'備忘録',tabPlan:'予約購入',tabBought:'購入済み',markBought:'購入済みにする',backPlan:'予約購入に戻す',poolTarget:'追加先',poolNew:'新規リスト',boughtNone:'購入済みのリストはまだありません。'});
+/* v63: the two pre-order group labels use the user's own English words verbatim in ALL three UI languages. */
+Object.assign(T.zh,{grpToday:'Today',grpNext:'Next time'});Object.assign(T.ja,{grpToday:'Today',grpNext:'Next time'});Object.assign(T.en,{grpToday:'Today',grpNext:'Next time'});
 Object.assign(T.en,{master:'Memo',todayList:"Today's pre-orders",dayTab:'Shopping',slPh:'Item to buy…',slNone:'No lists in Memo yet. Tap ＋ above to create the first one (e.g. Supermarket, Pharmacy, Online).',dayEmpty:'Nothing picked yet.',dayNone:'No shopping list on this day.',backToday:'Back to today',shareBtn:'Share',copied2:'Copied ✓',shopSql:'The shopping-list tables are missing. Run sql-v29.sql in Supabase first.',history:'Purchased',histNone:'No purchased lists yet.',nameReq:'Name cannot be empty',memo:'Memo',memoPh:'Add a memo (e.g. 2 packs, buy if on sale)…',shopListTab:'Shopping List',records:'Records',nextTime:'Undecided',dToday:'Today',pickDate:'Pick a date',tabMemo:'Memo',tabPlan:'Pre-order',tabBought:'Purchased',markBought:'Mark purchased',backPlan:'Back to pre-order',poolTarget:'Adding to',poolNew:'a new list',boughtNone:'No purchased lists yet.'});
 Object.assign(T.zh,{pSearchPh:'搜尋計劃…',pFilter:'篩選',pClearF:'清除篩選',pStatus:'狀態',pNewType:'＋ 新增分類…',pPickTag:'已有的 #'});
 Object.assign(T.ja,{pSearchPh:'プランを検索…',pFilter:'絞り込み',pClearF:'絞り込みをクリア',pStatus:'状態',pNewType:'＋ 新しいカテゴリ…',pPickTag:'既存の #'});
@@ -3601,35 +3604,34 @@ function presentPNG(blob,model){
   dlg.showModal();
 }
 function shopShareCatModel(k){
-  /* v62 item 5: a whole pre-order CATEGORY as one share card — every
-     list in the category, in the page's own order, each list a head
-     line followed by its items. Same model shape (and the same
-     drawListPNG card) as the per-list share; only the scope grew. */
+  /* v63: a whole pre-order GROUP as one share card — every list in
+     the group, in the page's own order (newest first), each list a
+     head line followed by its items. Same model shape (and the
+     same drawListPNG card) as the per-list share; only the scope
+     grew. In the Next time group a dated list's head line carries
+     its date, exactly like its page row; undated lists carry none. */
   const td=ymd(new Date());
   const byNew=(a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''));
-  const dd=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(td+'T12:00:00'))/864e5);
   let lists,label,sub;
-  if(k==='next'){lists=dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).sort(byNew);label=t('nextTime');sub=t('tabPlan')}
-  else if(k==='today'){lists=dlists.filter(d=>d.list_date===td&&!isBought(d)).sort(byNew);label=t('dToday');sub=t('tabPlan')+' · '+fmtDayS(td)}
-  else{lists=dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).sort((a,b)=>Math.abs(dd(a.list_date))-Math.abs(dd(b.list_date))||(a.list_date<b.list_date?-1:1));label=t('pickDate');sub=t('tabPlan')}
+  if(k==='today'){lists=dlists.filter(d=>d.list_date===td&&!isBought(d)).sort(byNew);label=t('grpToday');sub=t('tabPlan')+' · '+fmtDayS(td)}
+  else{lists=dlists.filter(d=>d.list_date!==td&&!isBought(d)).sort(byNew);label=t('grpNext');sub=t('tabPlan')}
   const lines=[];
-  for(const d of lists){lines.push({text:dayName(d)+(k==='dated'?' · '+fmtDayS(d.list_date):''),head:true});for(const it of dayItemsOf(d))lines.push({text:it.title,note:it.note||'',done:!!it.done})}
+  for(const d of lists){lines.push({text:dayName(d)+(isNextD(d.list_date)?'':' · '+fmtDayS(d.list_date)),head:true});for(const it of dayItemsOf(d))lines.push({text:it.title,note:it.note||'',done:!!it.done})}
   return{title:label,sub,lines,empty:t('liEmpty'),nItems:lines.filter(l=>!l.head).length};
 }
 function openSharePicker(){
-  /* v62 item 5 (the user's decision, replacing v61 item 17's
-     two-level picker): the share sheet offers exactly THREE options
-     — the pre-order categories 未定 / 今天 / 指定日期. One tap
-     shares EVERY list in that category on one card (the PNG format
-     is unchanged). Memo and Purchased have no share entry any more
-     — no back door. A category with no lists renders disabled; a
-     category whose lists hold no items answers with the empty
-     toast; when all three are empty the sheet never opens. */
+  /* v63 (following the user's v62 decision, regrouped): the share
+     sheet offers exactly TWO options — the pre-order groups
+     Today / Next time. One tap shares EVERY list in that group on
+     one card (the PNG format is unchanged). Memo and Purchased
+     have no share entry — no back door. A group with no lists
+     renders disabled; a group whose lists hold no items answers
+     with the empty toast; when both are empty the sheet never
+     opens. */
   const td=ymd(new Date());
   const cats=[
-    {k:'next',label:t('nextTime'),n:dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).length},
-    {k:'today',label:t('dToday'),n:dlists.filter(d=>d.list_date===td&&!isBought(d)).length},
-    {k:'dated',label:t('pickDate'),n:dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).length}
+    {k:'today',label:t('grpToday'),n:dlists.filter(d=>d.list_date===td&&!isBought(d)).length},
+    {k:'next',label:t('grpNext'),n:dlists.filter(d=>d.list_date!==td&&!isBought(d)).length}
   ];
   if(!cats.some(c=>c.n)){say(t('shareEmpty'));return}
   const dlg=document.createElement('dialog');dlg.className='sheet';
@@ -3744,46 +3746,34 @@ function shopHTML(){
   // v51 item 12: the 下次 attribution shows ONE list at a time (the
   // current one, planCur) with a ‹ › pager — the other attributions
   // keep the v50 stacked blocks untouched.
-  /* v61 item 19c–f: the pre-order zone is THREE CATEGORIES of folded
-     lists — 未定 (the sentinel date), 今天 (today's lists only) and
-     指定日期 (every other date, NEAREST date first). Inside a category
-     lists stack by stored time, newest on top. The old date-browsing
-     model (assign chips + date nav + per-date blocks) is retired;
-     categories are derived from list_date, so existing lists land in
-     their category untouched. */
+  /* v63: the pre-order zone is TWO GROUPS — Today (lists dated
+     today) and Next time (everything else: undated sentinel,
+     future dates and past-but-still-planned dates). Groups are
+     derived from list_date at render time, so re-dating a list
+     moves it between groups on the next render with no data
+     migration, and memo-scheduled lists land by the same rule.
+     Inside a group lists stack newest-created first. The old
+     three-column board (v62) and three categories (v61) are
+     retired. Each list renders as a full-width row in the
+     purchased page's .hrow shape (calendar icon, name, the date
+     as a second line in fmtDayS form, item count right); undated
+     lists show no date line. Tapping a row folds/unfolds the
+     regular blockOf rendering inline under the row. Degraded
+     mode (no name column) keeps stacked always-open blocks
+     under the same two group headers. */
   const _byNew=(a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''));
-  const _ddiff=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(td+'T12:00:00'))/864e5);
-  const pNext=dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).sort(_byNew);
   const pToday=dlists.filter(d=>d.list_date===td&&!isBought(d)).sort(_byNew);
-  const pDated=dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).sort((a,b)=>Math.abs(_ddiff(a.list_date))-Math.abs(_ddiff(b.list_date))||(a.list_date<b.list_date?-1:1));
-  /* v62 item 4: the pre-order zone is a THREE-COLUMN board — 未定 /
-     今天 / 指定日期 side by side. Each column is headed by its
-     category and stacks its lists as compact folded rows (name +
-     count + chevron only). Tapping a row unfolds the list FULL-WIDTH
-     in the expansion area under the board (the regular blockOf
-     rendering), so items never squeeze into a ~120px column; tapping
-     again (either row) folds it away. Inside 指定日期 the per-date
-     group headers are gone — each row carries its own small date
-     tag — and the column stays nearest-date-first. Degraded mode
-     (no name column) keeps the v61 stacked sections: without a
-     title bar there is nothing to fold. */
-  const colRow=(d,withDate)=>{const its=dayItemsOf(d),open=shopOpen.has(d.id),barCol=dayColorV49&&d.color?d.color:(cur&&cur.color?cur.color:'#43A047');
-    return `<div class="pcolrow${open?' open':''}" style="--dlc:${esc(barCol)}" data-a="dfold" data-id="${d.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="pcnm">${esc(dayName(d))}${withDate?`<span class="pcdt">${fmtDayNav(d.list_date)}</span>`:''}</span><span class="pccnt">${its.length}</span><span class="dlchev">${open?'▾':'▸'}</span></div>`};
-  const colSec=(label,arr,withDate)=>`<div class="pcol"><div class="pcolhd"><b>${label}</b><span class="meta">${arr.length}</span></div>${arr.length?arr.map(d=>colRow(d,withDate)).join(''):`<p class="meta pcolempty">${t('dayEmpty')}</p>`}</div>`;
+  const pNextT=dlists.filter(d=>d.list_date!==td&&!isBought(d)).sort(_byNew);
+  const planRow=d=>{const its=dayItemsOf(d),open=shopOpen.has(d.id);
+    return `<div class="hrow prow${open?' open':''}" data-id="${d.id}"${dayColorV49&&d.color?` style="--lc:${esc(d.color)}"`:''}><button class="di" data-a="dfold" data-id="${d.id}" aria-expanded="${open}"><span class="ic2">${lic('cal')}</span><span class="nm hnm"><span class="ht1">${esc(dayName(d))}</span>${isNextD(d.list_date)?'':`<span class="ht2">${fmtDayS(d.list_date)}</span>`}${dayMemoV49&&d.memo?`<span class="ht2">${lic('note',11)} ${esc(d.memo)}</span>`:''}</span><i>${its.length||''}</i><span class="dlchev">${open?'▾':'▸'}</span></button></div>`
+    +(open?blockOf(d,false):'')};
+  const grpSec=(cls,label,arr)=>`<section class="plangrp ${cls}"><div class="plangrphd"><b>${label}</b><span class="meta">${arr.length}</span></div>${arr.length?arr.map(planRow).join(''):`<p class="meta pcolempty">${t('dayEmpty')}</p>`}</section>`;
   let blocks;
   if(!dayNameV27){
     const catSec=(label,arr)=>arr.length?`<div class="ghd"><b>${label}</b><span class="meta">${arr.length}</span></div>`+arr.map((d,ix)=>blockOf(d,ix===0)).join(''):'';
-    blocks=catSec(t('nextTime'),pNext)+catSec(t('dToday')+' · '+fmtDayS(td),pToday);
-    const dDates=[...new Set(pDated.map(d=>d.list_date))].sort((a,b)=>Math.abs(_ddiff(a))-Math.abs(_ddiff(b))||(a<b?-1:1));
-    for(const ds of dDates)blocks+=catSec(t('pickDate')+' · '+fmtDayS(ds),pDated.filter(d=>d.list_date===ds));
+    blocks=catSec(t('grpToday'),pToday)+catSec(t('grpNext'),pNextT);
   }else{
-    const openLists=[...pNext,...pToday,...pDated].filter(d=>shopOpen.has(d.id));
-    blocks=`<div class="plancols">`
-      +colSec(t('nextTime'),pNext,false)
-      +colSec(t('dToday')+' · '+fmtDayNav(td),pToday,false)
-      +colSec(t('pickDate'),pDated,true)
-      +`</div>`
-      +(openLists.length?`<div class="planopen">${openLists.map((d,ix)=>blockOf(d,ix===0)).join('')}</div>`:'');
+    blocks=grpSec('today',t('grpToday'),pToday)+grpSec('next',t('grpNext'),pNextT);
   }
   // v48 (item 3): the assignment control decides WHICH date the zone
   // targets — 下次 (sentinel), 当天 (shopDate cleared), or 指定日期
