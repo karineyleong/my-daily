@@ -51,7 +51,7 @@ textarea{width:100%;padding:10px;font:inherit;border:1px solid var(--ln);border-
 .pc:checked{background:var(--pc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/80% no-repeat}
 .rw{display:flex;justify-content:space-between;gap:8px}
 .ovh{display:flex;align-items:center;gap:8px}.ovh b{flex:1}.lnk{border:0;background:none;color:var(--ac);padding:4px 8px}
-.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;border-radius:50%;background:var(--ac);color:var(--on);font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:5}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:56px;height:56px;padding:0;border:none;border-radius:50%;background:var(--ac);color:var(--on);font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:5;display:flex;align-items:center;justify-content:center;cursor:pointer}/* v62 item 3: EVERY circular + button shares this one geometry (right 20, bottom 88 over the nav via the main rule below, 56px) and centres its + with flex — v61's .fab had no centring at all, so the glyph sat on the text baseline, visibly off-centre */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}.ov.op{opacity:1;pointer-events:auto}
 .dr{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--card);border-right:1px solid var(--ln);transform:translateX(-100%);transition:transform .2s;z-index:30;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}.dr.op{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -860,6 +860,22 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .dlname .dlchev{flex:none;font-size:13px;opacity:.92}
 .dlblock.folded .dlbody{display:none}
 .dlblock .dlname{cursor:pointer}
+/* v62 item 4: the pre-order board — three columns side by side
+   （未定 / 今天 / 指定日期）, compact folded rows inside, full-width
+   expansion underneath. The name flexes and ellipsises; the count
+   and the chevron are flex:none so they can never be covered. */
+.plancols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:start}
+.pcol{min-width:0}
+.pcolhd{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin:2px 1px 8px;font-size:13px}
+.pcolhd b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pcolrow{display:flex;align-items:center;gap:5px;background:var(--card);box-shadow:inset 3px 0 0 var(--dlc,#43A047);border-bottom:1px solid var(--ln);border-radius:8px;padding:7px 6px 7px 9px;margin-bottom:6px;cursor:pointer;font-size:13px;font-weight:700}
+.pcolrow .pcnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.pcolrow .pcdt{display:block;font-size:10.5px;font-weight:400;color:var(--mut)}
+.pcolrow .pccnt{flex:none;color:var(--mut);font-weight:600;font-size:12px}
+.pcolrow .dlchev{flex:none;color:var(--mut);font-size:12px}
+.pcolrow.open{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.pcolempty{font-size:11.5px;margin:2px;line-height:1.4}
+.planopen{margin-top:var(--sp4)}
 /* item 22: the assignment mode row wears the plan-rail PASTEL tab
    language (one soft colour per mode, dark text) so it can no
    longer be mistaken for the solid segmented row above it. The
@@ -1079,7 +1095,7 @@ input.ined[type="date"]{font-weight:600}
   .todowrap{max-width:820px;margin:0 auto}
   .todowrap:has(.dual){max-width:none}
 }
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v61)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v61)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v62)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v62)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -1093,6 +1109,10 @@ try{if(window.supabase&&supabase.createClient)_sbReal=supabase.createClient(SB_U
 let OFFLINE=!_sbReal||(typeof navigator!=='undefined'&&navigator.onLine===false);
 let offQ=[];try{offQ=JSON.parse(localStorage.mdoq||'[]')}catch(e){offQ=[]}
 const saveQ=()=>{try{localStorage.mdoq=JSON.stringify(offQ)}catch(e){}};
+/* v62: a Postgres unique-violation (23505) means the row already
+   exists server-side — the save flows treat it as "already there"
+   and merge/adopt, never as a user-facing error. */
+const isDupKey=e=>!!e&&(e.code==='23505'||/duplicate key|unique constraint/i.test(String(e.message||'')));
 const uid=()=>{try{return crypto.randomUUID()}catch(e){return 'tmp-'+Date.now()+'-'+Math.floor(Math.random()*1e9)}};
 const sessSnap=()=>{try{return JSON.parse(localStorage.mdsess||'null')}catch(e){return null}};
 function qBuilder(table){
@@ -1128,8 +1148,10 @@ function qBuilder(table){
 }
 async function flushQ(){
   if(!_sbReal||!offQ.length)return;
-  const q=offQ;offQ=[];const failed=[];
+  const q=offQ;offQ=[];const failed=[];const idMap={};
   for(const r of q){
+    if(r.row&&idMap[r.row.day_list_id])r.row={...r.row,day_list_id:idMap[r.row.day_list_id]};
+    if(Array.isArray(r.filters))r.filters=r.filters.map(f=>(f&&f[1]==='day_list_id'&&idMap[f[2]])?[f[0],f[1],idMap[f[2]]]:f);
     let err=null;
     try{
       let res=null;
@@ -1139,7 +1161,15 @@ async function flushQ(){
       else if(r.op==='delete'){let x=_sbReal.from(r.table).delete();for(const f of r.filters)x=x[f[0]](f[1],f[2]);res=await x}
       err=res&&res.error;
     }catch(e){err=e}
-    if(err)failed.push(r);
+    if(err){
+      if(r.op==='insert'&&isDupKey(err)){
+        // v62: already applied (or a twin landed from another device) — drop, never retry forever.
+        // A dropped day_lists insert remaps its fabricated id to the surviving row (below).
+        if(r.table==='day_lists'&&r.row&&r.row.id&&r.row.name!=null){
+          try{const got=await _sbReal.from('day_lists').select('id').eq('list_date',r.row.list_date).eq('name',r.row.name);const srv=got.data&&got.data[0];if(srv&&srv.id!==r.row.id)idMap[r.row.id]=srv.id}catch(_){}
+        }
+      }else failed.push(r);
+    }
   }
   offQ=failed.concat(offQ);saveQ();
 }
@@ -1272,9 +1302,9 @@ Object.assign(T.zh,{pickListT:'加入到哪個清單？',addedTo:'已加入清�
 Object.assign(T.ja,{pickListT:'どのリストに追加しますか？',addedTo:'リストに追加しました ✓',buyWhat:'買うもの',sfNew:'アイテムを追加',sfEdit:'アイテムを編集',shopSearchPh:'買い物リストを検索…',shopNoRes:'該当するアイテムがありません。'});
 Object.assign(T.en,{pickListT:'Add to which list?',addedTo:'Added to the list ✓',buyWhat:'Item',sfNew:'Add item',sfEdit:'Edit item',shopSearchPh:'Search shopping…',shopNoRes:'No matching items.'});
 /* ===== v55 strings ===== */
-Object.assign(T.zh,{diaTitlePh:'標題（選填）',diaSort:'排序',chooseDate:'選擇日期',pickDateHint:'請先選擇日期，就會顯示嗰日的預購清單。',manage:'管理',manageLists:'清單管理',schedWhen:'幾時買？',selN:'已選',shareChoose:'分享邊份內容？',planT:'預購',habitReport:'今日習慣報告',allDone:'今日全部完成 🎉',repForm:'報告形式',repCount:'次數',repWeek:'周數',repStreak:'連續統計',repTotal:'累計',pageVis:'頁面顯示',pageVisHint:'關咗的頁面會喺底部導航列隱藏，設定頁永遠保留。',lastPage:'最少要留一個頁面顯示',repGen:'生成報告',repNone:'今日未有已完成或進行中的習慣',shareEmpty:'冇內容可分享',pcatTitle:'分類管理',pcatNew:'新分類',dupName:'呢個名已經存在',ntfTitle:'通知',ntfEmpty:'暫時冇通知',ntfAllRead:'全部標為已讀',actNew:'新增了行程',actEdit:'修改了行程',actDel:'刪除了行程',cmtPh:'寫留言…',cmtSend:'送出',cmtEmpty:'未有留言',socSql:'留言、反應同通知需要先在 Supabase 行 sql-v56.sql',invTitle:'共享邀請碼',invSql:'個人邀請碼需要先在 Supabase 行 sql-v56.sql',invNone:'尚未生成',invGen:'生成邀請碼',invRegen:'重新生成',invAuto:'生成時會自動建立一個共享日曆',invRoleNote:'用呢個碼加入的人會成為檢視者',invReady:'邀請碼已生成 ✓',invOwn:'這是你自己的邀請碼',defCalName:'我的共享日曆',confirmDelQ:'確定要刪除嗎？'});
-Object.assign(T.ja,{diaTitlePh:'タイトル（任意）',diaSort:'並び替え',chooseDate:'日付を選択',pickDateHint:'まず日付を選ぶと、その日の予約購入リストが表示されます。',manage:'管理',manageLists:'リスト管理',schedWhen:'いつ買う？',selN:'選択中',shareChoose:'何を共有しますか？',planT:'予約購入',habitReport:'今日の習慣レポート',allDone:'今日は全部完了 🎉',repForm:'レポート形式',repCount:'回数',repWeek:'週回数',repStreak:'連続記録',repTotal:'累計',pageVis:'ページ表示',pageVisHint:'オフにしたページは下のナビから隠れます。設定ページは常に表示されます。',lastPage:'最低1ページは表示が必要です',repGen:'レポートを作成',repNone:'今日は完了・進行中の習慣がまだありません',shareEmpty:'共有できる内容がありません',pcatTitle:'カテゴリ管理',pcatNew:'新しいカテゴリ',dupName:'その名前はすでにあります',ntfTitle:'通知',ntfEmpty:'通知はまだありません',ntfAllRead:'すべて既読にする',actNew:'予定を追加しました',actEdit:'予定を変更しました',actDel:'予定を削除しました',cmtPh:'コメントを書く…',cmtSend:'送信',cmtEmpty:'コメントはまだありません',socSql:'コメント・リアクション・通知には、先に Supabase で sql-v56.sql の実行が必要です',invTitle:'共有招待コード',invSql:'個人招待コードには、先に Supabase で sql-v56.sql の実行が必要です',invNone:'未生成',invGen:'コードを作成',invRegen:'再作成',invAuto:'作成時に共有カレンダーを自動で作ります',invRoleNote:'このコードで参加した人は閲覧者になります',invReady:'招待コードを作成しました ✓',invOwn:'これはあなた自身の招待コードです',defCalName:'私の共有カレンダー',confirmDelQ:'削除しますか？'});
-Object.assign(T.en,{diaTitlePh:'Title (optional)',diaSort:'Sort',chooseDate:'Choose a date',pickDateHint:'Pick a date first — that day’s pre-order lists will show here.',manage:'Manage',manageLists:'Manage lists',schedWhen:'When to buy?',selN:'Selected',shareChoose:'Share which content?',planT:'Pre-order',habitReport:"Today's habit report",allDone:'All done today 🎉',repForm:'Report format',repCount:'Count',repWeek:'Weekly',repStreak:'Streak',repTotal:'Total',pageVis:'Pages shown',pageVisHint:'Hidden pages disappear from the bottom bar. Settings always stays.',lastPage:'Keep at least one page visible',repGen:'Create report',repNone:'No habits completed or in progress today yet',shareEmpty:'Nothing to share yet',pcatTitle:'Manage categories',pcatNew:'New category',dupName:'That name already exists',ntfTitle:'Notifications',ntfEmpty:'No notifications yet',ntfAllRead:'Mark all read',actNew:'added an event',actEdit:'edited an event',actDel:'deleted an event',cmtPh:'Write a comment…',cmtSend:'Send',cmtEmpty:'No comments yet',socSql:'Comments, reactions and notifications need sql-v56.sql to be run in Supabase first',invTitle:'Share invite code',invSql:'Personal invite codes need sql-v56.sql to be run in Supabase first',invNone:'Not generated yet',invGen:'Create code',invRegen:'Regenerate',invAuto:'A shared calendar will be created for you automatically',invRoleNote:'People joining with this code become Viewers',invReady:'Invite code ready ✓',invOwn:'This is your own invite code',defCalName:'My shared calendar',confirmDelQ:'Delete this?'});
+Object.assign(T.zh,{diaTitlePh:'標題（選填）',diaSort:'排序',chooseDate:'選擇日期',pickDateHint:'請先選擇日期，就會顯示嗰日的預購清單。',manage:'管理',manageLists:'清單管理',schedWhen:'幾時買？',selN:'已選',shareChoose:'分享邊份內容？',dupDayList:'呢一日已經有同名清單',notSaved:'儲存唔到，請再試一次',planT:'預購',habitReport:'今日習慣報告',allDone:'今日全部完成 🎉',repForm:'報告形式',repCount:'次數',repWeek:'周數',repStreak:'連續統計',repTotal:'累計',pageVis:'頁面顯示',pageVisHint:'關咗的頁面會喺底部導航列隱藏，設定頁永遠保留。',lastPage:'最少要留一個頁面顯示',repGen:'生成報告',repNone:'今日未有已完成或進行中的習慣',shareEmpty:'冇內容可分享',pcatTitle:'分類管理',pcatNew:'新分類',dupName:'呢個名已經存在',ntfTitle:'通知',ntfEmpty:'暫時冇通知',ntfAllRead:'全部標為已讀',actNew:'新增了行程',actEdit:'修改了行程',actDel:'刪除了行程',cmtPh:'寫留言…',cmtSend:'送出',cmtEmpty:'未有留言',socSql:'留言、反應同通知需要先在 Supabase 行 sql-v56.sql',invTitle:'共享邀請碼',invSql:'個人邀請碼需要先在 Supabase 行 sql-v56.sql',invNone:'尚未生成',invGen:'生成邀請碼',invRegen:'重新生成',invAuto:'生成時會自動建立一個共享日曆',invRoleNote:'用呢個碼加入的人會成為檢視者',invReady:'邀請碼已生成 ✓',invOwn:'這是你自己的邀請碼',defCalName:'我的共享日曆',confirmDelQ:'確定要刪除嗎？'});
+Object.assign(T.ja,{diaTitlePh:'タイトル（任意）',diaSort:'並び替え',chooseDate:'日付を選択',pickDateHint:'まず日付を選ぶと、その日の予約購入リストが表示されます。',manage:'管理',manageLists:'リスト管理',schedWhen:'いつ買う？',selN:'選択中',shareChoose:'何を共有しますか？',dupDayList:'その日には同名のリストがあります',notSaved:'保存できませんでした。もう一度お試しください',planT:'予約購入',habitReport:'今日の習慣レポート',allDone:'今日は全部完了 🎉',repForm:'レポート形式',repCount:'回数',repWeek:'週回数',repStreak:'連続記録',repTotal:'累計',pageVis:'ページ表示',pageVisHint:'オフにしたページは下のナビから隠れます。設定ページは常に表示されます。',lastPage:'最低1ページは表示が必要です',repGen:'レポートを作成',repNone:'今日は完了・進行中の習慣がまだありません',shareEmpty:'共有できる内容がありません',pcatTitle:'カテゴリ管理',pcatNew:'新しいカテゴリ',dupName:'その名前はすでにあります',ntfTitle:'通知',ntfEmpty:'通知はまだありません',ntfAllRead:'すべて既読にする',actNew:'予定を追加しました',actEdit:'予定を変更しました',actDel:'予定を削除しました',cmtPh:'コメントを書く…',cmtSend:'送信',cmtEmpty:'コメントはまだありません',socSql:'コメント・リアクション・通知には、先に Supabase で sql-v56.sql の実行が必要です',invTitle:'共有招待コード',invSql:'個人招待コードには、先に Supabase で sql-v56.sql の実行が必要です',invNone:'未生成',invGen:'コードを作成',invRegen:'再作成',invAuto:'作成時に共有カレンダーを自動で作ります',invRoleNote:'このコードで参加した人は閲覧者になります',invReady:'招待コードを作成しました ✓',invOwn:'これはあなた自身の招待コードです',defCalName:'私の共有カレンダー',confirmDelQ:'削除しますか？'});
+Object.assign(T.en,{diaTitlePh:'Title (optional)',diaSort:'Sort',chooseDate:'Choose a date',pickDateHint:'Pick a date first — that day’s pre-order lists will show here.',manage:'Manage',manageLists:'Manage lists',schedWhen:'When to buy?',selN:'Selected',shareChoose:'Share which content?',dupDayList:'A list with that name already exists for that day',notSaved:'Could not save. Please try again.',planT:'Pre-order',habitReport:"Today's habit report",allDone:'All done today 🎉',repForm:'Report format',repCount:'Count',repWeek:'Weekly',repStreak:'Streak',repTotal:'Total',pageVis:'Pages shown',pageVisHint:'Hidden pages disappear from the bottom bar. Settings always stays.',lastPage:'Keep at least one page visible',repGen:'Create report',repNone:'No habits completed or in progress today yet',shareEmpty:'Nothing to share yet',pcatTitle:'Manage categories',pcatNew:'New category',dupName:'That name already exists',ntfTitle:'Notifications',ntfEmpty:'No notifications yet',ntfAllRead:'Mark all read',actNew:'added an event',actEdit:'edited an event',actDel:'deleted an event',cmtPh:'Write a comment…',cmtSend:'Send',cmtEmpty:'No comments yet',socSql:'Comments, reactions and notifications need sql-v56.sql to be run in Supabase first',invTitle:'Share invite code',invSql:'Personal invite codes need sql-v56.sql to be run in Supabase first',invNone:'Not generated yet',invGen:'Create code',invRegen:'Regenerate',invAuto:'A shared calendar will be created for you automatically',invRoleNote:'People joining with this code become Viewers',invReady:'Invite code ready ✓',invOwn:'This is your own invite code',defCalName:'My shared calendar',confirmDelQ:'Delete this?'});
 let lang=localStorage.lang||'zh',color=localStorage.color||'#1E88E5',uname=localStorage.dname||'',session=null;
 const t=k=>T[lang][k],$=id=>document.getElementById(id),msg=s=>{$('m').textContent=s};
 const root=document.documentElement;
@@ -1876,7 +1906,7 @@ function drawer(){
     const hrow=d=>{const on=(shopDate||ymd(new Date()))===d.list_date&&curDayList(d.list_date)===d,cnt=ditems.filter(i=>i.day_list_id===d.id).length;
       return `<div class="hrow"><button class="di${on?' on':''}" data-a="dgo2" data-id="${d.id}"><span class="ic2">${lic('cal')}</span><span class="nm hnm"><span class="ht1">${esc(dayName(d))}</span><span class="ht2">${fmtDayS(d.list_date)}</span></span><i>${cnt||''}</i></button>`
       +(dayPinV28?`<button class="sec ic pinb${d.pinned?' on':''}" data-a="dpin" data-id="${d.id}" aria-pressed="${d.pinned?'true':'false'}" aria-label="Pin">${lic('pin',18)}</button>`:'')
-      +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">${lic('edit',16)}</button>`:'')
+      +(dayNameV27?`<button class="sec ic" data-a="dlshare" data-id="${d.id}" aria-label="${t('shareBtn')}">${lic('share',16)}</button>`:'') /* v62 item 6: pencil -> share, same as the bought tab */
       +`</div>`};
     return head
       +(rows.length?rows.map(hrow).join(''):`<p class="meta" style="padding:4px 2px">${t('histNone')}</p>`)
@@ -1978,6 +2008,13 @@ const hm=d=>new Date(d).toLocaleTimeString(LOC[lang],{hour:'2-digit',minute:'2-d
 const HOL={"2025-01-01":"元日","2025-01-13":"成人の日","2025-02-11":"建国記念の日","2025-02-23":"天皇誕生日","2025-02-24":"振替休日","2025-03-20":"春分の日","2025-04-29":"昭和の日","2025-05-03":"憲法記念日","2025-05-04":"みどりの日","2025-05-05":"こどもの日","2025-05-06":"振替休日","2025-07-21":"海の日","2025-08-11":"山の日","2025-09-15":"敬老の日","2025-09-23":"秋分の日","2025-10-13":"スポーツの日","2025-11-03":"文化の日","2025-11-23":"勤労感謝の日","2025-11-24":"振替休日","2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日","2027-01-01":"元日","2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-20":"春分の日","2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日","2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日","2027-11-03":"文化の日","2027-11-23":"勤労感謝の日"};
 const holName=d=>HOL[ymd(d)];
 const dkOf=d=>d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();
+/* v62 (audit B3): month/year stepping CLAMPS to the target month's
+   last day, anchored on the ORIGINAL day-of-month. A monthly event
+   anchored on the 31st falls on Feb 28/29 — it never vanishes in a
+   short month and never drifts (31 -> Mar 3); a Feb-29 yearly event
+   falls on Feb 28 in common years and returns to Feb 29 in leap
+   years. Daily/weekly stepping was audited clean and is untouched. */
+const clampMonthShift=(d0,months)=>{const t=d0.getFullYear()*12+d0.getMonth()+months,y=Math.floor(t/12),m=((t%12)+12)%12,last=new Date(y,m+1,0).getDate(),n=new Date(d0);n.setDate(1);n.setFullYear(y,m);n.setDate(Math.min(d0.getDate(),last));return n};
 /* Occurrence map for a date range: visible events expanded (repeats + multi-day)
    plus undone tasks with a due date. Same expansion math as the pre-v30 month grid. */
 function calBy(f,t){
@@ -1987,7 +2024,7 @@ function calBy(f,t){
   // rows any more — they re-enter below as private plan items (tapping
   // one opens the plan, not the task editor).
   tasks.forEach(x=>{if(!x.done&&x.due_at&&!x.plan_id)mark(new Date(x.due_at),x)});
-  const shift=(d0,k,kind)=>{const d=new Date(d0);if(kind==='daily')d.setDate(d.getDate()+k);else if(kind==='weekly')d.setDate(d.getDate()+7*k);else if(kind==='monthly')d.setMonth(d.getMonth()+k);else if(kind==='yearly')d.setFullYear(d.getFullYear()+k);return d};
+  const shift=(d0,k,kind)=>{if(kind==='monthly')return clampMonthShift(d0,k);if(kind==='yearly')return clampMonthShift(d0,12*k);const d=new Date(d0);if(kind==='daily')d.setDate(d.getDate()+k);else if(kind==='weekly')d.setDate(d.getDate()+7*k);return d}; // v62 B3: monthly/yearly derive from the anchor with clamping
   // v45 (item 7): legacy plan-linked events (created by the pre-v45
   // syncPlanEvent) are filtered OUT — plans render from plan data only,
   // so an old linked row would double-display.
@@ -2645,7 +2682,7 @@ ${evV24?`<div class="frow"><span>${t('evScope')}</span><select id="e-scope" aria
 }
 function loadGk(cb){if(window.google&&google.maps&&google.maps.places)return cb();if(window._gkL)return;window._gkL=true;const sc=document.createElement('script');sc.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(localStorage.gk||'')+'&libraries=places';let done=false;const fail=()=>{if(done)return;done=true;window._gkL=false;say(t('mapFail'))};sc.onload=()=>{done=true;cb()};sc.onerror=fail;setTimeout(()=>{if(!done&&!(window.google&&google.maps&&google.maps.places))fail()},10000);document.head.appendChild(sc)} // v57 item 10: lazy-load stays (only when the event editor opens AND the user saved their own key); a blocked/failed load now resets the guard and shows ONE hint instead of silently never working — the rest of the app is untouched either way
 function dayItems(d){const out=[];events.filter(evVisible).forEach(e=>{if(occursOn(e,d))out.push({t:+new Date(e.start_at),s:(e.all_day||e.no_time?'':hm(e.start_at)+' ')+(e.title||'')+(e.location?' 📍'+e.location:'')+(e.place_phone?' 📞'+e.place_phone:'')})});tasks.forEach(x=>{if(x.due_at&&!x.done&&+sod(x.due_at)===+sod(d))out.push({t:+new Date(x.due_at),s:'・'+(x.icon?x.icon+' ':'')+x.title})});return out.sort((a,b)=>a.t-b.t).map(o=>o.s)}
-function occursOn(e,d){const st=sod(e.start_at),en=sod(e.end_at||e.start_at),dd=sod(d),kind=e.repeat_kind||'none';if(kind==='none')return dd>=st&&dd<=en;if(dd<st)return false;const dur=Math.round((en-st)/864e5);let cur=new Date(st),g=0;const step=c=>{const n=new Date(c);if(kind==='daily')n.setDate(n.getDate()+1);else if(kind==='weekly')n.setDate(n.getDate()+7);else if(kind==='monthly')n.setMonth(n.getMonth()+1);else if(kind==='yearly')n.setFullYear(n.getFullYear()+1);return n};while(cur<=dd&&g++<900){if(dd>=cur&&dd<=new Date(+cur+dur*864e5))return true;cur=step(cur)}return false}
+function occursOn(e,d){const st=sod(e.start_at),en=sod(e.end_at||e.start_at),dd=sod(d),kind=e.repeat_kind||'none';if(kind==='none')return dd>=st&&dd<=en;if(dd<st)return false;const dur=Math.round((en-st)/864e5);let cur=new Date(st),g=0,k=0;const step=c=>{k++;if(kind==='monthly')return clampMonthShift(st,k);if(kind==='yearly')return clampMonthShift(st,12*k);const n=new Date(c);if(kind==='daily')n.setDate(n.getDate()+1);else if(kind==='weekly')n.setDate(n.getDate()+7);return n};while(cur<=dd&&g++<900){if(dd>=cur&&dd<=new Date(+cur+dur*864e5))return true;cur=step(cur)}return false} /* v62 B3: monthly/yearly occurrences derive from the ANCHOR each time (clamped), so no cumulative drift */
 /* ===== v32: calendar FAB action menu + event-category manager dialog =====
    The old inline 行程類別 card is gone: its add flow lives in the
    FAB menu (openList('event')), and its per-category icon/name/colour/delete
@@ -3155,14 +3192,55 @@ function ensureDayList(ds){
   // item came from (renameable later). Without the v27 name column the insert
   // omits it — the app then behaves exactly like the single-list v25/v26 one.
   const cur=slists.find(c=>c.id===shopList);
-  const v={list_date:ds};if(dayNameV27)v.name=cur?catName(cur):t('listsPage');
+  const nm=dayNameV27?(cur?catName(cur):t('listsPage')):null;
+  /* v62 (bug fix): a same-(date, name) list in ANY lifecycle state —
+     including one that reads as bought — already owns the
+     (user, date, name) unique key, so merge into it instead of
+     inserting a twin. v61 checked planned lists only (via planCur)
+     and then blind-inserted, which is exactly the crash the user
+     hit: duplicate key … "day_lists_user_date_name_uidx", shown raw. */
+  if(nm){const own=dlists.find(d=>d.list_date===ds&&(d.name||'')===nm);if(own){shopDay=own.id;return reviveIfBought(own)}}
+  const v={list_date:ds};if(dayNameV27)v.name=nm;
   // v49: a fresh list starts life as planned; it also inherits the
   // master list's theme colour (when both columns exist), so a list
   // built from a red master list arrives wearing the red frame.
   if(dayStatV49)v.status='planned';if(dayColorV49&&cur&&cur.color)v.color=cur.color;
-  const p=(async()=>{const{data,error}=await sb.from('day_lists').insert(v).select().single();if(error){alert(error.message);return null}dlists.push(data);shopDay=data.id;return data})();
+  const p=(async()=>{
+    const{data,error}=await sb.from('day_lists').insert(v).select().single();
+    if(error){
+      if(isDupKey(error)&&nm){const row=await fetchDayListByName(ds,nm);if(row){shopDay=row.id;return reviveIfBought(row)}}
+      alert(t('notSaved'));return null;
+    }
+    dlists.push(data);shopDay=data.id;return data})();
   _dayP=p;const cl=()=>{if(_dayP===p)_dayP=null};p.then(cl,cl);
   return p;
+}
+/* v62 (audit B1): merging into a list that was already finalised
+   (explicit status 'bought') brings it BACK to planned — the user
+   is actively scheduling new purchases into it, so it resurfaces
+   in the pre-order zone (and today's To Do) with its old items
+   (ticks kept) plus the new ones, ready to be finalised again.
+   A list that merely READS as bought from a past date (no explicit
+   status) is untouched: backfilling a past date stays history. */
+async function reviveIfBought(d){
+  if(d&&dayStatV49&&d.status==='bought'){
+    try{const{error}=await sb.from('day_lists').update({status:'planned'}).eq('id',d.id);if(!error)d.status='planned'}catch(_){}
+  }
+  return d;
+}
+/* v62: adopt the server row that owns (date, name) — the recovery
+   path when an insert loses the unique-key race (the row exists but
+   local state never matched it: bought state, another device, or a
+   boot snapshot taken before it existed). */
+async function fetchDayListByName(ds,name){
+  if(!dayNameV27)return null;
+  try{
+    const{data,error}=await sb.from('day_lists').select('*').eq('list_date',ds).eq('name',name);
+    if(error||!data||!data.length)return null;
+    const row=data[0],ix=dlists.findIndex(z=>z.id===row.id);
+    if(ix>=0)dlists[ix]=row;else dlists.push(row);
+    return row;
+  }catch(_){return null}
 }
 /* v56 item 19: schedule into a day list under a CHOSEN name — the
    schedule bar's 清單名 field. An existing planned (not bought)
@@ -3171,15 +3249,33 @@ function ensureDayList(ds){
    fresh list is created under the name, inheriting the current
    master list's colour like ensureDayList does. */
 async function ensureNamedDayList(ds,name){
-  const ex=dlists.find(d=>d.list_date===ds&&!isBought(d)&&dayName(d)===name);
-  if(ex){shopDay=ex.id;return ex}
-  const cur=slists.find(c=>c.id===shopList);
-  const v={list_date:ds};if(dayNameV27)v.name=name;
-  if(dayStatV49)v.status='planned';if(dayColorV49&&cur&&cur.color)v.color=cur.color;
-  const{data,error}=await sb.from('day_lists').insert(v).select().single();
-  if(error){alert(error.message);return null}
-  dlists.push(data);shopDay=data.id;return data;
+  /* v62 (bug fix): match on the RAW stored name across ALL lifecycle
+     states. v61 matched only non-bought lists and compared via the
+     display-name helper (which substitutes a generic title for
+     unnamed rows), so an existing same-(date, name) list could fall
+     through to this blind insert and hit the unique index — the
+     user's crash. Concurrent calls (chip tap + date-cover change
+     both firing doSched, or a double-tap mid-await) share one
+     in-flight promise, so the insert itself cannot race either. */
+  const ex=dlists.find(d=>d.list_date===ds&&(dayNameV27?(d.name||'')===name:dayName(d)===name));
+  if(ex){shopDay=ex.id;return reviveIfBought(ex)}
+  const key=ds+'|'+name;
+  if(_namedDayP[key])return _namedDayP[key];
+  const p=(async()=>{
+    const cur=slists.find(c=>c.id===shopList);
+    const v={list_date:ds};if(dayNameV27)v.name=name;
+    if(dayStatV49)v.status='planned';if(dayColorV49&&cur&&cur.color)v.color=cur.color;
+    const{data,error}=await sb.from('day_lists').insert(v).select().single();
+    if(error){
+      if(isDupKey(error)){const row=await fetchDayListByName(ds,name);if(row){shopDay=row.id;return reviveIfBought(row)}}
+      alert(t('notSaved'));return null;
+    }
+    dlists.push(data);shopDay=data.id;return data;
+  })();
+  _namedDayP[key]=p;const cl=()=>{if(_namedDayP[key]===p)delete _namedDayP[key]};p.then(cl,cl);
+  return p;
 }
+const _namedDayP={};
 /* v51 item 10: add a pool item's copy into ONE chosen day list.
    Returns false (no write) when the list already holds the item. */
 async function addPoolItemTo(it,day){
@@ -3187,7 +3283,13 @@ async function addPoolItemTo(it,day){
   const v={day_list_id:day.id,title:it.title,src_id:it.id,sort_order:ditems.filter(x=>x.day_list_id===day.id).length};
   if(noteV29)v.note=it.note||null; // v29: the memo copies with the title; afterwards the two sides are independent
   const{data,error}=await sb.from('day_list_items').insert(v).select().single();
-  if(error){alert(error.message);return false}
+  if(error){
+    /* v62: a duplicate copy (offline-queue replay, double submit) is
+       already the desired end state — adopt the server row and carry
+       on; any other failure gets a plain-language message. */
+    if(isDupKey(error)){try{const got=await sb.from('day_list_items').select('*').eq('day_list_id',day.id).eq('src_id',it.id);const row=got.data&&got.data[0];if(row&&!ditems.some(x=>x.id===row.id))ditems.push(row)}catch(_){}return true}
+    alert(t('notSaved'));return false;
+  }
   ditems.push(data);return true;
 }
 /* v51 item 10: the pool-tap list picker. Shown only when 2+ planned
@@ -3360,11 +3462,23 @@ const openDatePicker=inp=>{
 async function setDayDate(id,ds){
   const d=dlists.find(x=>x.id===id);if(!d||!ds)return;
   const{error}=await sb.from('day_lists').update({list_date:ds}).eq('id',id);
-  if(error)return alert(error.message);
+  if(error)return alert(isDupKey(error)?t('dupDayList'):t('notSaved')); // v62: re-dating onto a same-named list's date hits the same unique key — plain words, local state untouched
   d.list_date=ds;render();
 }
+let _schedBusy=false;
 async function doSched(ds){
+  /* v62 (audit B2): re-entry guard. A double-tap on a 幾時買？ chip
+     (or a chip tap racing the date-cover change) used to run two
+     saves over the same selection — find-then-insert is not atomic,
+     so both runs missed, both inserted, and the items landed twice
+     (on the real DB the second insert hit the unique key raw). One
+     save at a time; the second tap is a no-op. */
+  if(_schedBusy)return;
   if(!ds||!poolSel.size)return;
+  _schedBusy=true;
+  try{await doSchedRun(ds)}finally{_schedBusy=false}
+}
+async function doSchedRun(ds){
   const its=litems.filter(i=>poolSel.has(i.id));
   if(!its.length){poolSel.clear();schedPick=false;schedName='';render();return}
   /* v56 item 19: a name typed into the schedule bar's 清單名 field
@@ -3486,37 +3600,46 @@ function presentPNG(blob,model){
   };
   dlg.showModal();
 }
+function shopShareCatModel(k){
+  /* v62 item 5: a whole pre-order CATEGORY as one share card — every
+     list in the category, in the page's own order, each list a head
+     line followed by its items. Same model shape (and the same
+     drawListPNG card) as the per-list share; only the scope grew. */
+  const td=ymd(new Date());
+  const byNew=(a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||''));
+  const dd=ds=>Math.round((new Date(ds+'T12:00:00')-new Date(td+'T12:00:00'))/864e5);
+  let lists,label,sub;
+  if(k==='next'){lists=dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).sort(byNew);label=t('nextTime');sub=t('tabPlan')}
+  else if(k==='today'){lists=dlists.filter(d=>d.list_date===td&&!isBought(d)).sort(byNew);label=t('dToday');sub=t('tabPlan')+' · '+fmtDayS(td)}
+  else{lists=dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).sort((a,b)=>Math.abs(dd(a.list_date))-Math.abs(dd(b.list_date))||(a.list_date<b.list_date?-1:1));label=t('pickDate');sub=t('tabPlan')}
+  const lines=[];
+  for(const d of lists){lines.push({text:dayName(d)+(k==='dated'?' · '+fmtDayS(d.list_date):''),head:true});for(const it of dayItemsOf(d))lines.push({text:it.title,note:it.note||'',done:!!it.done})}
+  return{title:label,sub,lines,empty:t('liEmpty'),nItems:lines.filter(l=>!l.head).length};
+}
 function openSharePicker(){
-  /* v61 item 17: TWO-LEVEL share picker — category first
-     （備忘錄/預購/已購）, then ONE specific list inside it. A category
-     holding a single list skips the second level (fewer taps), and
-     when only one list exists overall it shares straight away. The
-     PNG format itself is unchanged (shopShareModel + drawListPNG). */
+  /* v62 item 5 (the user's decision, replacing v61 item 17's
+     two-level picker): the share sheet offers exactly THREE options
+     — the pre-order categories 未定 / 今天 / 指定日期. One tap
+     shares EVERY list in that category on one card (the PNG format
+     is unchanged). Memo and Purchased have no share entry any more
+     — no back door. A category with no lists renders disabled; a
+     category whose lists hold no items answers with the empty
+     toast; when all three are empty the sheet never opens. */
+  const td=ymd(new Date());
+  const cats=[
+    {k:'next',label:t('nextTime'),n:dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).length},
+    {k:'today',label:t('dToday'),n:dlists.filter(d=>d.list_date===td&&!isBought(d)).length},
+    {k:'dated',label:t('pickDate'),n:dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).length}
+  ];
+  if(!cats.some(c=>c.n)){say(t('shareEmpty'));return}
   const dlg=document.createElement('dialog');dlg.className='sheet';
   document.body.appendChild(dlg);
-  const cats=[
-    {k:'pool',label:t('tabMemo'),lists:slists.map(c=>({id:c.id,name:(c.icon||'🛒')+' '+catName(c)}))},
-    {k:'plan',label:t('tabPlan'),lists:dlists.filter(d=>!isBought(d)).map(d=>({id:d.id,name:dayName(d)}))},
-    {k:'bought',label:t('tabBought'),lists:dlists.filter(d=>isBought(d)).map(d=>({id:d.id,name:dayName(d)}))}
-  ].filter(c=>c.lists.length);
-  const go=async(kind,id)=>{const m=shopShareModel(kind,id);if(dlg.open)dlg.close();dlg.remove();if(!m||!m.lines.length){say(t('shareEmpty'));return}const blob=await drawListPNG(m);presentPNG(blob,m)};
-  const step2=c=>{
-    dlg.innerHTML=`<div class="hd"><b>${t('shareChoose')}</b></div><div class="poolpk">`
-      +c.lists.map(l=>`<button class="sec" data-l="${l.id}">${esc(l.name)}</button>`).join('')
-      +`</div><div class="row"><button class="sec" data-x="bk">${t('back')}</button></div>`;
-    dlg.querySelector('[data-x="bk"]').onclick=step1;
-    dlg.querySelectorAll('[data-l]').forEach(btn=>btn.onclick=()=>go(c.k,btn.dataset.l));
-  };
-  const step1=()=>{
-    dlg.innerHTML=`<div class="hd"><b>${t('shareChoose')}</b></div><div class="poolpk">`
-      +cats.map((c,i)=>`<button class="sec" data-c="${i}">${esc(c.label)} · ${c.lists.length}</button>`).join('')
-      +`</div><div class="row"><button class="sec" data-x="cl">${t('cancel')}</button></div>`;
-    dlg.querySelector('[data-x="cl"]').onclick=()=>{dlg.close();dlg.remove()};
-    dlg.querySelectorAll('[data-c]').forEach(btn=>btn.onclick=()=>{const c=cats[+btn.dataset.c];if(c.lists.length===1)go(c.k,c.lists[0].id);else step2(c)});
-  };
-  if(!cats.length){dlg.remove();say(t('shareEmpty'));return}
-  if(cats.length===1&&cats[0].lists.length===1){go(cats[0].k,cats[0].lists[0].id);return}
-  step1();dlg.showModal();
+  dlg.innerHTML=`<div class="hd"><b>${t('shareChoose')}</b></div><div class="poolpk">`
+    +cats.map(c=>`<button class="sec" data-k="${c.k}"${c.n?'':' disabled'}>${esc(c.label)} · ${c.n}</button>`).join('')
+    +`</div><div class="row"><button class="sec" data-x="cl">${t('cancel')}</button></div>`;
+  dlg.querySelector('[data-x="cl"]').onclick=()=>{dlg.close();dlg.remove()};
+  dlg.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=async()=>{const m=shopShareCatModel(btn.dataset.k);if(dlg.open)dlg.close();dlg.remove();if(!m.nItems){say(t('shareEmpty'));return}const blob=await drawListPNG(m);presentPNG(blob,m)});
+  dlg.showModal();
 }
 function shopHTML(){
   if(!shopV25)return `<div class="calhd habhd"><span></span><span class="habttl">${t('listsPage')}</span><span></span></div><div class="card"><p class="meta">${t('shopSql')}</p></div>`;
@@ -3633,10 +3756,35 @@ function shopHTML(){
   const pNext=dlists.filter(d=>d.list_date===NEXT_DATE&&!isBought(d)).sort(_byNew);
   const pToday=dlists.filter(d=>d.list_date===td&&!isBought(d)).sort(_byNew);
   const pDated=dlists.filter(d=>d.list_date!==NEXT_DATE&&d.list_date!==td&&!isBought(d)).sort((a,b)=>Math.abs(_ddiff(a.list_date))-Math.abs(_ddiff(b.list_date))||(a.list_date<b.list_date?-1:1));
-  const catSec=(label,arr)=>arr.length?`<div class="ghd"><b>${label}</b><span class="meta">${arr.length}</span></div>`+arr.map((d,ix)=>blockOf(d,ix===0)).join(''):'';
-  let blocks=catSec(t('nextTime'),pNext)+catSec(t('dToday')+' · '+fmtDayS(td),pToday);
-  const dDates=[...new Set(pDated.map(d=>d.list_date))].sort((a,b)=>Math.abs(_ddiff(a))-Math.abs(_ddiff(b))||(a<b?-1:1));
-  for(const ds of dDates)blocks+=catSec(t('pickDate')+' · '+fmtDayS(ds),pDated.filter(d=>d.list_date===ds));
+  /* v62 item 4: the pre-order zone is a THREE-COLUMN board — 未定 /
+     今天 / 指定日期 side by side. Each column is headed by its
+     category and stacks its lists as compact folded rows (name +
+     count + chevron only). Tapping a row unfolds the list FULL-WIDTH
+     in the expansion area under the board (the regular blockOf
+     rendering), so items never squeeze into a ~120px column; tapping
+     again (either row) folds it away. Inside 指定日期 the per-date
+     group headers are gone — each row carries its own small date
+     tag — and the column stays nearest-date-first. Degraded mode
+     (no name column) keeps the v61 stacked sections: without a
+     title bar there is nothing to fold. */
+  const colRow=(d,withDate)=>{const its=dayItemsOf(d),open=shopOpen.has(d.id),barCol=dayColorV49&&d.color?d.color:(cur&&cur.color?cur.color:'#43A047');
+    return `<div class="pcolrow${open?' open':''}" style="--dlc:${esc(barCol)}" data-a="dfold" data-id="${d.id}" role="button" tabindex="0" aria-expanded="${open}"><span class="pcnm">${esc(dayName(d))}${withDate?`<span class="pcdt">${fmtDayNav(d.list_date)}</span>`:''}</span><span class="pccnt">${its.length}</span><span class="dlchev">${open?'▾':'▸'}</span></div>`};
+  const colSec=(label,arr,withDate)=>`<div class="pcol"><div class="pcolhd"><b>${label}</b><span class="meta">${arr.length}</span></div>${arr.length?arr.map(d=>colRow(d,withDate)).join(''):`<p class="meta pcolempty">${t('dayEmpty')}</p>`}</div>`;
+  let blocks;
+  if(!dayNameV27){
+    const catSec=(label,arr)=>arr.length?`<div class="ghd"><b>${label}</b><span class="meta">${arr.length}</span></div>`+arr.map((d,ix)=>blockOf(d,ix===0)).join(''):'';
+    blocks=catSec(t('nextTime'),pNext)+catSec(t('dToday')+' · '+fmtDayS(td),pToday);
+    const dDates=[...new Set(pDated.map(d=>d.list_date))].sort((a,b)=>Math.abs(_ddiff(a))-Math.abs(_ddiff(b))||(a<b?-1:1));
+    for(const ds of dDates)blocks+=catSec(t('pickDate')+' · '+fmtDayS(ds),pDated.filter(d=>d.list_date===ds));
+  }else{
+    const openLists=[...pNext,...pToday,...pDated].filter(d=>shopOpen.has(d.id));
+    blocks=`<div class="plancols">`
+      +colSec(t('nextTime'),pNext,false)
+      +colSec(t('dToday')+' · '+fmtDayNav(td),pToday,false)
+      +colSec(t('pickDate'),pDated,true)
+      +`</div>`
+      +(openLists.length?`<div class="planopen">${openLists.map((d,ix)=>blockOf(d,ix===0)).join('')}</div>`:'');
+  }
   // v48 (item 3): the assignment control decides WHICH date the zone
   // targets — 下次 (sentinel), 当天 (shopDate cleared), or 指定日期
   // (shopPick; the ‹ › nav below still browses day by day and implies
@@ -3718,7 +3866,10 @@ function shopHTML(){
     // day-list editor: name, date assignment, items) and DELETABLE
     // (trash = delDayList, with the app's undo toast) — no more
     // detour through the list's own date.
-    +(dayNameV27?`<button class="sec ic" data-a="dren" data-id="${d.id}" aria-label="${t('edit')}">${lic('edit',16)}</button><button class="sec ic" data-a="ddel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button>`:'')
+    /* v62 item 6: the pencil became SHARE (this list's PNG card).
+       NOTE: openDayEditor's only entry on bought rows was that
+       pencil — see the v62 delivery report before adding one back. */
+    +(dayNameV27?`<button class="sec ic" data-a="dlshare" data-id="${d.id}" aria-label="${t('shareBtn')}">${lic('share',16)}</button><button class="sec ic" data-a="ddel" data-id="${d.id}" aria-label="${t('del')}">${lic('trash',16)}</button>`:'')
     +`</div>`};
   const hist=`<div class="shopflat">`+(histRows.length?histRows.map(hrow).join(''):`<p class="meta">${t('boughtNone')}</p>`)+`</div>`;
   // v49: THREE segmented tabs — the lifecycle zones 備忘 ▶︎ 預定 ▶︎ 已購.
@@ -3821,8 +3972,12 @@ function openDayList(id){
     $('dl-x').onclick=()=>dlg.close();
     $('dl-s').onclick=async()=>{const n=$('dl-n').value.trim();if(!n)return alert(t('nameReq'));
       const ld=mode==='next'?NEXT_DATE:mode==='today'?td:(dv||td);
+      /* v62: a same-(date, name) list in any state already owns the
+         unique key — say so in plain words instead of inserting into
+         the raw Postgres error. */
+      if(dayNameV27&&dlists.some(d=>d.list_date===ld&&(d.name||'')===n))return alert(t('dupDayList'));
       const nv={list_date:ld,name:n};if(dayStatV49)nv.status='planned';if(dayMemoV49&&mv.trim())nv.memo=mv.trim();if(dayColorV49)nv.color=cv;
-      const{data,error}=await sb.from('day_lists').insert(nv).select().single();if(error)return alert(error.message);
+      const{data,error}=await sb.from('day_lists').insert(nv).select().single();if(error)return alert(isDupKey(error)?t('dupDayList'):t('notSaved'));
       dlists.push(data);shopDay=data.id;
       if(pend){const pit=litems.find(x=>x.id===pend);if(pit)await addPoolItemTo(pit,data)}
       shopDate=ld===NEXT_DATE?NEXT_DATE:(ld===td?null:ld);shopPick=mode==='pick';
@@ -3879,7 +4034,7 @@ function openDayEditor(id){
       const ld=mode==='next'?NEXT_DATE:mode==='today'?td:(dv||td);
       const patch={list_date:ld};if(dayNameV27)patch.name=n;
       if(dayMemoV49)patch.memo=mm.trim()||null;if(dayColorV49)patch.color=cv;
-      const{error}=await sb.from('day_lists').update(patch).eq('id',id);if(error)return alert(error.message);
+      const{error}=await sb.from('day_lists').update(patch).eq('id',id);if(error)return alert(isDupKey(error)?t('dupDayList'):t('notSaved'));
       d.list_date=ld;if(dayNameV27)d.name=n;
       if(dayMemoV49)d.memo=patch.memo;if(dayColorV49)d.color=cv;
       dlg.close();render()};
@@ -4353,34 +4508,36 @@ const hIconKey=v=>{if(!v)return null;const sv=String(v);if(HICONKEYS.indexOf(sv)
 const hIconEmoji=k=>k?HICONS[HICONKEYS.indexOf(k)]:null;
 const _htrunk='<path d="M45 88h10l1.4 12H43.6z" fill="#9A6B4F"/>';
 const _hblob=f=>`<path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="${f}"/>`;
-const _hface=ink=>`<circle cx="40" cy="54" r="3.4" fill="${ink}"/><circle cx="60" cy="54" r="3.4" fill="${ink}"/><path d="M42.5 63.5a8.5 8.5 0 0 0 15 0" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/>`;
-const _hfaceSleep=ink=>`<path d="M35.5 54a4.5 4.5 0 0 0 9 0M55.5 54a4.5 4.5 0 0 0 9 0" stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="50" cy="66" r="3.2" fill="${ink}"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/>`;
+const _hface=ink=>`<circle cx="40" cy="52" r="3.6" fill="${ink}"/><circle cx="60" cy="52" r="3.6" fill="${ink}"/><path d="M42.5 61a8 8 0 0 0 15 0" stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="29" cy="62" r="5.2" fill="#EF7D9B" opacity=".55"/><circle cx="71" cy="62" r="5.2" fill="#EF7D9B" opacity=".55"/>`;
+const _hfaceUp=ink=>`<circle cx="40" cy="42" r="3.6" fill="${ink}"/><circle cx="60" cy="42" r="3.6" fill="${ink}"/><path d="M42.5 51a8 8 0 0 0 15 0" stroke="${ink}" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="29" cy="52" r="5.2" fill="#EF7D9B" opacity=".55"/><circle cx="71" cy="52" r="5.2" fill="#EF7D9B" opacity=".55"/>`;
+const _hfaceSleep=ink=>`<path d="M35.5 52a4.5 4.5 0 0 0 9 0M55.5 52a4.5 4.5 0 0 0 9 0" stroke="${ink}" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="50" cy="63" r="3.2" fill="${ink}"/><circle cx="29" cy="61" r="5.2" fill="#EF7D9B" opacity=".55"/><circle cx="71" cy="61" r="5.2" fill="#EF7D9B" opacity=".55"/>`;
 const _htree=(f,ink,x,face)=>_htrunk+_hblob(f)+(x||'')+(face||_hface(ink));
+const _htreeU=(f,ink,x)=>_htrunk+_hblob(f)+_hfaceUp(ink)+(x||''); // face raised: a big prop owns the lower front
 const HICON_SVG={
-water:_htree('#8FCBEE','#1D5B79','<path d="M27 6c0 0-8 9.5-8 14.5a8 8 0 0 0 16 0C35 15.5 27 6 27 6Z" fill="#4AA3D8"/><circle cx="24" cy="18" r="1.8" fill="#fff" opacity=".85"/>'),
-book:_htree('#F2C94C','#6B5320','<path d="M50 72c-4.5-3.2-10-4-15.5-3.2v15c5.5-.8 11 0 15.5 3.2 4.5-3.2 10-4 15.5-3.2v-15c-5.5-.8-11 0-15.5 3.2z" fill="#FFF7E0" stroke="#6B5320" stroke-width="2.2"/><path d="M50 72v15" stroke="#6B5320" stroke-width="2.2"/>'),
-run:_htree('#EF8F7B','#6E3527','<path d="M4 42h11M1 57h13M4 72h11" stroke="#6E3527" stroke-width="3.6" stroke-linecap="round"/><path d="M81 6c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" fill="#4AA3D8"/>'),
-yoga:_htree('#B39DDB','#46306B','<path d="M16 32c-5-9-3-18 3-25M84 32c5-9 3-18-3-25" stroke="#46306B" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M20 88a11 6.5 0 0 0 13 6M67 94a11 6.5 0 0 0 13-6M43 96a11 6.5 0 0 0 14 0" stroke="#46306B" stroke-width="2.6" fill="none" stroke-linecap="round"/>'),
-pencil:_htree('#F5A9C0','#7A3B4F','<g transform="rotate(32 78 58)"><rect x="72" y="30" width="12" height="36" fill="#F2C94C" stroke="#7A3B4F" stroke-width="2.2"/><path d="M72 66l6 11 6-11z" fill="#FFE3B3" stroke="#7A3B4F" stroke-width="2.2"/><circle cx="78" cy="73.5" r="1.8" fill="#7A3B4F"/><rect x="72" y="24" width="12" height="7" rx="2.5" fill="#EF7D9B" stroke="#7A3B4F" stroke-width="2.2"/></g>'),
-palette:_htree('#E0AC69','#6B4A1F','<circle cx="29" cy="27" r="4.6" fill="#E5484D"/><circle cx="68" cy="21" r="4.6" fill="#4AA3D8"/><circle cx="76" cy="42" r="4.6" fill="#7FB069"/><path d="M72 66l14 20" stroke="#9A6B4F" stroke-width="4.6" stroke-linecap="round"/><path d="M86 86l5 8-9 1z" fill="#6B4A1F"/>'),
-sprout:_htree('#B5E48C','#3E5A2A','<path d="M50 24c0-7-4.5-11.5-12-12.5 1 7.5 5 11.5 12 12.5zM50 24c0-7 4.5-11.5 12-12.5-1 7.5-5 11.5-12 12.5z" fill="#7FB069" stroke="#3E5A2A" stroke-width="2"/><path d="M50 24v9" stroke="#3E5A2A" stroke-width="2.6" stroke-linecap="round"/>'),
-muscle:_htree('#FFB26B','#7A4416','<rect x="61" y="59" width="6.5" height="21" rx="2.6" fill="#546E7A"/><rect x="84.5" y="59" width="6.5" height="21" rx="2.6" fill="#546E7A"/><rect x="68.5" y="63.5" width="5" height="12" rx="2" fill="#546E7A"/><rect x="78.5" y="63.5" width="5" height="12" rx="2" fill="#546E7A"/><rect x="67" y="67" width="18" height="5" fill="#546E7A"/>'),
-walk:_htree('#A8D8EA','#20506B','<ellipse cx="33" cy="86" rx="5.5" ry="8.5" transform="rotate(-14 33 86)" fill="#20506B" opacity=".75"/><ellipse cx="63" cy="91" rx="5.5" ry="8.5" transform="rotate(12 63 91)" fill="#20506B" opacity=".5"/>'),
-sleep:_htree('#A3B1D6','#2E3A5C','<path d="M21 8a11.5 11.5 0 1 0 9.5 18.5A13.5 13.5 0 0 1 21 8z" fill="#F2C94C"/><path d="M74 10h10l-10 9h10M87 24h8l-8 7h8" stroke="#2E3A5C" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',_hfaceSleep('#2E3A5C')),
-apple:_htree('#F0766B','#6E3527','<path d="M50 10c1-3.5 3-6 7-7.5" stroke="#9A6B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M57 3.5c4.5-2 9-1.2 11.5 1-2 3.5-6.5 5-11 3.5z" fill="#7FB069"/><ellipse cx="33" cy="38" rx="6" ry="11" transform="rotate(14 33 38)" fill="#fff" opacity=".35"/>'),
-nosmoke:_htrunk+_hblob('#D8DEE4')+'<g transform="rotate(-16 50 82)"><rect x="24" y="78" width="36" height="9" rx="2" fill="#fff" stroke="#44545F" stroke-width="2.2"/><rect x="24" y="78" width="9" height="9" fill="#F2C94C" stroke="#44545F" stroke-width="2.2"/></g><path d="M64 76c-3.5-4.5 3.5-6.5 0-11" stroke="#44545F" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+_hface('#44545F')+'<circle cx="50" cy="50" r="41" fill="none" stroke="#E5484D" stroke-width="6.5"/><path d="M21 79L79 21" stroke="#E5484D" stroke-width="6.5"/>',
-pill:_htree('#F8C8DC','#7A3B4F','<g transform="rotate(38 50 76)"><rect x="30" y="67" width="40" height="18" rx="9" fill="#fff" stroke="#7A3B4F" stroke-width="2.4"/><path d="M50 67h11a9 9 0 0 1 0 18H50z" fill="#E5537A"/><circle cx="39" cy="76" r="2" fill="#7A3B4F"/></g>'),
-broom:_htree('#D9C27A','#6B5320','<path d="M80 12L67 64" stroke="#9A6B4F" stroke-width="5" stroke-linecap="round"/><path d="M67 62l-9 19c6.5 3.5 14.5 3.5 21 0z" fill="#F2C94C" stroke="#6B5320" stroke-width="2.2"/><path d="M61.5 73h14M63.5 79h11" stroke="#6B5320" stroke-width="1.9"/>'),
-laptop:_htree('#A8C6E8','#2C4A6B','<rect x="27" y="64" width="46" height="29" rx="3.5" fill="#546E7A"/><rect x="31.5" y="68.5" width="37" height="20" fill="#BFE3F5"/><path d="M22 93h56l4.5 6.5h-65z" fill="#546E7A"/>'),
-piano:_htree('#6E7FA8','#232F4A','<rect x="23" y="74" width="54" height="19" rx="3" fill="#fff" stroke="#232F4A" stroke-width="2.2"/><rect x="33" y="74" width="5.5" height="10.5" fill="#232F4A"/><rect x="43" y="74" width="5.5" height="10.5" fill="#232F4A"/><rect x="53" y="74" width="5.5" height="10.5" fill="#232F4A"/><rect x="63" y="74" width="5.5" height="10.5" fill="#232F4A"/>'),
-camera:_htree('#FFC46B','#6B5320','<rect x="60" y="59" width="14" height="7" rx="2.5" fill="#546E7A"/><rect x="25" y="65" width="50" height="30" rx="5.5" fill="#546E7A"/><circle cx="50" cy="80" r="9.5" fill="#BFE3F5" stroke="#fff" stroke-width="2.6"/><circle cx="68" cy="71" r="2.2" fill="#E5484D"/>'),
-write:_htree('#A9DFBF','#2F5A3E','<g transform="rotate(-7 33 79)"><rect x="18" y="61" width="30" height="36" rx="2.5" fill="#fff" stroke="#2F5A3E" stroke-width="2.2"/><path d="M23.5 71h19M23.5 78.5h19M23.5 86h12" stroke="#2F5A3E" stroke-width="1.9" stroke-linecap="round"/></g><g transform="rotate(28 56 76)"><rect x="52" y="60" width="8" height="24" fill="#F2C94C" stroke="#2F5A3E" stroke-width="1.9"/><path d="M52 84l4 8 4-8z" fill="#FFE3B3" stroke="#2F5A3E" stroke-width="1.9"/></g>'),
-brain:_htree('#F7A8B8','#7A3B4F','<path d="M35 27a8.5 8.5 0 0 1 12-5M63 21a8.5 8.5 0 0 1 11 9M27 45a8.5 8.5 0 0 0 9 10M73 45a8.5 8.5 0 0 1-7 10M50 13v11" stroke="#7A3B4F" stroke-width="2.3" fill="none" stroke-linecap="round"/>'),
-sun:_htree('#F6B93B','#6B5320','<circle cx="50" cy="50" r="47" fill="none" stroke="#F2991F" stroke-width="4" stroke-dasharray="7 11" stroke-linecap="round"/>'),
-moon:_htree('#7E8FB8','#232F4A','<path d="M29 6a13.5 13.5 0 1 0 10.5 20A15.5 15.5 0 0 1 29 6z" fill="#F2C94C"/><path d="M78 11l2.3 5.6 5.6 2.3-5.6 2.3L78 26.8l-2.3-5.6-5.6-2.3 5.6-2.3z" fill="#F2C94C"/>'),
-star:_htree('#FFD93B','#6B5320','<path d="M50 15l4.8 10.2 11 1.4-8.1 7.5 2.1 10.9L50 39.6l-9.8 5.4 2.1-10.9-8.1-7.5 11-1.4z" fill="#FFF3B0" stroke="#6B5320" stroke-width="2.2" stroke-linejoin="round"/>'),
-heart:_htree('#F28BA8','#7A2A44','<path d="M50 86s-17-10-17-21.5A9.5 9.5 0 0 1 50 60a9.5 9.5 0 0 1 17 5.5C67 76 50 86 50 86z" fill="#E5537A" stroke="#7A2A44" stroke-width="2.2"/>'),
-flame:_htree('#FB8C5A','#6E3527','<path d="M50 1c2.5 6.5 9 9 9 15.5a9 9 0 0 1-18 0C41 13 43 10 45.5 8 45.2 11 46 13 47.5 14.5 46.8 9.8 48 4.5 50 1z" fill="#F0766B" stroke="#6E3527" stroke-width="2"/>')
+water:_htree('#8FCBEE','#1D5B79','<path d="M50 2c5.5 8.5 14 16.5 14 24.5a14 14 0 0 1-28 0C36 18.5 44.5 10.5 50 2z" fill="#4AA3D8" stroke="#1D5B79" stroke-width="2.6"/><circle cx="43.5" cy="24" r="3.2" fill="#fff" opacity=".9"/><circle cx="47" cy="31" r="1.7" fill="#fff" opacity=".8"/>'),
+book:_htreeU('#F2C94C','#6B5320','<path d="M50 64c-6.5-4.8-15-6-23.5-4.5v27c8.5-1.5 17-.3 23.5 4.5 6.5-4.8 15-6 23.5-4.5v-27C65 58 56.5 59.2 50 64z" fill="#FFF7E0" stroke="#6B5320" stroke-width="3"/><path d="M50 64v27" stroke="#6B5320" stroke-width="2.6"/><path d="M32 68.5c4-1.2 8-1.2 12 .2M32 76c4-1.2 8-1.2 12 .2M56 68.7c4-1.4 8-1.4 12-.2M56 76.2c4-1.4 8-1.4 12-.2" stroke="#6B5320" stroke-width="1.9" fill="none" stroke-linecap="round"/>'),
+run:_htree('#EF8F7B','#6E3527','<path d="M3 44h13M0 57h16M3 70h13" stroke="#6E3527" stroke-width="4.4" stroke-linecap="round"/><path d="M19 33c9-8 53-8 62 0l-2.5 9.5c-11-6.5-46-6.5-57 0z" fill="#E5484D"/><path d="M80 40l9 6M82 33l10 1" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/><path d="M86 8c2.5 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 3-6 5.5-10z" fill="#4AA3D8" stroke="#6E3527" stroke-width="2.2"/>'),
+yoga:_htrunk+_hblob('#B39DDB')+'<path d="M15 32c-6-10-4-21 4-29M85 32c6-10 4-21-4-29" stroke="#46306B" stroke-width="4" fill="none" stroke-linecap="round"/>'+_hfaceUp('#46306B')+'<path d="M50 58c5.5 7 5.5 14 0 21-5.5-7-5.5-14 0-21z" fill="#F5A9C0" stroke="#46306B" stroke-width="2.6"/><path d="M27 70c8-1 14 3 17 10-8 1-14-3-17-10zM73 70c-8-1-14 3-17 10 8 1 14-3 17-10z" fill="#F5A9C0" stroke="#46306B" stroke-width="2.6"/><path d="M22 88c9 4 47 4 56 0" stroke="#46306B" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+pencil:_htrunk+_hblob('#F5A9C0')+_hface('#7A3B4F')+'<g transform="rotate(33 74 52)"><rect x="66" y="16" width="16" height="46" fill="#F2C94C" stroke="#7A3B4F" stroke-width="2.8"/><path d="M66 62l8 15 8-15z" fill="#FFE3B3" stroke="#7A3B4F" stroke-width="2.8"/><circle cx="74" cy="73" r="2.4" fill="#7A3B4F"/><rect x="66" y="9" width="16" height="9" rx="3" fill="#EF7D9B" stroke="#7A3B4F" stroke-width="2.8"/><path d="M66 22h16" stroke="#7A3B4F" stroke-width="2.2"/></g>',
+palette:_htreeU('#E0AC69','#6B4A1F','<circle cx="37" cy="71" r="17" fill="#FFF3E0" stroke="#6B4A1F" stroke-width="3"/><circle cx="30" cy="64" r="3.8" fill="#E5484D"/><circle cx="42" cy="62" r="3.8" fill="#4AA3D8"/><circle cx="45" cy="73" r="3.8" fill="#7FB069"/><circle cx="32" cy="76" r="3.8" fill="#F2C94C"/><circle cx="38" cy="70" r="3.2" fill="#E0AC69"/><path d="M60 52l16 24" stroke="#9A6B4F" stroke-width="5" stroke-linecap="round"/><path d="M76 76l6 9-10 1z" fill="#6B4A1F"/>'),
+sprout:_htree('#B5E48C','#3E5A2A','<path d="M50 22C38 6 23 3 12 8c1 12 10 21 23 22 7 .5 13-2 15-8z" fill="#7FB069" stroke="#3E5A2A" stroke-width="2.8"/><path d="M50 22c12-16 27-19 38-14-1 12-10 21-23 22-7 .5-13-2-15-8z" fill="#7FB069" stroke="#3E5A2A" stroke-width="2.8"/><path d="M50 24v10" stroke="#3E5A2A" stroke-width="3" stroke-linecap="round"/><path d="M50 22c-8-6-16-7-24-4M50 22c8-6 16-7 24-4" stroke="#3E5A2A" stroke-width="1.8" fill="none"/>'),
+muscle:_htreeU('#FFB26B','#7A4416','<rect x="15" y="70" width="70" height="8" rx="3" fill="#546E7A" stroke="#7A4416" stroke-width="2.4"/><rect x="27" y="63" width="8" height="22" rx="3" fill="#546E7A" stroke="#7A4416" stroke-width="2.4"/><rect x="65" y="63" width="8" height="22" rx="3" fill="#546E7A" stroke="#7A4416" stroke-width="2.4"/><rect x="15" y="57" width="10" height="34" rx="4" fill="#546E7A" stroke="#7A4416" stroke-width="2.4"/><rect x="75" y="57" width="10" height="34" rx="4" fill="#546E7A" stroke="#7A4416" stroke-width="2.4"/>'),
+walk:_htreeU('#A8D8EA','#20506B','<g transform="rotate(-13 35 74)"><ellipse cx="35" cy="76" rx="7.5" ry="11" fill="#20506B" opacity=".85"/><circle cx="28.5" cy="61" r="2.5" fill="#20506B" opacity=".85"/><circle cx="34" cy="59" r="2.7" fill="#20506B" opacity=".85"/><circle cx="39.5" cy="60" r="2.5" fill="#20506B" opacity=".85"/><circle cx="44" cy="63" r="2.1" fill="#20506B" opacity=".85"/></g><g transform="rotate(11 64 83)" opacity=".5"><ellipse cx="64" cy="83" rx="7" ry="9.5" fill="#20506B"/><circle cx="58" cy="70" r="2.3" fill="#20506B"/><circle cx="63" cy="68.3" r="2.5" fill="#20506B"/><circle cx="68" cy="69.3" r="2.3" fill="#20506B"/></g>'),
+sleep:_htree('#A3B1D6','#2E3A5C','<path d="M31 3a16 16 0 1 0 13 27A19 19 0 0 1 31 3z" fill="#F2C94C" stroke="#2E3A5C" stroke-width="2.6"/><path d="M70 6h12L70 17h12M85 20h9l-9 8h9" stroke="#2E3A5C" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',_hfaceSleep('#2E3A5C')),
+apple:_htree('#F0766B','#6E3527','<path d="M50 10c-1-4 1-7 4-9" stroke="#9A6B4F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M55 1c7-3 14-2 18 2-3 6-10 9-17 7z" fill="#7FB069" stroke="#6E3527" stroke-width="2.2"/><ellipse cx="31" cy="38" rx="6" ry="12" transform="rotate(15 31 38)" fill="#fff" opacity=".38"/><circle cx="36" cy="55" r="3" fill="#fff" opacity=".3"/>'),
+nosmoke:_htrunk+_hblob('#D8DEE4')+'<g transform="rotate(-14 50 76)"><rect x="16" y="69" width="54" height="14" rx="3" fill="#fff" stroke="#44545F" stroke-width="2.8"/><rect x="16" y="69" width="14" height="14" fill="#F2C94C" stroke="#44545F" stroke-width="2.8"/></g><path d="M76 62c-4-5 4-7 0-13" stroke="#44545F" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+_hface('#44545F')+'<circle cx="50" cy="50" r="42" fill="none" stroke="#E5484D" stroke-width="7"/><path d="M20.5 79.5L79.5 20.5" stroke="#E5484D" stroke-width="7"/>',
+pill:_htrunk+_hblob('#F8C8DC')+'<circle cx="22" cy="26" r="7" fill="#fff" stroke="#7A3B4F" stroke-width="2.6"/><path d="M16 22l12 8" stroke="#7A3B4F" stroke-width="2.2"/><circle cx="80" cy="20" r="5.5" fill="#E5537A" stroke="#7A3B4F" stroke-width="2.4"/>'+_hfaceUp('#7A3B4F')+'<g transform="rotate(36 50 70)"><rect x="20" y="57" width="60" height="26" rx="13" fill="#fff" stroke="#7A3B4F" stroke-width="3"/><path d="M50 57h17a13 13 0 0 1 0 26H50z" fill="#E5537A"/><circle cx="33" cy="66" r="2.4" fill="#7A3B4F"/><circle cx="40" cy="75" r="2.4" fill="#7A3B4F"/></g>',
+broom:_htreeU('#D9C27A','#6B5320','<path d="M76 6L60 56" stroke="#9A6B4F" stroke-width="5.5" stroke-linecap="round"/><path d="M60 54l-14 28c10 5.5 22 5.5 32 0z" fill="#F2C94C" stroke="#6B5320" stroke-width="2.8"/><path d="M47 63c9 3.5 21 3.5 30 0M51 71l-2.5 10M62 73v10M73 71l2.5 10" stroke="#6B5320" stroke-width="2.1" fill="none" stroke-linecap="round"/>'),
+laptop:_htreeU('#A8C6E8','#2C4A6B','<rect x="23" y="50" width="54" height="36" rx="4" fill="#546E7A"/><rect x="28" y="55" width="44" height="26" fill="#BFE3F5"/><path d="M35 73l8-8 7 6 10-11" stroke="#E5537A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="65" cy="60" r="2.4" fill="#E5537A"/><path d="M17 86h66l5.5 9h-77z" fill="#546E7A"/><rect x="43" y="88.5" width="14" height="3.4" rx="1.7" fill="#BFE3F5"/>'),
+piano:_htreeU('#6E7FA8','#232F4A','<rect x="17" y="60" width="66" height="28" rx="4" fill="#fff" stroke="#232F4A" stroke-width="3"/><path d="M28 74v14M39 74v14M50 74v14M61 74v14M72 74v14" stroke="#232F4A" stroke-width="1.7"/><rect x="24.5" y="60" width="7" height="15" fill="#232F4A"/><rect x="35.5" y="60" width="7" height="15" fill="#232F4A"/><rect x="57.5" y="60" width="7" height="15" fill="#232F4A"/><rect x="68.5" y="60" width="7" height="15" fill="#232F4A"/>'),
+camera:_htreeU('#FFC46B','#6B5320','<rect x="38" y="47" width="24" height="10" rx="3" fill="#546E7A"/><rect x="18" y="55" width="64" height="38" rx="7" fill="#546E7A"/><circle cx="50" cy="74" r="12.5" fill="#BFE3F5" stroke="#fff" stroke-width="3"/><circle cx="50" cy="74" r="6" fill="#546E7A"/><circle cx="45.5" cy="69" r="2.6" fill="#fff"/><circle cx="71" cy="63" r="2.8" fill="#E5484D"/><rect x="25" y="61" width="9" height="5.5" rx="1.5" fill="#fff" opacity=".85"/>'),
+write:_htreeU('#A9DFBF','#2F5A3E','<g transform="rotate(-6 35 70)"><rect x="15" y="49" width="40" height="44" rx="3" fill="#fff" stroke="#2F5A3E" stroke-width="3"/><path d="M22 61h26M22 70h26M22 79h16" stroke="#2F5A3E" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(26 68 68)"><rect x="62" y="46" width="11" height="30" fill="#F2C94C" stroke="#2F5A3E" stroke-width="2.6"/><path d="M62 76l5.5 11L73 76z" fill="#FFE3B3" stroke="#2F5A3E" stroke-width="2.6"/><circle cx="67.5" cy="83" r="2" fill="#2F5A3E"/></g>'),
+brain:_htree('#F7A8B8','#7A3B4F','<path d="M37 36a10 10 0 0 1-5-19 11 11 0 0 1 18-7 11 11 0 0 1 18 7 10 10 0 0 1-5 19c-4.5 2.5-9 .5-13-3-4 3.5-8.5 5.5-13 3z" fill="#FBD3DC" stroke="#7A3B4F" stroke-width="2.8"/><path d="M50 12v20M41 18c2 2 2 5 0 7M59 18c-2 2-2 5 0 7" stroke="#7A3B4F" stroke-width="2.1" fill="none" stroke-linecap="round"/>'),
+sun:_htree('#F6B93B','#6B5320','<circle cx="50" cy="50" r="46" fill="none" stroke="#F2991F" stroke-width="5.5" stroke-dasharray="9 10.5" stroke-linecap="round"/>'),
+moon:_htree('#7E8FB8','#232F4A','<path d="M33 2a17 17 0 1 0 14 29A20 20 0 0 1 33 2z" fill="#F2C94C" stroke="#232F4A" stroke-width="2.6"/><path d="M78 3l3 8.5L89.5 14 81 17l-3 8.5L75 17l-8.5-3L75 11z" fill="#F2C94C"/><path d="M90 32l1.8 4.8 4.8 1.8-4.8 1.8L90 45.2l-1.8-4.8-4.8-1.8 4.8-1.8z" fill="#F2C94C"/>'),
+star:_htree('#FFD93B','#6B5320','<path d="M50 4l6.8 14.6 16 1.9-11.8 11 3.2 15.8L50 39.4l-14.2 7.9 3.2-15.8-11.8-11 16-1.9z" fill="#FFF3B0" stroke="#6B5320" stroke-width="2.8" stroke-linejoin="round"/>'),
+heart:_htreeU('#F28BA8','#7A2A44','<path d="M50 90s-21-12-21-25.5A11.5 11.5 0 0 1 50 59a11.5 11.5 0 0 1 21 6.5C71 78 50 90 50 90z" fill="#E5537A" stroke="#7A2A44" stroke-width="2.8"/><ellipse cx="37.5" cy="67" rx="3.6" ry="5.6" transform="rotate(-16 37.5 67)" fill="#fff" opacity=".5"/>'),
+flame:_htree('#FB8C5A','#6E3527','<path d="M50 0c3.2 8.2 11.5 11.5 11.5 20a11.5 11.5 0 0 1-23 0C38.5 14 41 10.5 43.8 8c-.4 3.8.6 6.8 2.7 8.7C45.6 10.5 46.6 4.5 50 0z" fill="#F0766B" stroke="#6E3527" stroke-width="2.4"/><path d="M50 13c1.8 4 5 5.8 5 9.5a5 5 0 0 1-10 0c0-3 1.4-4.8 2.8-6.5.3 1.7 1 3 2.2 4z" fill="#F2C94C"/>')
 };
 const hIconHTML=(v,sz)=>{sz=sz||20;const k=hIconKey(v);if(k)return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="hicon" aria-hidden="true">${HICON_SVG[k]}</svg>`;return v?`<span class="hicon-e" style="font-size:${Math.round(sz*.9)}px">${esc(v)}</span>`:''};
 
@@ -5007,6 +5164,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='dgo2')openDayView(id);
   else if(a==='dpin')await toggleDayPin(id);
   else if(a==='dren')openDayEditor(id);
+  else if(a==='dlshare'){const m=shopShareModel('bought',id);if(!m||!m.lines.length)say(t('shareEmpty'));else{const blob=await drawListPNG(m);presentPNG(blob,m)}} // v62 item 6: share THIS list — the standard PNG card (tree-kid strip included)
   else if(a==='ddel')await delDayList(id);
   else if(a==='dbuy')await setDayStatus(id,'bought');
   // v51 item 13: dpickopen is GONE — the date input itself covers the
@@ -5440,10 +5598,11 @@ let firedRem={};try{firedRem=JSON.parse(localStorage.firedRem||'{}')}catch(e){}
 function occStarts(e,from,to){
   const st=+new Date(e.start_at),kind=e.repeat_kind||'none';
   if(kind==='none')return st>=from&&st<=to?[st]:[];
-  const step=d=>{const n=new Date(d);if(kind==='daily')n.setDate(n.getDate()+1);else if(kind==='weekly')n.setDate(n.getDate()+7);else if(kind==='monthly')n.setMonth(n.getMonth()+1);else if(kind==='yearly')n.setFullYear(n.getFullYear()+1);return n};
-  let cur=new Date(st),g=0;const out=[];
-  while(+cur<from&&g++<3000)cur=step(cur);
-  g=0;while(+cur<=to&&g++<500){if(+cur>=from)out.push(+cur);cur=step(cur)}
+  const anchor=new Date(st); // v62 B3: same anchor-clamped stepping as occursOn
+  const at=k=>{if(kind==='monthly')return clampMonthShift(anchor,k);if(kind==='yearly')return clampMonthShift(anchor,12*k);const n=new Date(anchor);n.setDate(n.getDate()+(kind==='weekly'?7*k:k));return n};
+  let k=0,g=0;const out=[];
+  while(+at(k)<from&&g++<3000)k++;
+  g=0;while(+at(k)<=to&&g++<500){if(+at(k)>=from)out.push(+at(k));k++}
   return out;
 }
 async function fireNotif(title,body,tag){
