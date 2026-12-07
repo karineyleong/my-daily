@@ -895,7 +895,9 @@ body.authmode #authhead,body.authmode #app{position:relative;z-index:1}
 .schedbar .sb-name input{flex:1;margin:0;min-width:0}
 /* item 13: settings page-visibility rows carry the page's own
    bottom-bar icon in front of its name. */
-.tabvisrow .tvn{display:flex;align-items:center;gap:10px;font-size:var(--fs3)}
+.tabvisrow .tvn{display:flex;align-items:center;gap:10px;font-size:var(--fs3);touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.tabvisrow.visdrag{position:relative;z-index:3;background:var(--card);box-shadow:0 10px 24px rgba(60,80,110,.20);border-radius:10px}
+.tabvisrow.visshift{transition:transform .18s ease}
 .tabvisrow .tvn svg{color:var(--mut);flex:none}
 /* item 10: inline task editing inputs (title / date) */
 .ined{width:100%;min-width:0;font:inherit;font-weight:700;padding:6px 8px;border:1.5px solid var(--ac);border-radius:8px;background:#fff;color:var(--ink)}
@@ -1111,6 +1113,47 @@ input.ined[type="date"]{font-weight:600}
 .acard .ares{font-size:var(--fs5);color:var(--mut);padding:2px 0}
 .acard .row{margin-top:8px}
 .aiempty{color:var(--mut);text-align:center;padding:34px 18px;font-size:var(--fs3);line-height:1.6}
+.aitreewrap{display:inline-flex;align-items:flex-end;justify-content:center}
+.aitreewrap .aitree{display:block}
+.aitreewrap.work .aitree{transform-origin:50% 100%;animation:aitreeWork 1.1s ease-in-out infinite}
+@keyframes aitreeWork{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg) translateY(-1.5px)}}
+@media (prefers-reduced-motion:reduce){.aitreewrap.work .aitree{animation:none}}
+.aiempty .aitreewrap{padding:10px 0}
+.aisrc{margin-top:6px;font-size:var(--fs5);color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+/* v68 item 13: AI history panel — a left slide-over at every
+   width (mobile: over a dim backdrop; desktop: the same drawer,
+   320px, over the page) */
+.aihistbk{position:fixed;inset:0;background:rgba(20,30,45,.45);z-index:60}
+.aihist{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--card);z-index:61;box-shadow:8px 0 30px rgba(30,50,80,.25);padding:14px;display:flex;flex-direction:column;gap:10px;animation:aihistIn .22s ease;box-sizing:border-box}
+@keyframes aihistIn{from{transform:translateX(-24px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.aihist{animation:none}}
+.aihisthd{display:flex;gap:8px;align-items:center}
+.aihisthd .pri{flex:1}
+.aihq{width:100%;padding:9px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);font-size:var(--fs3);box-sizing:border-box}
+.aihistlist{overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.aihistrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer}
+.aihistrow:hover{background:var(--bg)}
+.aihistrow.on{background:#E8F2FC}
+.aihisttx{flex:1;min-width:0}
+.aihisttt{font-size:var(--fs3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aihistdt{font-size:var(--fs5);color:var(--mut)}
+.aihistdel{flex:none;background:none;border:0;color:var(--mut);cursor:pointer;padding:6px}
+.aihistnone{color:var(--mut);font-size:var(--fs3);padding:12px 10px}
+/* v68 item 14c: attached-photo chip + photo inside a user bubble */
+.aiimgbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;align-items:flex-start;gap:6px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.aiimgbar img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.aiwrap.aiempty .aiimgbar{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto 10px;width:fit-content}
+.abub.u .aiimg{display:block;max-width:210px;max-height:210px;border-radius:10px;margin-bottom:6px}
+.aibar #ai-mic.rec{color:#E5484D;border-color:#E5484D}
+/* v68 item 12: danger zone */
+.dangerzone{border:1.5px solid #E5A3A3;background:#FFF7F7}
+.dzt{color:#B3261E}
+.dangerbtn{background:#C62828;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.dangerbtn:disabled{opacity:.45;cursor:not-allowed}
+.dzwrap .dzp{font-size:var(--fs3);line-height:1.55;margin:8px 0}
+.dzwrap .dzl{display:block;margin:12px 0 4px;font-size:var(--fs3)}
+.dzerr{color:#B3261E;font-size:var(--fs3);margin-top:8px;white-space:pre-wrap}
+.aisrc a{color:var(--mut);text-decoration:underline}
 .aibar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(92vw,400px);display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:6px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .aibar textarea{flex:1;border:0;background:none;resize:none;max-height:110px;padding:8px 6px;font-size:16px;color:var(--ink);font-family:var(--fd);white-space:nowrap;overflow:hidden}
 .aibar textarea:focus{outline:none}
@@ -1271,7 +1314,7 @@ input.ined[type="date"]{font-weight:600}
 .aied textarea{width:100%;border:1px solid var(--ln);border-radius:10px;padding:8px;font:inherit;font-size:var(--fs3);resize:vertical;min-height:56px;background:var(--card);color:var(--ink);box-sizing:border-box}
 .aied .meta{margin-top:4px}
 .aied .row{margin-top:6px}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v67)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v67)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v68)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v68)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -1419,9 +1462,9 @@ Object.assign(T.zh,{bgImg:'背景圖片',bgHint:'上傳你的插圖當作 App �
 Object.assign(T.ja,{bgImg:'背景画像',bgHint:'イラストをアプリの背景にできます（自動で縮小されます）。',bgPick:'画像を選ぶ',bgDel:'背景を削除',bgErr:'この画像を読み込めません。',exportImg:'今月の予定を画像で書き出す',share:'共有',shareHint:'そのまま共有するか、画像を長押しして保存できます。',expTitle:'私のスケジュール',expPick:'書き出す予定を選択',selAll:'すべて選択',selNone:'すべて解除',expGo:'画像を作成'});
 Object.assign(T.en,{bgImg:'Background image',bgHint:'Upload your illustration as the app background (resized automatically).',bgPick:'Choose image',bgDel:'Remove background',bgErr:'Could not read this image.',exportImg:"Export this month's events as image",share:'Share',shareHint:'Share it directly, or long-press the image to save.',expTitle:'My Schedule',expPick:'Choose events to export',selAll:'Select all',selNone:'Select none',expGo:'Create image'});
 Object.assign(T.zh,{ctoday:'今日',arc:'封存',arcSec:'已封存',unarc:'取消封存'});Object.assign(T.ja,{ctoday:'今日',arc:'アーカイブ',arcSec:'アーカイブ済み',unarc:'アーカイブ解除'});Object.assign(T.en,{ctoday:'Today',arc:'Archive',arcSec:'Archived',unarc:'Restore'});
-Object.assign(T.zh,{aiChat:'AI 助理',community:'社群',commPh:'分享一下近況…',commPublish:'發佈',commEmpty:'呢個圈子仲未有帖，你嚟發第一個啦。',commNoCircle:'你仲未加入任何共享圈子。去「設定」建立共享日曆或者用邀請碼加入之後，社群就會開通。社群只俾你圈子入面嘅人睇到，唔會公開。',commSql:'社群需要先在 Supabase 行 sql-v64.sql（同 AI 額度同一份檔案）。未行之前呢版只顯示呢句提示，其他功能完全不受影響。',commNoCircleShort:'未有共享圈子：先去設定建立／加入共享日曆',commSqlShort:'社群要先行 sql-v64.sql',shareToComm:'分享到社群',commCircle:'分享到邊個圈子？',commShared:'已分享到社群 ✓',commDoneTask:'完成了任務',commListOf:'清單',commItems:'項',aiPh:'打一句就得，例如：聽日下晝三點同客開會',aiLeft:'今日仲有 {n} 次',aiQuotaOut:'今日嘅 AI 額度用完喇，明日再試。',aiNeedNet:'AI 需要網絡連線，而家係離線狀態——其他功能照常可用，等有返網絡再試。',aiSetup:'AI 助理仲未設定好。要用嘅話，管理員要先跟住 SETUP-AI.md 做三步：在 Supabase 行 sql-v64.sql、貼至少一條免費 AI key、部署 ai-chat function。未設定好之前，其他功能完全不受影響。',aiErr:'頭先連唔到 AI，唔好意思，再試一次。',aiThinking:'諗緊…',aiWillDo:'將會做：',aiConfirmDo:'確認加入',aiSkip:'唔使',aiDoneOk:'已加入 ✓',aiResFail:'做唔到',aiClearQ:'清除成段對話紀錄？',aiNew:'新對話',aiResend:'重新送出',aiEditNote:'之前確認咗嘅項目唔會自動刪除',aiWelcome:'你好，我係 My Daily 嘅 AI 助理。\n你打一句，我就幫你入落對應版頁——例如「聽日 9 點開會」「今日飲咗 5 杯水」「買雞蛋同牛奶，聽日買」。入之前會俾張卡你確認，唔會亂入。',aiNotFound:'搵唔到',aiAmb:'有多個同名，請喺對話講清楚係邊個',aiNoList:'未有備忘清單，先去清單頁開一張',aiNoAmt:'欠缺數量'});
-Object.assign(T.ja,{aiChat:'AIアシスタント',community:'コミュニティ',commPh:'近況をシェア…',commPublish:'投稿',commEmpty:'このサークルにはまだ投稿がありません。最初の投稿をどうぞ。',commNoCircle:'まだ共有サークルに参加していません。「設定」で共有カレンダーを作成するか招待コードで参加すると、コミュニティが使えます。投稿はサークルのメンバーにだけ表示され、公開されません。',commSql:'コミュニティには Supabase で sql-v64.sql の実行が必要です（AI の上限と同じファイル）。未実行の間はこの案内だけが表示され、他の機能には影響しません。',commNoCircleShort:'共有サークルがありません：設定で共有カレンダーを作成／参加してください',commSqlShort:'コミュニティには sql-v64.sql が必要です',shareToComm:'コミュニティにシェア',commCircle:'どのサークルにシェアしますか？',commShared:'コミュニティにシェアしました ✓',commDoneTask:'タスクを完了',commListOf:'リスト',commItems:'件',aiPh:'一言でOK。例：明日15時に客と会議',aiLeft:'今日はあと {n} 回',aiQuotaOut:'今日の AI 枠は使い切りました。明日またどうぞ。',aiNeedNet:'AI にはネット接続が必要です。今はオフラインです——他の機能はそのまま使えます。',aiSetup:'AI アシスタントはまだ設定されていません。管理者は SETUP-AI.md の3ステップ（Supabase で sql-v64.sql を実行、無料キーを1つ貼る、ai-chat function をデプロイ）を行ってください。他の機能には影響しません。',aiErr:'AI に接続できませんでした。もう一度お試しください。',aiThinking:'考え中…',aiWillDo:'実行内容：',aiConfirmDo:'追加する',aiSkip:'やめる',aiDoneOk:'追加しました ✓',aiResFail:'できませんでした',aiClearQ:'会話履歴をすべて消しますか？',aiNew:'新しいチャット',aiResend:'再送信',aiEditNote:'前に確認した項目は自動では削除されません',aiWelcome:'こんにちは、My Daily の AI アシスタントです。\n一言入力すれば、対応するページに入力します（例：「明日9時に会議」「今日は水を5杯飲んだ」「卵と牛乳を買う、明日」）。入力前に確認カードを表示します。',aiNotFound:'見つかりません',aiAmb:'同名が複数あります。どれか教えてください',aiNoList:'備忘リストがありません。先にリストページで作成してください',aiNoAmt:'数量が足りません'});
-Object.assign(T.en,{aiChat:'AI Assistant',community:'Community',commPh:'Share something…',commPublish:'Post',commEmpty:'No posts in this circle yet — be the first.',commNoCircle:'You are not in any shared circle yet. Create a shared calendar in Settings or join with an invite code and the community opens up. Posts are visible only to your circle members — never public.',commSql:'The community needs sql-v64.sql to be run in Supabase first (the same file as the AI quota). Until then this page shows this note only; everything else works as before.',commNoCircleShort:'No shared circle yet — create or join one in Settings',commSqlShort:'Community needs sql-v64.sql first',shareToComm:'Share to community',commCircle:'Share to which circle?',commShared:'Shared to community ✓',commDoneTask:'Finished a task',commListOf:'List',commItems:'items',aiPh:'Just say it, e.g. Meeting with a client tomorrow at 3pm',aiLeft:'{n} left today',aiQuotaOut:'Today’s AI quota is used up. Try again tomorrow.',aiNeedNet:'The AI needs a network connection — you are offline right now. Everything else keeps working as usual.',aiSetup:'The AI assistant is not set up yet. An admin needs the three steps in SETUP-AI.md: run sql-v64.sql in Supabase, add at least one free AI key, and deploy the ai-chat function. Everything else works as before.',aiErr:'Could not reach the AI just now, sorry — please try again.',aiThinking:'Thinking…',aiWillDo:'Will do:',aiConfirmDo:'Add them',aiSkip:'Skip',aiDoneOk:'Added ✓',aiResFail:'Could not do',aiClearQ:'Clear the whole conversation?',aiNew:'New chat',aiResend:'Resend',aiEditNote:'Items you already confirmed will not be removed automatically',aiWelcome:'Hi, I’m your My Daily AI assistant.\nSay one sentence and I’ll file it into the right page — e.g. “Meeting tomorrow at 9”, “Drank 5 cups of water today”, “Buy eggs and milk, tomorrow”. I always show a confirmation card first.',aiNotFound:'Not found',aiAmb:'More than one match — please say which one in chat',aiNoList:'No memo list yet — create one on the Lists page first',aiNoAmt:'Missing amount'});
+Object.assign(T.zh,{aiChat:'AI 助理',community:'社群',commPh:'分享一下近況…',commPublish:'發佈',commEmpty:'呢個圈子仲未有帖，你嚟發第一個啦。',commNoCircle:'你仲未加入任何共享圈子。去「設定」建立共享日曆或者用邀請碼加入之後，社群就會開通。社群只俾你圈子入面嘅人睇到，唔會公開。',commSql:'社群需要先在 Supabase 行 sql-v64.sql（同 AI 額度同一份檔案）。未行之前呢版只顯示呢句提示，其他功能完全不受影響。',commNoCircleShort:'未有共享圈子：先去設定建立／加入共享日曆',commSqlShort:'社群要先行 sql-v64.sql',shareToComm:'分享到社群',commCircle:'分享到邊個圈子？',commShared:'已分享到社群 ✓',commDoneTask:'完成了任務',commListOf:'清單',commItems:'項',aiPh:'今天的任務',aiLeft:'今日仲有 {n} 次',aiQuotaOut:'今日嘅 AI 額度用完喇，明日再試。',aiNeedNet:'AI 需要網絡連線，而家係離線狀態——其他功能照常可用，等有返網絡再試。',aiSetup:'AI 助理仲未設定好。要用嘅話，管理員要先跟住 SETUP-AI.md 做三步：在 Supabase 行 sql-v64.sql、貼至少一條免費 AI key、部署 ai-chat function。未設定好之前，其他功能完全不受影響。',aiErr:'頭先連唔到 AI，唔好意思，再試一次。',aiThinking:'諗緊…',aiWillDo:'將會做：',aiConfirmDo:'確認加入',aiSkip:'唔使',aiDoneOk:'已加入 ✓',aiResFail:'做唔到',aiClearQ:'清除成段對話紀錄？',aiNew:'新對話',aiResend:'重新送出',aiEditNote:'之前確認咗嘅項目唔會自動刪除',aiWelcome:'你好，我係 My Daily 嘅 AI 助理。\n你打一句，我就幫你入落對應版頁——例如「聽日 9 點開會」「今日飲咗 5 杯水」「買雞蛋同牛奶，聽日買」。入之前會俾張卡你確認，唔會亂入。',aiNotFound:'搵唔到',aiAmb:'有多個同名，請喺對話講清楚係邊個',aiNoList:'未有備忘清單，先去清單頁開一張',aiNoAmt:'欠缺數量',aiDupSkip:'已有相同項目，唔會重複加入',aiMemory:'AI 記憶',aiMemEmpty:'仲未記低任何嘢。喺 AI 對話講「記住：……」，確認咗就會記低，之後傾偈會用得返。',aiMemSql:'AI 記憶要先行 sql-v68.sql 先啟用。而家未啟用，唔影響其他功能。',aiMemOff:'AI 記憶未啟用（要先行 sql-v68.sql）',aiSearchFail:'社長，而家查唔到資料，我唔會作俾你。你可以再試，或者將詳情貼俾我加入。',aiSources:'來源',aiHist:'對話記錄',aiHistSearch:'搜尋對話',aiHistEmpty:'未有對話記錄',aiUpd:'修改',aiDel:'刪除',aiTargetGone:'目標已經唔存在',aiImgBad:'張相唔得：只可以附圖片，同埋唔好太大。',aiImgFail:'而家睇唔到張相，再試一次或者打字俾我。',aiAttach:'附相',aiMic:'語音輸入',resetAll:'重設整個 App 資料',resetDesc:'刪除你帳號喺呢個 App 入面嘅全部資料，本機快取都會清。帳號（登入）會保留。',resetList:'會刪除：任務、習慣同打卡記錄、行程、日記、清單、計劃、AI 記憶、社群帖文、AI 對話記錄，同埋本機快取（離線隊列、版面設定等）。共享日曆方面：你會退出成員資格，你自己嘅共享行程會刪除，其他成員嘅資料唔受影響。',resetWarn:'一經刪除，無法復原。',resetType:'輸入「刪除」兩個字確認：',resetWord:'刪除',resetGo:'永久刪除',resetBackup:'先匯出備份（JSON）',resetFail:'以下部分刪除失敗（其餘已刪）：'});
+Object.assign(T.ja,{aiChat:'AIアシスタント',community:'コミュニティ',commPh:'近況をシェア…',commPublish:'投稿',commEmpty:'このサークルにはまだ投稿がありません。最初の投稿をどうぞ。',commNoCircle:'まだ共有サークルに参加していません。「設定」で共有カレンダーを作成するか招待コードで参加すると、コミュニティが使えます。投稿はサークルのメンバーにだけ表示され、公開されません。',commSql:'コミュニティには Supabase で sql-v64.sql の実行が必要です（AI の上限と同じファイル）。未実行の間はこの案内だけが表示され、他の機能には影響しません。',commNoCircleShort:'共有サークルがありません：設定で共有カレンダーを作成／参加してください',commSqlShort:'コミュニティには sql-v64.sql が必要です',shareToComm:'コミュニティにシェア',commCircle:'どのサークルにシェアしますか？',commShared:'コミュニティにシェアしました ✓',commDoneTask:'タスクを完了',commListOf:'リスト',commItems:'件',aiPh:'今日のタスク',aiLeft:'今日はあと {n} 回',aiQuotaOut:'今日の AI 枠は使い切りました。明日またどうぞ。',aiNeedNet:'AI にはネット接続が必要です。今はオフラインです——他の機能はそのまま使えます。',aiSetup:'AI アシスタントはまだ設定されていません。管理者は SETUP-AI.md の3ステップ（Supabase で sql-v64.sql を実行、無料キーを1つ貼る、ai-chat function をデプロイ）を行ってください。他の機能には影響しません。',aiErr:'AI に接続できませんでした。もう一度お試しください。',aiThinking:'考え中…',aiWillDo:'実行内容：',aiConfirmDo:'追加する',aiSkip:'やめる',aiDoneOk:'追加しました ✓',aiResFail:'できませんでした',aiClearQ:'会話履歴をすべて消しますか？',aiNew:'新しいチャット',aiResend:'再送信',aiEditNote:'前に確認した項目は自動では削除されません',aiWelcome:'こんにちは、My Daily の AI アシスタントです。\n一言入力すれば、対応するページに入力します（例：「明日9時に会議」「今日は水を5杯飲んだ」「卵と牛乳を買う、明日」）。入力前に確認カードを表示します。',aiNotFound:'見つかりません',aiAmb:'同名が複数あります。どれか教えてください',aiNoList:'備忘リストがありません。先にリストページで作成してください',aiNoAmt:'数量が足りません',aiDupSkip:'すでに同じ項目があるため、追加しません',aiMemory:'AI メモリ',aiMemEmpty:'まだ何も覚えていません。AI チャットで「覚えて：……」と言うと、確認のうえ記録し、以後の会話で使います。',aiMemSql:'AI メモリには sql-v68.sql の実行が必要です。未実行の間は無効で、他の機能に影響しません。',aiMemOff:'AI メモリは未有効です（sql-v68.sql が必要です）',aiSearchFail:'今は情報を調べられません。適当なことは言いません。もう一度試すか、詳細を貼ってください。',aiSources:'出典',aiHist:'チャット履歴',aiHistSearch:'チャットを検索',aiHistEmpty:'チャット履歴はまだありません',aiUpd:'変更',aiDel:'削除',aiTargetGone:'対象はすでに存在しません',aiImgBad:'画像を添付できません：画像ファイルのみ、大きすぎないものにしてください。',aiImgFail:'今は画像を読めません。もう一度試すか、文字で入力してください。',aiAttach:'画像を添付',aiMic:'音声入力',resetAll:'アプリのデータをすべてリセット',resetDesc:'このアプリ内にあるあなたのアカウントのデータをすべて削除し、端末のキャッシュも消します。アカウント（ログイン）は残ります。',resetList:'削除対象：タスク、習慣と記録、予定、日記、リスト、計画、AI メモリ、コミュニティ投稿、AI チャット履歴、端末のキャッシュ（オフラインキュー、表示設定など）。共有カレンダー：メンバーから退出し、あなた自身の共有予定は削除されます。他のメンバーのデータには影響しません。',resetWarn:'削除すると元に戻せません。',resetType:'確認のため「削除」と入力してください：',resetWord:'削除',resetGo:'完全に削除',resetBackup:'先にバックアップを書き出す（JSON）',resetFail:'次の一部は削除に失敗しました（他は削除済み）：'});
+Object.assign(T.en,{aiChat:'AI Assistant',community:'Community',commPh:'Share something…',commPublish:'Post',commEmpty:'No posts in this circle yet — be the first.',commNoCircle:'You are not in any shared circle yet. Create a shared calendar in Settings or join with an invite code and the community opens up. Posts are visible only to your circle members — never public.',commSql:'The community needs sql-v64.sql to be run in Supabase first (the same file as the AI quota). Until then this page shows this note only; everything else works as before.',commNoCircleShort:'No shared circle yet — create or join one in Settings',commSqlShort:'Community needs sql-v64.sql first',shareToComm:'Share to community',commCircle:'Share to which circle?',commShared:'Shared to community ✓',commDoneTask:'Finished a task',commListOf:'List',commItems:'items',aiPh:"Today's tasks",aiLeft:'{n} left today',aiQuotaOut:'Today’s AI quota is used up. Try again tomorrow.',aiNeedNet:'The AI needs a network connection — you are offline right now. Everything else keeps working as usual.',aiSetup:'The AI assistant is not set up yet. An admin needs the three steps in SETUP-AI.md: run sql-v64.sql in Supabase, add at least one free AI key, and deploy the ai-chat function. Everything else works as before.',aiErr:'Could not reach the AI just now, sorry — please try again.',aiThinking:'Thinking…',aiWillDo:'Will do:',aiConfirmDo:'Add them',aiSkip:'Skip',aiDoneOk:'Added ✓',aiResFail:'Could not do',aiClearQ:'Clear the whole conversation?',aiNew:'New chat',aiResend:'Resend',aiEditNote:'Items you already confirmed will not be removed automatically',aiWelcome:'Hi, I’m your My Daily AI assistant.\nSay one sentence and I’ll file it into the right page — e.g. “Meeting tomorrow at 9”, “Drank 5 cups of water today”, “Buy eggs and milk, tomorrow”. I always show a confirmation card first.',aiNotFound:'Not found',aiAmb:'More than one match — please say which one in chat',aiNoList:'No memo list yet — create one on the Lists page first',aiNoAmt:'Missing amount',aiDupSkip:'Already exists — will not be added again',aiMemory:'AI Memory',aiMemEmpty:'Nothing remembered yet. Say “Remember: …” in the AI chat and, once you confirm, it is kept and used in future chats.',aiMemSql:'AI Memory needs sql-v68.sql to be run first. Until then it stays off; everything else works as before.',aiMemOff:'AI Memory is not enabled yet (needs sql-v68.sql)',aiSearchFail:'I can’t look that up right now, and I won’t make it up. Try again, or paste the details and I’ll file them.',aiSources:'Sources',aiHist:'Chat history',aiHistSearch:'Search chats',aiHistEmpty:'No conversations yet',aiUpd:'Change',aiDel:'Delete',aiTargetGone:'That item no longer exists',aiImgBad:'That image can’t be attached: images only, and not too large.',aiImgFail:'I can’t read the image right now — try again, or type it instead.',aiAttach:'Attach a photo',aiMic:'Voice input',resetAll:'Reset all app data',resetDesc:'Deletes all of your account’s data in this app, plus the local cache. Your account (sign-in) is kept.',resetList:'Will delete: tasks, habits and check-in logs, events, diary, lists, plans, AI memory, community posts, AI chat history, and the local cache (offline queue, layout settings, etc.). Shared calendars: you leave the membership and your own shared events are deleted; other members’ data is untouched.',resetWarn:'Once deleted, this cannot be undone.',resetType:'Type “DELETE” to confirm:',resetWord:'DELETE',resetGo:'Delete permanently',resetBackup:'Export a backup first (JSON)',resetFail:'These parts failed to delete (the rest is deleted): '});
 
 Object.assign(T.zh,{allDay:'全日',r_120:'2 小時前'});Object.assign(T.ja,{allDay:'終日',r_120:'2時間前'});Object.assign(T.en,{allDay:'All day',r_120:'2 hours before'});
 Object.assign(T.zh,{rpt:'重複',rp_none:'不重複',rp_d:'每日',rp_w:'每週',rp_m:'每月',rp_y:'每年'});Object.assign(T.ja,{rpt:'繰り返し',rp_none:'なし',rp_d:'毎日',rp_w:'毎週',rp_m:'毎月',rp_y:'毎年'});Object.assign(T.en,{rpt:'Repeat',rp_none:'None',rp_d:'Daily',rp_w:'Weekly',rp_m:'Monthly',rp_y:'Yearly'});
@@ -1514,6 +1557,7 @@ function bind(){
     }
     saveTabHidden();render();
   }});
+  bindVisDrag();
 }
 let rendered=false,_lastVK='';
 /* v47 (item 3): in-app navigation history for the swipe-BACK gesture.
@@ -1775,8 +1819,17 @@ const saveVis=()=>{localStorage.mdvis=JSON.stringify({p:visPriv,s:visShared,co:v
    must stay visible. Persisted in localStorage.mdtabs, alongside
    the other local display prefs (mdvis / mdcalview). ===== */
 const TABKEYS=['habit','todo','cal','diary','lists','comm','plan'];
+const TABNAMES={habit:'habits',todo:'todoT',cal:'calendar',diary:'diary',lists:'listsPage',comm:'community',plan:'plans'};
 let tabHidden=new Set();try{tabHidden=new Set(JSON.parse(localStorage.mdtabs||'[]').filter(k=>TABKEYS.includes(k)))}catch(e){}
 const saveTabHidden=()=>{try{localStorage.mdtabs=JSON.stringify([...tabHidden])}catch(_){}};
+/* v68 item 11: the seven middle pages also have a user ORDER
+   (Settings → 頁面顯示， long-press drag), stored next to the
+   visibility set in localStorage.mdtaborder. The AI page stays
+   pinned first and Settings last; hidden pages keep their place
+   in the order and simply do not render in the bar. */
+let tabOrder=[];try{tabOrder=JSON.parse(localStorage.mdtaborder||'[]').filter(k=>TABKEYS.includes(k))}catch(e){}
+TABKEYS.forEach(k=>{if(!tabOrder.includes(k))tabOrder.push(k)});
+const saveTabOrder=()=>{try{localStorage.mdtaborder=JSON.stringify(tabOrder)}catch(_){}};
 const tabVisible=k=>k==='set'||!tabHidden.has(k);
 let calView='list';try{const _cv=localStorage.mdcalview;if(['list','year','month','week','day'].includes(_cv))calView=_cv}catch(e){}
 const myCal=id=>shareCals.find(c=>c.id===id),calName=id=>(myCal(id)||{}).name||'';
@@ -1979,6 +2032,10 @@ async function loadDataImpl(){
   // back to the derived default form; nothing else changes) =====
   try{const _pt3=await sb.from('diary_entries').select('title').limit(1);diaryTitleV55=!_pt3.error}catch(_){diaryTitleV55=false}
   try{const _pr3=await sb.from('habits').select('report_form').limit(1);habRepV55=!_pr3.error}catch(_){habRepV55=false}
+  // ===== v68: AI long-term memory (graceful if sql-v68.sql not run yet: no
+  // ai_memory table -> aiMemV68 stays false, the list stays empty, remember
+  // actions fail softly on their card line, and the AI works as before) =====
+  try{const am=await sb.from('ai_memory').select('*').order('created_at',{ascending:false});aiMemV68=!am.error;aiMems=am.error?[]:am.data}catch(_){aiMemV68=false;aiMems=[]}
   await loadShare();
   await loadShareSocial(); // v56 item 24: activity feed + read state (silent no-op until sql-v56.sql is run)
   await loadInvite(); // v56 item 26: personal invite code state (same sql-v56 gate)
@@ -2131,7 +2188,7 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
   /* v56 item 13: each row's page name carries that page's OWN
      bottom-bar icon (same ICON path the tab bar draws), and the two
      description lines under the title are deleted. */
-  const visCard=`<div class="card"><b>${t('pageVis')}</b>${[['habit','habits'],['todo','todoT'],['cal','calendar'],['diary','diary'],['lists','listsPage'],['comm','community'],['plan','plans']].map(([k,n])=>`<div class="tabvisrow"><span class="tvn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${t(n)}</span><input type="checkbox" class="sw" data-tabvis="${k}"${tabVisible(k)?' checked':''} aria-label="${t(n)}"></div>`).join('')}</div>`;
+  const visCard=`<div class="card"><b>${t('pageVis')}</b><div id="visrows">${tabOrder.map(k=>`<div class="tabvisrow" data-visrow="${k}"><span class="tvn"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${t(TABNAMES[k])}</span><input type="checkbox" class="sw" data-tabvis="${k}"${tabVisible(k)?' checked':''} aria-label="${t(TABNAMES[k])}"></div>`).join('')}</div></div>`;
   /* v56 item 26: the personal invite-code card. Before sql-v56.sql
      is run it is a one-line hint and nothing else changes. */
   const ownedCals=shareCals.filter(c=>c.role==='owner');
@@ -2142,9 +2199,21 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
       :`<p class="meta">${t('invNone')}</p>${invSel}<div class="row"><button class="pri" data-a="invgen">${t('invGen')}</button></div>`)
     +(inviteV56?`<label for="inv-join">${t('joinCal')}</label><div class="tbar"><input id="inv-join" type="text" maxlength="12" placeholder="CODE" style="text-transform:uppercase"><button class="pri" data-a="invjoin">${t('joinBtn')}</button></div>`:'')
     +`</div>`;
+  /* v68: the AI memory card — everything the assistant was told to
+     remember, one row each, deletable. Before sql-v68.sql runs it
+     is a one-line hint and nothing else changes (same degradation
+     pattern as the invite card above). */
+  const memCard=`<div class="card"><b>${t('aiMemory')}</b>`
+    +(!aiMemV68?`<p class="meta">${t('aiMemSql')}</p>`
+      :aiMems.length?aiMems.map(m=>`<div class="tabvisrow"><span class="tvn" style="white-space:normal">${esc(m.content)}</span><button class="sec ic" data-a="aimemdel" data-id="${m.id}" aria-label="${t('del')}">${lic('trash',14)}</button></div>`).join('')
+      :`<p class="meta">${t('aiMemEmpty')}</p>`)
+    +`</div>`;
+  const dangerCard=`<div class="card dangerzone"><b class="dzt">${lic('alert',15)} ${t('resetAll')}</b><p class="meta">${t('resetDesc')}</p><button class="dangerbtn" data-a="resetall">${t('resetAll')}</button></div>`;
   return `<div class="card">${langSelect()}<label for="cl">${t('color')}</label><input id="cl" type="color" value="${color}"><div class="msg" id="m" role="status"></div></div>`
   +visCard
+  +memCard
   +invCard
+  +dangerCard
   +`<p class="meta">${esc(session.user.email)}</p><div class="row setrow">${nBtn}<button class="sec" data-a="lo">${lic('logout',15)} ${t('out')}</button></div>`};
 const LOC={zh:'zh-TW',ja:'ja-JP',en:'en-US'},WK={zh:'一二三四五六日',ja:'月火水木金土日',en:'MTWTFSS'};
 const ICON={habit:'<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',todo:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.5l3 3 5-6"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',idea:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',study:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9.5 4a2.5 2.5 0 0 1 5 0M9 11h6M9 15h4"/>',lists:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',comm:'<circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.6a3.5 3.5 0 0 1 0 6.3M18.6 15.4c1.1.8 1.8 2.1 2.1 4.6"/>',fin:'<path d="M12 3v9h9"/><path d="M20.5 15.5A9 9 0 1 1 12 3a9 9 0 0 1 8.5 12.5z"/><path d="M15.5 3.6A8 8 0 0 1 20.4 9H15.5z"/>',diary:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17"/><path d="M12.5 8.5h4M12.5 12h4"/>',ai:'<path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'};
@@ -2159,7 +2228,7 @@ const LIC={eye:'<path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.
 edit:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
 x:'<path d="M5 5l14 14"/><path d="M19 5L5 19"/>',
 check:'<path d="M4.5 12.5l5 5L19.5 7"/>',
-plus:'<path d="M12 5v14M5 12h14"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',img:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 5 4.5"/>',
 minus:'<path d="M5 12h14"/>',
 up:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
 dn:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',
@@ -2182,7 +2251,7 @@ const lic=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="n
 // in-memory state, a future restore) is coerced to a visible page instead of
 // rendering the hidden page or a blank screen.
 const HIDDEN_TABS=['fin','study'];
-const tabbar=()=>`<nav class="tabs">${[['ai','aiChat'],['habit','habits'],['todo','todoT'],['cal','calendar'],['diary','diary'],['lists','listsPage'],['comm','community'],['plan','plans'],['set','settings']].filter(([k])=>tabVisible(k)).map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-label="${t(n)}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></button>`).join('')}</nav>`;
+const tabbar=()=>`<nav class="tabs">${[['ai','aiChat'],...tabOrder.map(k=>[k,TABNAMES[k]]),['set','settings']].filter(([k])=>tabVisible(k)).map(([k,n])=>`<button data-a="tab" data-v="${k}" class="${tab===k?'on':''}" aria-label="${t(n)}"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg></button>`).join('')}</nav>`;
 const REM=[['','r_none'],['0','r_0'],['10','r_10'],['30','r_30'],['60','r_60'],['120','r_120'],['1440','r_1440']];
 const RPT=[['none','rp_none'],['daily','rp_d'],['weekly','rp_w'],['monthly','rp_m'],['yearly','rp_y']];
 const anyCat=id=>cats.find(c=>c.id===id)||ecats.find(c=>c.id===id)||hlists.find(c=>c.id===id)||slists.find(c=>c.id===id);
@@ -4846,6 +4915,134 @@ function bindTDrag(){
     });
   });
 }
+/* ===== v68 item 11: Settings 頁面顯示 rows — long-press drag reorder =====
+   Same gesture family as the To Do drag (v67): a still 450ms press
+   on the row's label area arms the drag, vertical movement then
+   reorders with the sibling-shift preview, and the drop persists
+   to localStorage.mdtaborder and re-renders (so the tab bar /
+   desktop rail follow at once). The switch at the right of each
+   row is an interactive element and is excluded at pointerdown —
+   tapping it keeps toggling visibility and can never arm a drag;
+   any real movement before 450ms disarms (the page just scrolls). */
+let _visSt=null;
+function visDragStart(st){
+  document.removeEventListener('pointerup',st.disarm);document.removeEventListener('pointercancel',st.disarm);document.removeEventListener('pointermove',st.mvChk);
+  st.tops=st.rows.map(r=>r.getBoundingClientRect().top);
+  st.heights=st.rows.map(r=>r.getBoundingClientRect().height);
+  st.rows[st.bi].classList.add('visdrag');
+  document.addEventListener('pointermove',visDragMove,{passive:false});
+  document.addEventListener('pointerup',visDragUp);
+  document.addEventListener('pointercancel',visDragUp);
+}
+function visDragMove(e){
+  const st=_visSt;if(!st||!st.armed)return;
+  if(e.cancelable)e.preventDefault();
+  const dy=e.clientY-st.y0,H=st.heights;
+  const cMid=st.tops[st.bi]+dy+H[st.bi]/2;
+  let tg=0;for(let i=0;i<st.rows.length;i++){if(i!==st.bi&&cMid>st.tops[i]+H[i]/2)tg++}
+  st.target=tg;
+  st.rows.forEach((r,i)=>{
+    if(i===st.bi){r.style.transition='none';r.style.transform=`translateY(${dy}px)`;return}
+    let shift=0;
+    if(st.bi<tg&&i>st.bi&&i<=tg)shift=-H[st.bi];
+    if(st.bi>tg&&i<st.bi&&i>=tg)shift=H[st.bi];
+    r.classList.add('visshift');r.style.transform=shift?`translateY(${shift}px)`:'';
+  });
+}
+function visDragUp(){
+  const st=_visSt;if(!st)return;_visSt=null;
+  document.removeEventListener('pointermove',visDragMove);document.removeEventListener('pointerup',visDragUp);document.removeEventListener('pointercancel',visDragUp);
+  if(!st.armed)return;
+  const keys=st.rows.map(r=>r.dataset.visrow);
+  const mv=keys.splice(st.bi,1)[0];keys.splice(st.target,0,mv);
+  tabOrder=keys;saveTabOrder();render();
+}
+function bindVisDrag(){
+  const box=$('visrows');if(!box||box._vd)return;box._vd=1;
+  box.querySelectorAll('[data-visrow]').forEach(row=>{
+    row.addEventListener('pointerdown',e=>{
+      if(e.button!=null&&e.button!==0)return;
+      if(e.target.closest('input,button,a,select,textarea,label'))return;
+      if(_visSt)return;
+      const rows=[...box.querySelectorAll('[data-visrow]')];
+      const st={box,rows,bi:rows.indexOf(row),x0:e.clientX,y0:e.clientY,armed:false,timer:null,target:rows.indexOf(row)};
+      st.disarm=()=>{clearTimeout(st.timer);document.removeEventListener('pointerup',st.disarm);document.removeEventListener('pointercancel',st.disarm);document.removeEventListener('pointermove',st.mvChk);if(_visSt===st)_visSt=null};
+      st.mvChk=ev=>{if(Math.abs(ev.clientX-st.x0)+Math.abs(ev.clientY-st.y0)>8)st.disarm()};
+      _visSt=st;
+      document.addEventListener('pointerup',st.disarm);document.addEventListener('pointercancel',st.disarm);document.addEventListener('pointermove',st.mvChk);
+      st.timer=setTimeout(()=>{if(_visSt!==st)return;st.armed=true;visDragStart(st)},450);
+    });
+  });
+}
+/* ===== v68 item 12: reset ALL app data (Settings danger zone) =====
+   Scope: every row of the user's own data in every app table,
+   plus the local cache. The ACCOUNT (login) is kept — this is a
+   data wipe, not an account deletion. Shared calendars: her
+   calendar_members rows are deleted (she leaves every circle) and
+   her own events — including ones on shared calendars — are
+   deleted with the events table; other members' data is not hers
+   to delete and RLS would refuse it anyway.
+   Safety: a dialog lists exactly what goes, offers a JSON backup
+   export first, and the delete button stays disabled until the
+   user types the confirm word. Execution order matters: the
+   offline write queue (mdoq) is cleared FIRST, so a queued write
+   cannot resurrect data after the wipe; then tables are deleted
+   one by one under her own session (RLS scopes each delete);
+   any table that fails is named in an error — never a fake
+   success. On full success the app reloads into a fresh state. */
+const RESET_TABLES=['ai_memory','community_reactions','community_comments','community_posts','event_activity','event_reactions','event_comments','plan_finance','ideas','idea_maps','day_list_items','list_items','habit_logs','diary_entries','events','tasks','habits','day_lists','plans','categories','study_quiz_results','study_sessions','study_words','study_languages'];
+const RESET_TABLES_UID=['calendar_members','event_activity_reads','user_invite_codes','user_settings'];
+const RESET_LOCAL_KEYS=['mdai','mdai2','mdcache','mdoq','mdsplit','mdtabs','mdtaborder','mdtsort','mdvis','mdcalview','mdcomm','mdPlanTypes','mdShopOpen','mmpos','color','dname','gk','lang','mdlang','curlang','clvl','wf','firedRem','ftCustom','ftCustomSec','ftPresets','ftSound','ftUnit','itAuto'];
+function exportBackupJSON(){
+  try{
+    const data={exported:new Date().toISOString(),tasks,habits,habit_logs:hlogs,events,diary,day_lists:dlists,day_list_items:ditems,memo_lists:slists,list_items:litems,plans,ai_memory:aiMems,ai_chats:aiSessions};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-daily-backup.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(_){}},4000);
+  }catch(_){}
+}
+async function doResetAll(){
+  const fails=[];
+  /* 1) offline queue first — in memory AND on disk */
+  try{offQ.length=0;localStorage.removeItem('mdoq')}catch(_){}
+  /* 2) table by table, under the user's own session. A table
+     that does not exist yet (its SQL was never run — e.g. the
+     sql-v56 social tables) holds nothing, so "relation does not
+     exist" counts as done, not as a failure. */
+  const uid=session&&session.user?session.user.id:null;
+  const gone=e=>!!e&&/does not exist|42P01|PGRST205/i.test(String(e.message||'')+' '+(e.code||''));
+  for(const tbl of RESET_TABLES){
+    try{const{error}=await sb.from(tbl).delete().neq('id','00000000-0000-0000-0000-000000000000');if(error&&!gone(error))fails.push(tbl)}catch(e){fails.push(tbl)}
+  }
+  for(const tbl of RESET_TABLES_UID){
+    try{const{error}=await sb.from(tbl).delete().eq('user_id',uid);if(error&&!gone(error))fails.push(tbl)}catch(e){fails.push(tbl)}
+  }
+  if(fails.length)return fails;
+  /* 3) local app state — mdsess (the session snapshot) is KEPT:
+     the account stays signed in. */
+  for(const k of RESET_LOCAL_KEYS){try{localStorage.removeItem(k)}catch(_){}}
+  return fails;
+}
+function openResetDlg(){
+  const dlg=$('dlg');if(!dlg)return;
+  dlg.innerHTML=`<div class="dzwrap"><b class="dzt">${lic('alert',15)} ${t('resetAll')}</b>`
+  +`<p class="dzp">${t('resetDesc')}</p><p class="dzp">${t('resetList')}</p><p class="dzp"><b>${t('resetWarn')}</b></p>`
+  +`<button class="sec" id="rs-backup">${t('resetBackup')}</button>`
+  +`<label class="dzl" for="rs-word">${t('resetType')}</label><input id="rs-word" type="text" autocomplete="off" placeholder="${esc(t('resetWord'))}">`
+  +`<div id="rs-err" class="dzerr" role="alert"></div>`
+  +`<div class="acts"><button class="sec" id="rs-x">${t('cancel')}</button><button class="dangerbtn" id="rs-go" disabled>${t('resetGo')}</button></div></div>`;
+  if(!dlg.open)dlg.showModal();
+  const inp=$('rs-word'),go=$('rs-go');
+  inp.oninput=()=>{go.disabled=inp.value.trim()!==t('resetWord')};
+  $('rs-x').onclick=()=>dlg.close();
+  $('rs-backup').onclick=()=>exportBackupJSON();
+  go.onclick=async()=>{
+    go.disabled=true;inp.disabled=true;$('rs-err').textContent='';
+    const fails=await doResetAll();
+    if(fails.length){$('rs-err').textContent=t('resetFail')+fails.join(', ');go.disabled=false;inp.disabled=false}
+    else{try{location.reload()}catch(_){}}
+  };
+}
 function say(m){toastMsg=m;render();setTimeout(()=>{if(toastMsg===m){toastMsg='';render()}},2400)}
 function openMap(){const dlg=$('dlg');dlg.innerHTML=`<label for="mp-n">${t('planName')}</label><input id="mp-n" type="text" maxlength="30" placeholder="${t('planName')}"><div class="acts"><button class="sec" id="mp-x">${t('cancel')}</button><button class="pri" id="mp-s">${t('save')}</button></div>`;if(!dlg.open)dlg.showModal();$('mp-x').onclick=()=>dlg.close();$('mp-s').onclick=async()=>{const nm=$('mp-n').value.trim();if(!nm)return;const{data,error}=await sb.from('idea_maps').insert({name:nm}).select().single();if(error)return alert(error.message);maps.push(data);curMap=data.id;dlg.close();render()}}
 async function planToTodo(){const rows=mapIdeas().filter(i=>(i.title||'').trim());if(!rows.length)return;if(!confirm(t('planTodoQ')))return;const vs=rows.map(i=>({title:i.title,note:i.body||null}));const{data,error}=await sb.from('tasks').insert(vs).select();if(error)return alert(error.message);tasks.push(...data);say(t('addedTodo')+' ×'+data.length)}
@@ -5470,10 +5667,24 @@ $('app').addEventListener('click',async e=>{
   else if(a==='aiconfirm'){aiConfirm(+id)}
   else if(a==='aidismiss'){const m=aiMsgs[+id];if(m&&m.astate==='pending'){m.astate='dismissed';aiSave();render()}}
   else if(a==='aiclear'){if(confirm(t('aiClearQ'))){aiMsgs=[];aiSave();render()}}
+  else if(a==='aimemdel'){const{error}=await sb.from('ai_memory').delete().eq('id',id);if(error)alert(error.message);else{aiMems=aiMems.filter(m=>m.id!==id);render()}}
   /* v67: ＋ new conversation (no confirm — local display only,
      exactly like Gemini), per-message delete (the user message and
      the AI reply it produced), and edit-last-message + resend. */
-  else if(a==='ainew'){aiMsgs=[];aiEditIdx=null;aiSave();render()}
+  else if(a==='ainew'){aiNewChat()}
+  /* v68 item 13: history panel — open/close, new chat from the
+     panel, reopen a session, delete one session (others kept). */
+  else if(a==='aihist'){aiPanel=true;render()}
+  else if(a==='aihistx'){aiPanel=false;render()}
+  else if(a==='aihistnew'){aiPanel=false;aiNewChat()}
+  else if(a==='aiopen'){const s=aiSessions.find(x=>x.id===id);if(s&&!aiBusy){aiCurId=s.id;aiMsgs=s.msgs;aiPending=null;aiEditIdx=null;aiPanel=false;aiSave();render()}}
+  else if(a==='aihistdel'){const i=aiSessions.findIndex(x=>x.id===id);if(i>=0&&!aiBusy){const wasCur=aiSessions[i].id===aiCurId;aiSessions.splice(i,1);if(!aiSessions.length)aiSessNew();if(wasCur){aiCurId=aiSessions[0].id;aiMsgs=aiCurSess().msgs;aiPending=null;aiEditIdx=null}aiSave();render()}}
+  /* v68 item 14c/14d: attach a photo (Gemini vision) / voice input */
+  else if(a==='aiattach'){const f=$('ai-file');if(f)f.click()}
+  else if(a==='aiimgx'){aiImg=null;render()}
+  else if(a==='aimic'){aiMicToggle()}
+  /* v68 item 12: reset all app data (danger zone in Settings) */
+  else if(a==='resetall'){openResetDlg()}
   else if(a==='aidel'){const _i=+id;if(!aiBusy&&aiMsgs[_i]&&aiMsgs[_i].r==='u'){aiMsgs.splice(_i,1);if(aiMsgs[_i]&&aiMsgs[_i].r==='a')aiMsgs.splice(_i,1);if(aiEditIdx!=null&&aiEditIdx>=_i)aiEditIdx=null;aiSave();render()}}
   else if(a==='aiedit'){if(!aiBusy){aiEditIdx=+id;render()}}
   else if(a==='aieditx'){aiEditIdx=null;render()}
@@ -6149,11 +6360,35 @@ function openCommShare(draft){
    are NEVER executed on arrival: they render as a confirmation card
    first, and only run — through the very same sb.from(...) writes the
    manual UI uses (offline queue included) — after the user taps
-   confirm. Conversation history lives only in localStorage (mdai). */
-let aiMsgs=[];try{aiMsgs=JSON.parse(localStorage.mdai||'[]');if(!Array.isArray(aiMsgs))aiMsgs=[]}catch(e){aiMsgs=[]}
+   confirm. Conversation history lives only on this device.
+   v68 item 13: the history is a LIST of chat sessions
+   (localStorage mdai2 {sessions, cur}) shown in a slide-in panel;
+   「＋新對話」 archives the current thread instead of wiping it.
+   The pre-v68 single thread (mdai) is migrated into the list as
+   its first session on first load — nothing is lost. */
+let aiSessions=[],aiCurId=null;
+const aiCurSess=()=>aiSessions.find(s=>s.id===aiCurId)||null;
+const aiSessTitle=s=>{const u=(s.msgs||[]).find(m=>m.r==='u');const tx=u?String(u.text||'').replace(/\s+/g,' ').trim():'';return tx?tx.slice(0,40):t('aiNewChat')};
+function aiSessNew(){const s={id:'s'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),created:Date.now(),msgs:[]};aiSessions.unshift(s);aiCurId=s.id;return s}
+let aiMsgs=[];
+(function(){
+  try{const d=JSON.parse(localStorage.mdai2||'null');if(d&&Array.isArray(d.sessions)){aiSessions=d.sessions.filter(s=>s&&s.id&&Array.isArray(s.msgs));aiCurId=d.cur||null}}catch(e){}
+  if(!aiSessions.length){
+    let old=[];try{old=JSON.parse(localStorage.mdai||'[]')}catch(e){}
+    const s=aiSessNew();
+    if(Array.isArray(old)&&old.length)s.msgs=old.filter(m=>m&&(m.r==='u'||m.r==='a')).slice(-100);
+    try{localStorage.removeItem('mdai')}catch(e){}
+  }
+  if(!aiCurSess())aiCurId=aiSessions[0].id;
+  aiMsgs=aiCurSess().msgs;
+})();
 let aiLeft=null,aiBusy=false,aiDraft='',aiFocus=false,aiPeeked=false;
-const aiSave=()=>{try{localStorage.mdai=JSON.stringify(aiMsgs.slice(-100))}catch(e){}};
+let aiPanel=false,aiHistQ='',aiImg=null,aiRec=null;
+const aiSave=()=>{const s=aiCurSess();if(s){aiMsgs=aiMsgs.slice(-100);s.msgs=aiMsgs.map(m=>{if(!m.img)return m;const q={...m};delete q.img;return q})}try{localStorage.mdai2=JSON.stringify({sessions:aiSessions,cur:aiCurId})}catch(e){}};
+function aiNewChat(){if(aiBusy)return;aiPending=null;aiEditIdx=null;const cur=aiCurSess();if(!cur||cur.msgs.length)aiSessNew();aiMsgs=aiCurSess().msgs;aiSave();render()}
 let aiEditIdx=null; /* v67: index of the user message being edited, or null */
+let aiMems=[],aiMemV68=false; /* v68: AI long-term memory (sql-v68.sql). Until that SQL runs the probe fails, the list stays empty and remember actions fail softly on their card line — the AI works exactly as before. */
+const AI_UNLIMITED=999999; /* v68: ai_consume/ai_peek sentinel for "no daily cap" (sql-v68.sql); the quota line hides rather than showing a fake number */
 const AI_DATE_RE=/^\d{4}-\d{2}-\d{2}$/,AI_TIME_RE=/^\d{2}:\d{2}$/;
 function aiSanitize(a){
   if(!a||typeof a!=='object')return null;
@@ -6170,8 +6405,36 @@ function aiSanitize(a){
     case 'add_memo':if(!title)return null;return{type:a.type,title,list:str(a.list,100)||null,note:str(a.note)||null};
     case 'add_preorder':{if(!title)return null;let w='next';if(a.when==='today')w='today';else if(typeof a.when==='string'&&AI_DATE_RE.test(a.when))w=a.when;return{type:a.type,title,when:w,list:str(a.list,100)||null,note:str(a.note)||null}}
     case 'complete_task':if(!title)return null;return{type:a.type,title};
+    case 'remember':{const c=str(a.content,300);if(!c)return null;return{type:a.type,content:c}}
+    /* v68 item 14a: change / delete EXISTING items. The target is
+       named by id (from the context lists) and/or title; the
+       client resolves it again at confirm time and refuses when
+       it is gone or ambiguous — never a guess. */
+    case 'update_task':{if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title,new_title:str(a.new_title,200)||null,date:date(a.new_date||a.date),time:time(a.time),note:typeof a.note==='string'?str(a.note):null}}
+    case 'delete_task':if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title};
+    case 'update_event':{if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title,date:date(a.date),new_date:date(a.new_date),start_time:time(a.start_time),end_time:time(a.end_time),location:typeof a.location==='string'?str(a.location,120):null,note:typeof a.note==='string'?str(a.note):null}}
+    case 'delete_event':if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title,date:date(a.date)};
+    case 'update_plan':{if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title,new_title:str(a.new_title,200)||null,start_date:date(a.new_start_date||a.start_date),end_date:date(a.new_end_date||a.end_date),location:typeof a.location==='string'?str(a.location,120):null}}
+    case 'delete_plan':if(!title&&!str(a.id,60))return null;return{type:a.type,id:str(a.id,60)||null,title};
     default:return null;
   }
+}
+/* v68 item 14a: resolve an update/delete target against CURRENT
+   data — by id first, else by title similarity (events can be
+   narrowed by date). Returns {obj,kind}, {amb:true} when several
+   items match, or null when nothing does. Used by the card (to
+   show before → after) and again by aiExec at write time. */
+function aiResolve(a){
+  const kind=a.type.endsWith('_task')?'task':a.type.endsWith('_event')?'event':'plan';
+  const pool=kind==='task'?tasks:kind==='event'?events:plans;
+  if(a.id){const o=pool.find(x=>x.id===a.id);if(o)return{obj:o,kind}}
+  if(a.title){
+    let ms=pool.filter(x=>aiTitleSim(x.title,a.title));
+    if(kind==='event'&&a.date)ms=ms.filter(x=>toL(x.start_at).slice(0,10)===a.date);
+    if(ms.length===1)return{obj:ms[0],kind};
+    if(ms.length>1)return{amb:true,kind};
+  }
+  return null;
 }
 function aiActionDesc(a){
   const h=habits.find(x=>!x.archived&&(x.name===a.habit||x.name.includes(a.habit||'')||(a.habit||'').includes(x.name)));
@@ -6183,6 +6446,13 @@ function aiActionDesc(a){
     case 'add_memo':return `${t('master')}｜${a.title}${a.list?' · '+a.list:''}`;
     case 'add_preorder':{const w=a.when==='today'?t('dToday'):a.when==='next'?t('nextTime'):a.when;return `${t('tabPlan')}（${w}）｜${a.title}${a.list?' · '+a.list:''}`}
     case 'complete_task':return `${t('done')}｜${a.title}`;
+    case 'remember':return `${t('aiMemory')}｜${a.content}`;
+    case 'delete_task':return `${t('aiDel')}｜${t('todoT')}「${a.title}」`;
+    case 'delete_event':{const r=aiResolve(a),o=r&&r.obj;return `${t('aiDel')}｜${t('events')}「${a.title||(o&&o.title)||''}」${o?' · '+toL(o.start_at).slice(0,10)+(o.all_day?'':' '+toL(o.start_at).slice(11,16)):''}`}
+    case 'delete_plan':return `${t('aiDel')}｜${t('plans')}「${a.title}」`;
+    case 'update_task':{const r=aiResolve(a),o=r&&r.obj,ch=[];if(a.new_title)ch.push(`「${o?o.title:a.title}」→「${a.new_title}」`);if(a.date)ch.push(`${o&&o.due_at?toL(o.due_at).slice(0,10):'…'} → ${a.date}`);if(a.time)ch.push(a.time);if(a.note!=null)ch.push(a.note);return `${t('aiUpd')}｜${t('todoT')} ${ch.join(' · ')||('「'+(a.title||'')+'」')}`}
+    case 'update_event':{const r=aiResolve(a),o=r&&r.obj,ch=[];if(a.new_date&&o)ch.push(`${toL(o.start_at).slice(0,10)} → ${a.new_date}`);if(a.start_time)ch.push(`${o&&!o.all_day?toL(o.start_at).slice(11,16):'…'} → ${a.start_time}`);if(a.end_time)ch.push('~ '+a.end_time);if(a.location!=null&&a.location)ch.push(a.location);if(a.note!=null&&a.note)ch.push(a.note);return `${t('aiUpd')}｜${t('events')}「${a.title||(o&&o.title)||''}」${ch.length?' '+ch.join(' · '):''}`}
+    case 'update_plan':{const ch=[];if(a.new_title)ch.push(`→「${a.new_title}」`);if(a.start_date)ch.push(a.start_date+(a.end_date?' – '+a.end_date:''));if(a.location!=null&&a.location)ch.push(a.location);return `${t('aiUpd')}｜${t('plans')}「${a.title}」${ch.length?' '+ch.join(' · '):''}`}
   }
   return a.type;
 }
@@ -6190,9 +6460,91 @@ function aiContext(){
   const now=new Date(),td=ymd(now),tm=ymd(new Date(now.getTime()+864e5));
   const tsk=ds=>tasks.filter(x=>x.due_at&&toL(x.due_at).slice(0,10)===ds).map(x=>({title:x.title,time:toL(x.due_at).slice(11,16)==='00:00'?null:toL(x.due_at).slice(11,16),done:!!x.done}));
   const evs=ds=>{const d=new Date(ds+'T12:00');return events.filter(e=>occursOn(e,d)).map(e=>({title:e.title,time:e.all_day||e.no_time?null:toL(e.start_at).slice(11,16),all_day:!!e.all_day}))};
+  /* v68: the AI must SEE what already exists, or it cannot avoid
+     filing the same plan/event twice (the NARA incident: one paste
+     produced three plans and a stack of duplicate events). Every
+     request now carries the full plan list and the events in a
+     ±window around today; the function prompt forbids re-adding
+     anything that is already there. */
+  const lo=ymd(new Date(now.getTime()-31*864e5)),hi=ymd(new Date(now.getTime()+370*864e5));
+  const exEv=events.filter(e=>{const s=toL(e.start_at).slice(0,10),en=toL(e.end_at||e.start_at).slice(0,10);return en>=lo&&s<=hi})
+    .slice(0,80).map(e=>{const s=toL(e.start_at),en=toL(e.end_at||e.start_at);return{id:e.id,title:e.title,date:s.slice(0,10),end_date:en.slice(0,10)!==s.slice(0,10)?en.slice(0,10):null,start_time:e.all_day||e.no_time?null:s.slice(11,16),end_time:e.all_day||e.no_time?null:en.slice(11,16),all_day:!!e.all_day,location:e.location||null}});
+  const exPl=plans.slice(0,60).map(p=>({id:p.id,title:p.title,start_date:p.start_at?toL(p.start_at).slice(0,10):null,end_date:p.end_at?toL(p.end_at).slice(0,10):null,location:p.location||null}));
+  /* v68 item 14a/14b: open tasks WITH ids (so update/delete can
+     point at them), this week's events as their own slice, and a
+     small summary block (open counts + habit streaks) so plain
+     questions — "what's on this week", "what's left today" — can
+     be answered from context with zero actions. */
+  const exTk=tasks.filter(x=>!x.done).slice(0,80).map(x=>({id:x.id,title:x.title,due:x.due_at?toL(x.due_at).slice(0,10):null,time:x.due_at&&toL(x.due_at).slice(11,16)!=='00:00'?toL(x.due_at).slice(11,16):null}));
+  const wkEnd=ymd(new Date(now.getTime()+7*864e5));
+  const wkEv=exEv.filter(e=>e.date>=td&&e.date<=wkEnd);
+  const streaks={};
+  for(const h of habits.filter(h=>!h.archived)){
+    let s=0;const cur=new Date(now);
+    if(hAmtOf(h,ymd(cur))<=0)cur.setDate(cur.getDate()-1); /* today not logged yet does not break a streak */
+    for(let i=0;i<60;i++){if(hAmtOf(h,ymd(cur))>0){s++;cur.setDate(cur.getDate()-1)}else break}
+    streaks[h.name]=s;
+  }
+  const summary={open_tasks:tasks.filter(x=>!x.done).length,today_open_tasks:tasks.filter(x=>!x.done&&x.due_at&&toL(x.due_at).slice(0,10)===td).length,today_events:evs(td).length,habit_streaks:streaks};
   return{today:td,tomorrow:tm,tasks_today:tsk(td),tasks_tomorrow:tsk(tm),events_today:evs(td),events_tomorrow:evs(tm),
     habits:habits.filter(h=>!h.archived).map(h=>({name:h.name,goal:h.goal||null,unit:h.unit||null,today_amount:hAmtOf(h,td)})),
-    memo_lists:slists.map(c=>catName(c))};
+    memo_lists:slists.map(c=>catName(c)),existing_plans:exPl,existing_events:exEv,existing_tasks:exTk,week_events:wkEv,summary,memory:aiMemList()};
+}
+/* v68: what the AI is told from long-term memory — newest first,
+   capped at 50 items AND ~4000 characters so a lifetime of
+   memories cannot crowd out the rest of the context. */
+function aiMemList(){
+  const out=[];let n=0;
+  for(const m of aiMems){const c=String((m&&m.content)||'');if(!c)continue;if(out.length>=50||n+c.length>4000)break;out.push(c);n+=c.length}
+  return out;
+}
+/* v68 duplicate guard (client-side insurance, on top of the prompt
+   rule): an add_plan / add_event whose title matches — exactly,
+   by containment, or by a bigram Dice ≥ 0.5 — an existing item (or
+   an earlier action in the same batch) with overlapping dates is
+   flagged `dup` at card time, shown as "already exists", and
+   re-checked at confirm time so it is NEVER written twice. Within
+   one batch, a second item for the same place + dates + start time
+   also counts (one paste about one event must file one plan). */
+function aiNormT(s){return String(s||'').toLowerCase().replace(/[\s　・,、。.!！?？:：;；'"「」『』【】\[\]()（）~〜\-—–/／\\|]/g,'')}
+function aiDice(a,b){if(a===b)return 1;if(a.length<2||b.length<2)return 0;const bg=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const g=s.slice(i,i+2);m.set(g,(m.get(g)||0)+1)}return m};const A=bg(a),B=bg(b);let hit=0;A.forEach((n,g)=>{hit+=Math.min(n,B.get(g)||0)});return 2*hit/(a.length-1+b.length-1)}
+function aiTitleSim(x,y){const a=aiNormT(x),b=aiNormT(y);if(!a||!b)return false;if(a===b)return true;if((a.includes(b)||b.includes(a))&&Math.min(a.length,b.length)>=3)return true;return aiDice(a,b)>=0.5}
+function aiOverlap(a1,a2,b1,b2){if(!a1||!a2||!b1||!b2)return true;return a1<=b2&&b1<=a2}
+function aiCandOf(a){
+  if(a.type==='add_plan')return{kind:'plan',title:a.title,d1:a.start_date||a.end_date||null,d2:a.end_date||a.start_date||null,location:a.location||null,stime:null};
+  if(a.type==='add_event')return{kind:'event',title:a.title,d1:a.date,d2:a.end_date||a.date,location:a.location||null,stime:a.all_day?null:(a.start_time||null)};
+  return null;
+}
+function aiPoolOf(kind){
+  if(kind==='plan')return plans.map(p=>({kind:'plan',title:p.title,d1:p.start_at?toL(p.start_at).slice(0,10):null,d2:p.end_at?toL(p.end_at).slice(0,10):null,location:p.location||null,stime:null}));
+  return events.map(e=>({kind:'event',title:e.title,d1:toL(e.start_at).slice(0,10),d2:toL(e.end_at||e.start_at).slice(0,10),location:e.location||null,stime:e.all_day||e.no_time?null:toL(e.start_at).slice(11,16)}));
+}
+function aiDupOf(a,batch){
+  const c=aiCandOf(a);if(!c)return null;
+  for(const p of aiPoolOf(c.kind)){
+    if(aiOverlap(c.d1,c.d2,p.d1,p.d2)&&aiTitleSim(c.title,p.title))return p.title;
+  }
+  /* same-batch only: same place + overlapping dates (+ same start
+     time for events) = the same event filed twice under two
+     different names — exactly what one paste must never do */
+  for(const p of (batch||[])){
+    if(p.kind!==c.kind)continue;
+    if(!aiOverlap(c.d1,c.d2,p.d1,p.d2))continue;
+    if(aiTitleSim(c.title,p.title))return p.title;
+    if(c.location&&p.location&&aiNormT(c.location)===aiNormT(p.location)&&(c.kind==='plan'||(c.stime&&p.stime&&c.stime===p.stime)))return p.title;
+  }
+  return null;
+}
+function aiMarkDups(acts){
+  const batch=[];
+  for(const a of acts){
+    /* v68: a remember whose content is already in long-term memory
+       is flagged on the card, and aiExec skips it again at write
+       time — the same fact is never stored twice. */
+    if(a.type==='remember'){const ex=aiMems.find(m=>aiTitleSim(m.content,a.content));if(ex)a.dup=ex.content;continue}
+    const c=aiCandOf(a);if(!c)continue;const d=aiDupOf(a,batch);if(d)a.dup=d;else batch.push(c);
+  }
+  return acts;
 }
 async function aiCall(payload){
   const fail=c=>{const e=new Error(c);e.code=c;return e};
@@ -6204,9 +6556,18 @@ async function aiCall(payload){
   let j=null;try{j=await r.json()}catch(_){}
   if(r.status===429||(j&&j.error==='quota'))throw fail('quota');
   if(r.status===503||(j&&j.error==='no_keys'))throw fail('setup');
+  if(j&&j.error==='search_unavailable')throw fail('searchfail');
+  if(j&&j.error==='image_failed')throw fail('imgfail');
   if(r.status===502||(j&&j.error==='providers_down'))throw fail('err');
   if(!r.ok||!j||typeof j!=='object')throw fail('err');
   return j;
+}
+/* v68: the AI page is headed by the app's tree character （樹仔，
+   the same artwork as the splash / habit icons) instead of a text
+   title. While a request is in flight the wrapper gets .work and
+   the tree does a small busy sway (off under reduced-motion). */
+function aiTreeSVG(sz){
+  return `<svg class="aitree" width="${sz}" viewBox="0 0 100 118" aria-hidden="true"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg>`;
 }
 function aiHTML(){
   const lastUi=aiMsgs.reduce((acc,x,j)=>x.r==='u'?j:acc,-1);
@@ -6218,21 +6579,33 @@ function aiHTML(){
          already confirmed/written stays written (the editor shows
          the note when this message's reply was already executed). */
       if(aiEditIdx===i)return `<div class="aied"><textarea id="ai-ed" aria-label="${t('edit')}">${esc(m.text)}</textarea>${aiMsgs[i+1]&&aiMsgs[i+1].astate==='done'?`<div class="meta">${t('aiEditNote')}</div>`:''}<div class="row"><button class="sec" data-a="aieditx">${t('cancel')}</button><button class="pri" data-a="aieditsend" data-id="${i}">${t('aiResend')}</button></div></div>`;
-      return `<div class="abub u">${esc(m.text)}<span class="aibtns">${i===lastUi?`<button data-a="aiedit" data-id="${i}" aria-label="${t('edit')}">${lic('edit',11)}</button>`:''}<button data-a="aidel" data-id="${i}" aria-label="${t('del')}">${lic('x',11)}</button></span></div>`;
+      return `<div class="abub u">${m.img?`<img class="aiimg" src="${m.img}" alt="">`:''}${esc(m.text)}<span class="aibtns">${i===lastUi?`<button data-a="aiedit" data-id="${i}" aria-label="${t('edit')}">${lic('edit',11)}</button>`:''}<button data-a="aidel" data-id="${i}" aria-label="${t('del')}">${lic('x',11)}</button></span></div>`;
     }
     let card='';
     if(m.actions&&m.actions.length){
-      const lines=m.actions.map(a=>`<div class="act">${esc(aiActionDesc(a))}</div>`).join('');
+      const lines=m.actions.map(a=>`<div class="act">${esc(aiActionDesc(a))}${a.dup?`<div class="meta">⚠ ${t('aiDupSkip')}：${esc(a.dup)}</div>`:''}</div>`).join('');
       if(m.astate==='pending')card=`<div class="acard"><div class="meta">${t('aiWillDo')}</div>${lines}<div class="row"><button class="pri" data-a="aiconfirm" data-id="${i}">${t('aiConfirmDo')}</button><button class="sec" data-a="aidismiss" data-id="${i}">${t('aiSkip')}</button></div></div>`;
-      else if(m.astate==='done'){const res=(m.results||[]).map((r,j)=>`<div class="ares">${r.ok?'✓ ':'✗ '+esc(r.msg||t('aiResFail'))+' '}${esc(aiActionDesc(m.actions[j]))}</div>`).join('');card=`<div class="acard"><div class="meta">${t('aiDoneOk')}</div>${res}</div>`}
+      else if(m.astate==='done'){const res=(m.results||[]).map((r,j)=>`<div class="ares">${r.skip?'↷ '+esc(t('aiDupSkip'))+' ':r.ok?'✓ ':'✗ '+esc(r.msg||t('aiResFail'))+' '}${esc(aiActionDesc(m.actions[j]))}</div>`).join('');card=`<div class="acard"><div class="meta">${t('aiDoneOk')}</div>${res}</div>`}
       else if(m.astate==='dismissed')card=`<div class="acard"><div class="meta">${t('aiSkip')}</div>${lines}</div>`;
     }
-    return `<div class="abub a">${esc(m.text)}${card}</div>`;
+    return `<div class="abub a">${esc(m.text)}${card}${m.sources&&m.sources.length?`<div class="aisrc">${t('aiSources')}：${m.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a>`).join(' · ')}</div>`:''}</div>`;
   }).join('');
-  return `<div class="aiwrap${aiMsgs.length?'':' aiempty'}"><div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="ainew" aria-label="${t('aiNew')}">${lic('plus',18)}</button></span><span class="habttl">${t('aiChat')}</span><span class="habbtns">${aiMsgs.length?`<button class="sec ic" data-a="aiclear" aria-label="${t('del')}">${lic('trash',18)}</button>`:''}</span></div>`
+  const srOk=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  const panel=aiPanel?`<div class="aihistbk" data-a="aihistx"></div><aside class="aihist" aria-label="${t('aiHist')}"><div class="aihisthd"><button class="pri" data-a="aihistnew">${lic('plus',15)} ${t('aiNewChat')}</button><button class="sec ic" data-a="aihistx" aria-label="✕">${lic('x',16)}</button></div><input id="ai-hq" class="aihq" type="search" placeholder="${esc(t('aiHistSearch'))}" aria-label="${esc(t('aiHistSearch'))}" value="${esc(aiHistQ)}"><div class="aihistlist" id="ai-histlist">${aiHistListHTML()}</div></aside>`:'';
+  return `<div class="aiwrap${aiMsgs.length?'':' aiempty'}"><div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="aihist" aria-label="${t('aiHist')}">${lic('menu',18)}</button><button class="sec ic" data-a="ainew" aria-label="${t('aiNew')}">${lic('plus',18)}</button></span><span class="aitreewrap${aiBusy?' work':''}">${aiTreeSVG(30)}</span><span class="habbtns">${aiMsgs.length?`<button class="sec ic" data-a="aiclear" aria-label="${t('del')}">${lic('trash',18)}</button>`:''}</span></div>`
   +`<div class="aimeta" id="ai-meta">${aiLeft!=null?esc(t('aiLeft').replace('{n}',aiLeft)):''}</div>`
-  +`<div class="aimsgs" id="ai-msgs">${aiMsgs.length?rows:`<div class="aiempty">${esc(t('aiWelcome'))}</div>`}${aiBusy?`<div class="abub a think">${t('aiThinking')}</div>`:''}</div>`
-  +`<div class="aibar"><textarea id="ai-in" rows="1" placeholder="${esc(t('aiPh'))}" aria-label="${t('aiChat')}">${esc(aiDraft)}</textarea><button class="pri snd" data-a="aisend" aria-label="send">↑</button></div></div>`;
+  +`<div class="aimsgs" id="ai-msgs">${aiMsgs.length?rows:`<div class="aiempty"><span class="aitreewrap big${aiBusy?' work':''}">${aiTreeSVG(92)}</span></div>`}${aiBusy?`<div class="abub a think">${t('aiThinking')}</div>`:''}</div>`
+  +(aiImg?`<div class="aiimgbar"><img src="${aiImg}" alt=""><button class="sec ic" data-a="aiimgx" aria-label="✕">${lic('x',13)}</button></div>`:'')
+  +`<div class="aibar"><button class="sec ic" data-a="aiattach" aria-label="${t('aiAttach')}">${lic('img',18)}</button><textarea id="ai-in" rows="1" placeholder="${esc(t('aiPh'))}" aria-label="${t('aiChat')}">${esc(aiDraft)}</textarea>${srOk?`<button class="sec ic" id="ai-mic" data-a="aimic" aria-label="${t('aiMic')}">${lic('mic',18)}</button>`:''}<button class="pri snd" data-a="aisend" aria-label="send">↑</button></div><input type="file" id="ai-file" accept="image/*" hidden></div>`+panel;
+}
+/* v68 item 13: the history panel's session list (also re-rendered
+   in place while searching, so the search box never loses focus). */
+function aiHistListHTML(){
+  const q=aiHistQ.trim().toLowerCase();
+  const list=aiSessions.filter(s=>(s.msgs.length||s.id===aiCurId)&&(!q||aiSessTitle(s).toLowerCase().includes(q)));
+  if(!list.length)return `<div class="aihistnone">${t('aiHistEmpty')}</div>`;
+  return list.map(s=>{const d=new Date(s.created||Date.now()),ds=d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate());
+    return `<div class="aihistrow${s.id===aiCurId?' on':''}" data-a="aiopen" data-id="${s.id}"><div class="aihisttx"><div class="aihisttt">${esc(aiSessTitle(s))}</div><div class="aihistdt">${ds}</div></div><button class="ic aihistdel" data-a="aihistdel" data-id="${s.id}" aria-label="${t('del')}">${lic('trash',14)}</button></div>`}).join('');
 }
 function bindAI(){
   const inp=$('ai-in');
@@ -6244,35 +6617,81 @@ function bindAI(){
     if(aiFocus)setTimeout(()=>{try{inp.focus()}catch(_){}},0);
   }
   const ed=$('ai-ed');if(ed)setTimeout(()=>{try{ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}catch(_){}},0);
+  const fl=$('ai-file');if(fl)fl.addEventListener('change',()=>{const f=fl.files&&fl.files[0];fl.value='';aiPickFile(f)});
+  const hq=$('ai-hq');if(hq)hq.addEventListener('input',()=>{aiHistQ=hq.value;const l=$('ai-histlist');if(l)l.innerHTML=aiHistListHTML()});
   /* the chat sticks to the newest message; run after render()'s own
      same-view scroll restore so the restore cannot win. */
   setTimeout(()=>{try{window.scrollTo(0,document.documentElement.scrollHeight)}catch(_){}},90);
   if(!aiPeeked){aiPeeked=true;if(!OFFLINE)aiPeek()}
 }
 async function aiPeek(){
-  try{const{data,error}=await sb.rpc('ai_peek');if(!error&&typeof data==='number'&&data>=0){aiLeft=data;const el=$('ai-meta');if(el)el.textContent=t('aiLeft').replace('{n}',data)}}catch(_){}
+  try{const{data,error}=await sb.rpc('ai_peek');if(error||typeof data!=='number')return;
+    const el=$('ai-meta');
+    if(data>=AI_UNLIMITED){aiLeft=null;if(el)el.textContent=''} /* v68: unlimited — the line hides, no fake number */
+    else if(data>=0){aiLeft=data;if(el)el.textContent=t('aiLeft').replace('{n}',data)}
+  }catch(_){}
+}
+/* v68 item 14c: an attached photo is downscaled before it ever
+   leaves the device — longest side 1024px, JPEG q0.82 (a poster
+   photo lands around 150–350 KB). Raw files over 12 MB and
+   non-images are refused with a clear message. */
+function aiPickFile(f){
+  if(!f)return;
+  if(!/^image\//.test(f.type||'')||f.size>12*1024*1024){msg(t('aiImgBad'));return}
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{try{
+    const MAX=1024;let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;const sc=Math.min(1,MAX/Math.max(w,h));
+    w=Math.max(1,Math.round(w*sc));h=Math.max(1,Math.round(h*sc));
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+    URL.revokeObjectURL(url);aiImg=cv.toDataURL('image/jpeg',0.82);render();
+  }catch(_){msg(t('aiImgBad'))}};
+  im.onerror=()=>{URL.revokeObjectURL(url);msg(t('aiImgBad'))};
+  im.src=url;
+}
+/* v68 item 14d: voice input via the Web Speech API. The mic
+   button is only rendered when the browser offers the API
+   (Chrome / Edge / Safari 14.1+; Firefox does not, so the button
+   simply never appears there). Recognition fills the input box —
+   the user edits and sends it themselves; nothing auto-sends. */
+function aiMicToggle(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  if(aiRec){try{aiRec.stop()}catch(_){}aiRec=null;const b0=$('ai-mic');if(b0)b0.classList.remove('rec');return}
+  try{
+    const r=new SR();aiRec=r;
+    r.lang=lang==='ja'?'ja-JP':lang==='en'?'en-US':'zh-HK';
+    r.interimResults=true;
+    r.onresult=e=>{let s='';for(const res of e.results)s+=res[0].transcript;const inp=$('ai-in');if(inp){inp.value=s;aiDraft=s}};
+    const done=()=>{aiRec=null;const b=$('ai-mic');if(b)b.classList.remove('rec')};
+    r.onend=done;r.onerror=done;
+    r.start();const b=$('ai-mic');if(b)b.classList.add('rec');
+  }catch(_){aiRec=null}
 }
 async function aiSend(){
-  const inp=$('ai-in');const text=((inp?inp.value:aiDraft)||'').trim();if(!text||aiBusy)return;
+  const inp=$('ai-in');let text=((inp?inp.value:aiDraft)||'').trim();
+  if(aiBusy)return;
+  if(!text&&!aiImg)return;
+  if(!text)text={zh:'幫我睇下張相入面嘅資料',ja:'この画像の内容を見てください',en:'Please read what is in this photo'}[lang]||'Please read what is in this photo';
   aiDraft='';
-  await aiSendText(text);
+  const img=aiImg;aiImg=null;
+  await aiSendText(text,img);
 }
 /* v67: the send pipeline, split out so edit-and-resend runs the
    exact same path (push user message → call → reply + confirm
    card). Resending never touches data an earlier confirmed card
    already wrote — it only ever proposes NEW actions. */
-async function aiSendText(text){
-  aiMsgs.push({r:'u',text});aiSave();
+async function aiSendText(text,img){
+  aiMsgs.push({r:'u',text,...(img?{img}:{})});aiSave();
   if(OFFLINE){aiMsgs.push({r:'a',text:t('aiNeedNet')});aiSave();render();return}
   aiBusy=true;render();
   try{
-    const res=await aiCall({message:text,lang,context:aiContext(),history:aiMsgs.slice(-9,-1).map(m=>({role:m.r==='u'?'user':'assistant',text:m.text}))});
-    if(typeof res.remaining==='number')aiLeft=res.remaining;
-    const acts=(Array.isArray(res.actions)?res.actions:[]).map(aiSanitize).filter(Boolean);
-    aiMsgs.push({r:'a',text:String(res.reply||''),...(acts.length?{actions:acts,astate:'pending'}:{})});
+    const res=await aiCall({message:text,lang,context:aiContext(),history:aiMsgs.slice(-9,-1).map(m=>({role:m.r==='u'?'user':'assistant',text:m.text})),...(img?{image:img}:{})});
+    if(typeof res.remaining==='number')aiLeft=res.remaining>=AI_UNLIMITED?null:res.remaining;
+    const acts=aiMarkDups((Array.isArray(res.actions)?res.actions:[]).map(aiSanitize).filter(Boolean));
+    const srcs=(Array.isArray(res.sources)?res.sources:[]).filter(s=>s&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)).slice(0,6).map(s=>({title:String(s.title||s.url).slice(0,120),url:String(s.url).slice(0,500)}));
+    aiMsgs.push({r:'a',text:String(res.reply||''),...(acts.length?{actions:acts,astate:'pending'}:{}),...(srcs.length?{sources:srcs}:{})});
   }catch(e){
     const c=e&&e.code;
-    aiMsgs.push({r:'a',text:c==='setup'?t('aiSetup'):c==='quota'?t('aiQuotaOut'):c==='net'?t('aiNeedNet'):t('aiErr')});
+    aiMsgs.push({r:'a',text:c==='setup'?t('aiSetup'):c==='quota'?t('aiQuotaOut'):c==='searchfail'?t('aiSearchFail'):c==='imgfail'?t('aiImgFail'):c==='net'?t('aiNeedNet'):t('aiErr')});
     if(c==='quota')aiLeft=0;
   }
   aiBusy=false;aiSave();render();
@@ -6333,11 +6752,50 @@ async function aiExec(a){
       if(planImgV46)v.image=null;
       const{data,error}=await sb.from('plans').insert(v).select().single();if(error)return{ok:false,msg:error.message};plans.push(data);return{ok:true};
     }
+    if(a.type==='remember'){
+      if(!aiMemV68)return{ok:false,msg:t('aiMemOff')};
+      if(aiMems.some(m=>aiTitleSim(m.content,a.content)))return{ok:true,skip:true};
+      const{data,error}=await sb.from('ai_memory').insert({content:a.content}).select().single();if(error)return{ok:false,msg:error.message};aiMems.unshift(data);return{ok:true};
+    }
     if(a.type==='complete_task'){
       let x=tasks.find(z=>!z.done&&z.title===a.title);
       if(!x){const c=tasks.filter(z=>!z.done&&z.title.includes(a.title));if(c.length===1)x=c[0];else if(c.length>1)return{ok:false,msg:t('aiAmb')}}
       if(!x)return{ok:false,msg:t('aiNotFound')+'：'+a.title};
       const{error}=await sb.from('tasks').update({done:true,progress:100}).eq('id',x.id);if(error)return{ok:false,msg:error.message};x.done=true;x.progress=100;return{ok:true};
+    }
+    /* v68 item 14a: update / delete — the target is re-resolved
+       against current data at write time; gone or ambiguous
+       targets fail honestly on their card line, never guessed. */
+    if(a.type==='update_task'||a.type==='delete_task'||a.type==='update_event'||a.type==='delete_event'||a.type==='update_plan'||a.type==='delete_plan'){
+      const r=aiResolve(a);
+      if(!r)return{ok:false,msg:t('aiTargetGone')};
+      if(r.amb)return{ok:false,msg:t('aiAmb')};
+      const o=r.obj,tbl=r.kind==='task'?'tasks':r.kind==='event'?'events':'plans';
+      if(a.type.startsWith('delete')){
+        const{error}=await sb.from(tbl).delete().eq('id',o.id);if(error)return{ok:false,msg:error.message};
+        const arr=r.kind==='task'?tasks:r.kind==='event'?events:plans;const i=arr.findIndex(x=>x.id===o.id);if(i>=0)arr.splice(i,1);
+        cacheData();return{ok:true};
+      }
+      const patch={};
+      if(r.kind==='task'){
+        if(a.new_title)patch.title=a.new_title;
+        if(a.date||a.time){const base=a.date||(o.due_at?toL(o.due_at).slice(0,10):td);const tm=a.time||(o.due_at?toL(o.due_at).slice(11,16):'00:00');patch.due_at=new Date(base+'T'+(tm==='00:00'?'00:00':tm)).toISOString()}
+        if(a.note!=null)patch.note=a.note||null;
+      }else if(r.kind==='event'){
+        const sd=a.new_date||toL(o.start_at).slice(0,10);
+        if(a.new_date||a.start_time){const st=a.start_time||toL(o.start_at).slice(11,16);patch.start_at=new Date(sd+'T'+st).toISOString();if(o.end_at){const dur=+new Date(o.end_at)-+new Date(o.start_at);patch.end_at=new Date(+new Date(patch.start_at)+dur).toISOString()}}
+        if(a.end_time){const bs=patch.start_at||o.start_at;patch.end_at=new Date(sd+'T'+a.end_time).toISOString();if(+new Date(patch.end_at)<=+new Date(bs))patch.end_at=new Date(+new Date(bs)+36e5).toISOString()}
+        if(a.location!=null)patch.location=a.location||null;
+        if(a.note!=null)patch.note=a.note||null;
+      }else{
+        if(a.new_title)patch.title=a.new_title;
+        if(a.start_date)patch.start_at=new Date(a.start_date+'T00:00').toISOString();
+        if(a.end_date)patch.end_at=new Date(a.end_date+'T00:00').toISOString();
+        if(a.location!=null)patch.location=a.location||null;
+      }
+      if(!Object.keys(patch).length)return{ok:false,msg:t('aiResFail')};
+      const{error}=await sb.from(tbl).update(patch).eq('id',o.id);if(error)return{ok:false,msg:error.message};
+      Object.assign(o,patch);cacheData();return{ok:true};
     }
   }catch(e){return{ok:false,msg:String(e&&e.message||e)}}
   return{ok:false,msg:t('aiResFail')};
@@ -6345,7 +6803,16 @@ async function aiExec(a){
 async function aiConfirm(idx){
   const m=aiMsgs[idx];if(!m||m.astate!=='pending')return;
   m.astate='doing';render();
-  const res=[];for(const a of m.actions)res.push(await aiExec(a));
+  /* v68: re-check every plan/event against the CURRENT data (and
+     what this same card just wrote) right before writing — a
+     duplicate is skipped with an explanation, never written. */
+  const res=[],doneBatch=[];
+  for(const a of m.actions){
+    const c=aiCandOf(a);
+    if(c&&aiDupOf(a,doneBatch)){res.push({ok:true,skip:true});continue}
+    const r=await aiExec(a);res.push(r);
+    if(c&&r.ok)doneBatch.push(c);
+  }
   m.results=res;m.astate='done';aiSave();cacheData();render();
 }
 
