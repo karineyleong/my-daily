@@ -1225,10 +1225,10 @@ input.ined[type="date"]{font-weight:600}
 @media (max-width:1023px){
   .setwrap{display:flex;flex-direction:column}
   .setwrap .set-vis{order:2}
-  .setwrap .set-inv{order:3}
-  .setwrap .dangerzone{order:4}
-  .setwrap .set-mail{order:5}
-  .setwrap .setrow{order:6}
+  .setwrap .set-mail{order:3}
+  .setwrap .setrow{order:4}
+  .setwrap .set-inv{order:5}
+  .setwrap .dangerzone{order:6}
 }
 
 /* ===== v64: AI chat (home tab) ===== */
@@ -1682,7 +1682,7 @@ Object.assign(T.zh,{autoLoad:'已自動載入課程生詞',wAll:'全部',wManual
 Object.assign(T.zh,{course:'課程',grammarL:'文法（Strutture）',packL:'主題單詞',addW:'＋ 加入',addedW:'已加入 ✓',addAll:'全部加入',cilsExam:'這級 CILS 考什麼',progW:'已加入生詞本',courseMissing:'課程資料檔（course-it.js）未載入，請確認已上載到同一位置。'});
 Object.assign(T.ja,{course:'コース',grammarL:'文法（Strutture）',packL:'テーマ単語',addW:'＋ 追加',addedW:'追加済み ✓',addAll:'すべて追加',cilsExam:'このレベルのCILS試験',progW:'単語帳に追加済み',courseMissing:'コースデータ（course-it.js）が読み込めませんでした。同じ場所にアップロードされているか確認してください。'});
 Object.assign(T.en,{course:'Course',grammarL:'Grammar (Strutture)',packL:'Word packs',addW:'+ Add',addedW:'Added ✓',addAll:'Add all',cilsExam:'What CILS tests at this level',progW:'in your word book',courseMissing:'Course data file (course-it.js) not loaded — please check it was uploaded next to index.html.'});
-Object.assign(T.zh,{privCal:'私人',shareMgr:'共享日曆',shareSql:'共享日曆的資料表還沒建立，請先在 Supabase 執行 sql-v20.sql。',createCal:'建立共享日曆',calName:'日曆名稱',inviteCode:'邀請碼',copy:'複製',members:'成員',delCal:'刪除日曆',leave:'退出',roleOwner:'擁有者',roleEditor:'編輯者',roleViewer:'檢視者',create:'建立',joinCal:'用邀請碼加入',joinBtn:'加入',joined:'已加入共享日曆 ✓',createdCal:'共享日曆已建立 ✓',codeNotFound:'找不到這個邀請碼。',noShareYet:'還沒有共享日曆。',whichCal:'所屬日曆',deleted:'已刪除',undo:'復原',remMax:'提醒最多選 3 個',customMin:'自訂分鐘',focus:'專注計時',fStart:'開始',fPause:'暫停',fResume:'繼續',fEnd:'結束',fDone:'專注完成 🎉',roNote:'唯讀（你是檢視者）'});
+Object.assign(T.zh,{privCal:'私人',shareMgr:'共享日曆',shareSql:'共享日曆的資料表還沒建立，請先在 Supabase 執行 sql-v20.sql。',createCal:'建立共享日曆',calName:'日曆名稱',inviteCode:'邀請碼',copy:'複製',members:'成員',delCal:'刪除日曆',leave:'退出',roleOwner:'擁有者',roleEditor:'編輯者',roleViewer:'檢視者',create:'建立',joinCal:'加入邀請碼',joinBtn:'加入',joined:'已加入共享日曆 ✓',createdCal:'共享日曆已建立 ✓',codeNotFound:'找不到這個邀請碼。',noShareYet:'還沒有共享日曆。',whichCal:'所屬日曆',deleted:'已刪除',undo:'復原',remMax:'提醒最多選 3 個',customMin:'自訂分鐘',focus:'專注計時',fStart:'開始',fPause:'暫停',fResume:'繼續',fEnd:'結束',fDone:'專注完成 🎉',roNote:'唯讀（你是檢視者）'});
 Object.assign(T.ja,{privCal:'個人用',shareMgr:'共有カレンダー',shareSql:'共有カレンダーのテーブルが未作成です。先にSupabaseで sql-v20.sql を実行してください。',createCal:'共有カレンダーを作成',calName:'カレンダー名',inviteCode:'招待コード',copy:'コピー',members:'メンバー',delCal:'カレンダーを削除',leave:'退出する',roleOwner:'オーナー',roleEditor:'編集者',roleViewer:'閲覧者',create:'作成',joinCal:'招待コードで参加',joinBtn:'参加',joined:'共有カレンダーに参加しました ✓',createdCal:'共有カレンダーを作成しました ✓',codeNotFound:'招待コードが見つかりません。',noShareYet:'共有カレンダーはまだありません。',whichCal:'カレンダー',deleted:'削除しました',undo:'元に戻す',remMax:'通知は最大3つまでです',customMin:'カスタム（分）',focus:'集中タイマー',fStart:'スタート',fPause:'一時停止',fResume:'再開',fEnd:'終了',fDone:'集中完了 🎉',roNote:'閲覧のみ（閲覧者）'});
 Object.assign(T.en,{privCal:'Private',shareMgr:'Shared calendars',shareSql:'The shared-calendar tables are missing. Run sql-v20.sql in Supabase first.',createCal:'Create shared calendar',calName:'Calendar name',inviteCode:'Invite code',copy:'Copy',members:'Members',delCal:'Delete calendar',leave:'Leave',roleOwner:'Owner',roleEditor:'Editor',roleViewer:'Viewer',create:'Create',joinCal:'Join with invite code',joinBtn:'Join',joined:'Joined the shared calendar ✓',createdCal:'Shared calendar created ✓',codeNotFound:'Invite code not found.',noShareYet:'No shared calendars yet.',whichCal:'Calendar',deleted:'Deleted',undo:'Undo',remMax:'Up to 3 reminders',customMin:'Custom (min)',focus:'Focus timer',fStart:'Start',fPause:'Pause',fResume:'Resume',fEnd:'End',fDone:'Focus session done 🎉',roNote:'Read-only (viewer)'});
 Object.assign(T.zh,{fCustom:'自訂',fAlert:'結束提醒',fSound:'音效',fSilent:'靜音',fRemain:'剩餘',fElapsed:'經過',fGoal:'目標',fLogDone:'✓ 記錄今日完成',fLogged:'已記錄今日完成',hTimer:'使用計時器',hTimerMin:'計時分鐘',hTimerSql:'計時器欄位未建立：先在 Supabase 執行 sql-v21.sql 後，此設定才會儲存。'});
