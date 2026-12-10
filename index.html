@@ -1225,10 +1225,10 @@ input.ined[type="date"]{font-weight:600}
 @media (max-width:1023px){
   .setwrap{display:flex;flex-direction:column}
   .setwrap .set-vis{order:2}
-  .setwrap .set-mail{order:3}
-  .setwrap .setrow{order:4}
-  .setwrap .set-inv{order:5}
-  .setwrap .dangerzone{order:6}
+  .setwrap .set-inv{order:3}
+  .setwrap .dangerzone{order:4}
+  .setwrap .set-mail{order:5}
+  .setwrap .setrow{order:6}
 }
 
 /* ===== v64: AI chat (home tab) ===== */
@@ -1476,6 +1476,12 @@ input.ined[type="date"]{font-weight:600}
   .diafab{right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .fab2{right:92px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .setwrap{max-width:1100px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .setwrap .set-lang{grid-column:1;grid-row:1}
+  .setwrap .set-vis{grid-column:1;grid-row:2}
+  .setwrap .set-mail{grid-column:1;grid-row:3}
+  .setwrap .setrow{grid-column:1;grid-row:4}
+  .setwrap .set-inv{grid-column:2;grid-row:1}
+  .setwrap .dangerzone{grid-column:2;grid-row:2}
   .setwrap>*{min-width:0}
   .setwrap .card{margin-bottom:0}
   .diadesk-r .diasearch{margin-bottom:12px}
