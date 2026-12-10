@@ -676,6 +676,7 @@ dialog .dassign{margin:var(--sp3) 0}
    action buttons on the right edge, no painted backdrop. */
 .swp-bg.swpl-bg{justify-content:flex-end;align-items:stretch;background:transparent}
 .swp.open .swpl-bg,.swp.swiping .swpl-bg{background:transparent}
+.swp-act span{display:none}.swp-act{width:56px}.dlswp .swp-act span{display:none}
 .swp-act{flex:none;width:76px;border:0;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 4px}
 .swp-copy{background:var(--ac)}
 .swp-del2{background:var(--del)}
@@ -2787,7 +2788,7 @@ const myName=cid=>{const m=calMembers.find(m=>m.calendar_id===cid&&session&&m.us
    raw e-mail address never renders in full — the author's own posts
    show their current username when one is set, everyone else's
    address is masked to the part before the @. */
-const dispAuthor=(name,uid)=>{if(uid&&profNames[uid])return profNames[uid];const n=String(name||'');if(!/@/.test(n))return n;if(uid&&session&&uid===session.user.id&&uname)return uname;return n.split('@')[0]};
+const dispAuthor=(name,uid)=>{if(uid&&profNames[uid])return profNames[uid];const n=String(name||'');if(n&&!/@/.test(n))return n;if(!n&&uid){const m=calMembers.find(x=>x.user_id===uid);if(m&&m.display_name&&!/@/.test(m.display_name))return m.display_name;if(m&&m.display_name)return m.display_name.split('@')[0];return '—'}if(uid&&session&&uid===session.user.id&&uname)return uname;return n.split('@')[0]};
 const actUnread=()=>session?evActs.filter(a=>a.actor_id!==session.user.id&&!actReads.has(a.id)).length:0;
 async function loadShareSocial(){
   shareV56=false;evActs=[];actReads=new Set();
@@ -6906,6 +6907,9 @@ function bindComm(){
   }
   bindCommList();
   loadCommFeed();
+  /* v75: bell badge refresh — reload activity (throttled) so new
+     posts/comments/reactions show their unread count on the bell. */
+  if(Date.now()-(window._ntfAt||0)>30000){window._ntfAt=Date.now();const before=actUnread();loadShareSocial().then(()=>{if(tab==='comm'&&actUnread()!==before)render()})}
 }
 /* The post-list bindings, split out so the search filter's
    in-place repaint can rebind the fresh rows (v71 item 9). */
