@@ -28,6 +28,12 @@ button{font:inherit;font-size:var(--fs3);padding:12px 16px;border-radius:10px;bo
 .msg{min-height:24px;font-size:14px;color:var(--mut);margin-top:10px}
 .top{display:flex;justify-content:flex-end;gap:8px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+/* v73 item 5: on PHONE widths, text-entry fields show NO blue focus
+   frame — the :focus-visible outline above (and any UA focus ring)
+   is neutralised for input / textarea / select only. Buttons keep
+   their focus indicator; desktop keeps everything; a field's
+   resting border is never touched. */
+@media (max-width:1023px){input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible{outline:none}}
 input[type=range]{width:100%;accent-color:var(--ac)}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.ic{padding:8px 12px;font-size:18px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
@@ -335,6 +341,17 @@ dialog.full{height:93dvh;max-height:93dvh}
 .evbars{display:flex;flex-direction:column;gap:1px;width:100%;min-width:0;margin-top:1px}
 .evbar{display:block;background:var(--bc,#8FA382);color:#fff;font-size:9.5px;line-height:1.25;padding:0 3px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;min-width:0}
 .evmore{font-size:9px;color:var(--mut);text-align:left;line-height:1.2;padding-left:2px}
+/* v73 item 3: on PHONE widths the month bars take a UNIFORM width —
+   room for exactly five full-width characters (5em of text at the
+   bar's 9.5px, plus the bar's own 3px+3px padding), clamped to the
+   cell so nothing ever spills out of it — centred in the cell with
+   the text centred too, so CJK and latin titles truncate at the
+   same visual length. Desktop bars keep the full-cell left-aligned
+   look. Display only: full titles still show on day/detail views. */
+@media (max-width:1023px){
+.evbar{width:calc(5em + 6px);max-width:100%;margin:0 auto;text-align:center}
+.evmore{text-align:center;padding-left:0}
+}
 /* v32: scope pills + today merged into ONE row (nowrap); tightened
    padding/font so the controls fit 360px; the ✓ state tick is dropped
    only on very narrow screens (the .on fill still signals state).
@@ -687,7 +704,13 @@ dialog .dassign{margin:var(--sp3) 0}
 .swp-dlcomm{background:#00897B}
 .dlicons{display:inline-flex;align-items:center;gap:var(--sp2)}
 @media (max-width:1023px){.dlicons{display:none}}
-.dlitin{font:inherit;font-weight:700;width:100%;min-width:0}
+/* v73 item 5 (cont.): the rename input carries no type attribute,
+   so the base field rule never matched it and it rendered with the
+   browser's chunky default inset border — the heavy dark frame in
+   the 社長's screenshot, on top of the blue focus outline removed
+   above. Give it the app's normal field border so an editing row
+   looks like every other field. */
+.dlitin{font:inherit;font-weight:700;width:100%;min-width:0;border:1px solid var(--ln);border-radius:10px;padding:7px 9px;background:#F4F7FA;color:var(--ink)}
 /* v71 final row model: the four zones of the pre-order list row. */
 .prow .dlic{flex:none;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;padding:0}
 .prow .dlic.on{color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent)}
@@ -698,6 +721,31 @@ dialog .dassign{margin:var(--sp3) 0}
 .poolpk button{flex:1 1 0;min-width:0}
 .swp-mob{display:none} /* v72 item 8: mobile-only tray cell (merged share door) */
 @media (max-width:1023px){.dlswp .swp-mob{display:flex}.dlswp .swp-desk{display:none}.dlswp .swp-bg{width:min(180px,100%)}}
+/* v73 item 2: TODO task rows on PHONE widths — the strip moves to
+   the RIGHT edge (the engine swipes task rows left there), the red
+   backdrop is gone entirely, and 編輯／刪除 become two bare icons
+   in the page ink (no labels, no pills, no colour blocks). Each
+   icon keeps a 60px-wide, full-height tap target. Desktop task
+   rows keep the original rightward red strip untouched. */
+@media (max-width:1023px){
+.tswp .swp-bg{background:transparent;justify-content:flex-end;align-items:stretch}
+.tswp.open .swp-bg,.tswp.swiping .swp-bg{background:transparent}
+.tswp .swp-act,.tswp .swp-del{width:60px;background:none;color:var(--ink);padding:0}
+.tswp .swp-act svg,.tswp .swp-del svg{width:20px;height:20px}
+.tswp .swlbl{display:none}
+}
+/* v73 item 4: the pre-order tray on PHONE widths sheds its colour
+   blocks and text labels — the three surviving cells （分享／編輯／
+   刪除） become bare ink icons, the same visual language as the
+   item-2 task strip. Tap targets stay 60px wide and full-height.
+   Desktop tray cells share the markup but keep their colours and
+   labels (this block is phone-only); the desktop resident icon
+   row (.dlicons) is already icon-only and is not touched. */
+@media (max-width:1023px){
+.dlswp .swp-act{background:none;color:var(--ink)}
+.dlswp .swp-act span{display:none}
+.dlswp .swp-act svg{width:20px;height:20px}
+}
 .dlcnt i{font-style:normal;font-weight:400;color:var(--mut)}
 .dlph{opacity:.45}
 .nm .dlchip{align-self:flex-start}
@@ -1209,6 +1257,20 @@ input.ined[type="date"]{font-weight:600}
 @keyframes aitreeWork{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg) translateY(-1.5px)}}
 @media (prefers-reduced-motion:reduce){.aitreewrap.work .aitree{animation:none}}
 .aiempty .aitreewrap{padding:10px 0}
+/* v73 item 1: once the chat HAS messages, the tree moves up — a
+   small tree (40px wide, ~47px tall) lives in the header's centre
+   cell and reacts: the .work sway while a request is in flight, a
+   happy cheer (face + bounce + a few stars, ~1.5s) when a reply
+   lands, a small star burst when tapped, and the same ambient
+   blink cycle as the big tree (aiTreeLife finds whichever tree is
+   on the page). The big tree stays an EMPTY-STATE-only resident,
+   so the page never shows two trees at once. The .enter class
+   plays a one-off shrink-in the first time the mini appears. */
+.aitreecell{display:flex;align-items:center;justify-content:center;min-height:38px}
+.aitreewrap.mini{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.aitreewrap.mini.enter{animation:aiMiniIn .38s ease}
+@keyframes aiMiniIn{0%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.aitreewrap.mini.enter{animation:none}}
 .aisrc{margin-top:6px;font-size:var(--fs5);color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
 /* v68 item 13: AI history panel — a left slide-over at every
    width (mobile: over a dim backdrop; desktop: the same drawer,
@@ -1405,7 +1467,7 @@ input.ined[type="date"]{font-weight:600}
 .aied textarea{width:100%;border:1px solid var(--ln);border-radius:10px;padding:8px;font:inherit;font-size:var(--fs3);resize:vertical;min-height:56px;background:var(--card);color:var(--ink);box-sizing:border-box}
 .aied .meta{margin-top:4px}
 .aied .row{margin-top:6px}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v72)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v72)</p></main><dialog id="dlg"></dialog>
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#FFC93C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B5E48C"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F2C94C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#7FB069"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#F5A9C0"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#EF8F7B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v73)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v73)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -5120,6 +5182,11 @@ let _cacheAt=0;
    breakpoint. Crossing it re-renders so the sidebar / dual panes swap
    cleanly; the task editor's right-sheet class is dropped on close. */
 const deskMQ=()=>{try{return !!(window.matchMedia&&matchMedia('(min-width:1024px)').matches)}catch(e){return false}};
+/* v73 item 2: the phone-width test for the swipe engine — the SAME
+   breakpoint as the CSS (max-width:1023px). Falls back to DESKTOP
+   behaviour when matchMedia is unavailable (jsdom test rigs), so
+   existing desktop-geometry tests keep their meaning. */
+const _mobMQ=()=>{try{return !!(window.matchMedia&&matchMedia('(max-width:1023px)').matches)}catch(e){return false}};
 /* v66: draggable dividers on every desktop dual pane. Widths persist
    PER PAGE in localStorage (mdsplit) — habits / plans / diary /
    calendar / todo each remember their own split across reloads;
@@ -5809,7 +5876,12 @@ const end=()=>{if(!drag)return;drag=null;dlg.classList.remove('dlg-drag')};
 dlg.addEventListener('pointerup',end);dlg.addEventListener('pointercancel',end);
 })();
 const hswpWrap=(id,inner)=>`<div class="hswp" data-hid="${id}"><div class="hswp-bg"><span class="hb-l">✓ ${''}</span><span class="hb-r">✗</span></div><div class="hswp-in">${inner}</div></div>`;
-const swpWrap=(kind,id,inner)=>`<div class="swp" data-kind="${kind}" data-id="${id}"><div class="swp-bg">${kind==='task'?`<button class="swp-act swp-edit" data-a="swedit" data-kind="${kind}" data-id="${id}" tabindex="-1">${lic('edit',14)} ${t('edit')}</button>`:''}<button class="swp-del" data-a="swdel" data-kind="${kind}" data-id="${id}" tabindex="-1">${lic('trash',14)} ${t('del')}</button></div><div class="swp-in">${inner}</div></div>`;
+/* v73 item 2: TASK rows carry .tswp and their two strip labels sit
+   in .swlbl spans — on phone widths the CSS hides the labels, drops
+   the strip's red backdrop and shows two bare ink icons on the
+   RIGHT (the engine swipes task rows left there). Desktop renders
+   exactly as before (icon + space + label). */
+const swpWrap=(kind,id,inner)=>`<div class="swp${kind==='task'?' tswp':''}" data-kind="${kind}" data-id="${id}"><div class="swp-bg">${kind==='task'?`<button class="swp-act swp-edit" data-a="swedit" data-kind="${kind}" data-id="${id}" tabindex="-1" aria-label="${t('edit')}">${lic('edit',14)} <span class="swlbl">${t('edit')}</span></button>`:''}<button class="swp-del" data-a="swdel" data-kind="${kind}" data-id="${id}" tabindex="-1"${kind==='task'?` aria-label="${t('del')}"`:''}>${lic('trash',14)} ${kind==='task'?`<span class="swlbl">${t('del')}</span>`:t('del')}</button></div><div class="swp-in">${inner}</div></div>`;
 /* v58 item 2: EVENT rows swipe LEFT (the other kinds keep their
    right-swipe delete) and reveal TWO actions on the right edge —
    複製 (accent) and 刪除 (red). The gesture lives in the same .swp
@@ -5949,7 +6021,10 @@ async function undoDelete(kind,snaps){
     // v58 item 2: direction is per-wrapper — .swpl (events) opens
     // LEFTWARD onto its two action buttons, everything else keeps
     // the original rightward delete strip.
-    const wrap=inn.parentElement,lf=wrap.classList.contains('swpl'),W=lf?(wrap.classList.contains('dlswp')?(wrap.querySelector('.swp-bg')||{}).offsetWidth||360:(+wrap.dataset.swpw||SWPL_W)):(wrap.dataset.kind==='task'?152:96),sgn=lf?-1:1;
+    // v73 item 2: on PHONE widths a TASK row also opens leftward,
+    // onto its two bare icons (2×60px); desktop task rows keep the
+    // original rightward strip, geometry untouched.
+    const wrap=inn.parentElement,mobT=wrap.dataset.kind==='task'&&_mobMQ(),lf=wrap.classList.contains('swpl')||mobT,W=mobT?120:lf?(wrap.classList.contains('dlswp')?(wrap.querySelector('.swp-bg')||{}).offsetWidth||360:(+wrap.dataset.swpw||SWPL_W)):(wrap.dataset.kind==='task'?152:96),sgn=lf?-1:1;
     const was=wrap.classList.contains('open');
     st={inn,wrap,lf,W,sgn,x0:e.clientX,y0:e.clientY,dx:was?sgn*W:0,base:was?sgn*W:0,lock:false,was};
   },{passive:true});
@@ -6047,8 +6122,19 @@ document.addEventListener('keydown',e=>{const rn=e.target&&e.target.dataset&&e.t
 
 $('app').addEventListener('click',async e=>{
   if(e.target.closest&&e.target.closest('[data-ined]'))return; // v56 item 10: taps inside the inline editor are not row taps
-  if(inlineEdit)inlineEdit=null; // any other tap ends an uncommitted inline edit (title commits on focusout first)
+  /* v73 item 6: a tap anywhere else COMMITS an open inline edit —
+     auto-save with the input's current value, then straight back
+     to plain text. On desktop the focusout commit has normally
+     already run (it nulls the state synchronously, so this branch
+     stays out of the way); where blur never fires — iOS leaves a
+     focused input open when the keyboard is dismissed or another
+     row is tapped — the old code either dropped the task edit
+     silently or left the pre-order rename box hanging open. The
+     commit paths keep their own guards (trim / empty / duplicate)
+     and error alerts; nothing bypasses them. */
+  if(inlineEdit){const inp=document.querySelector('[data-ined]');if(inp)commitInline(inp);else inlineEdit=null}
   if(e.target.closest&&e.target.closest('[data-dlnamed]'))return; // v71: taps inside the title rename input are not row taps
+  if(dlNameEdit){const inp=document.querySelector('[data-dlnamed]');if(inp)commitDlName(inp);else dlNameEdit=null}
   const rn=e.target.closest&&e.target.closest('[data-dlnm]');
   if(rn){dlNameEdit=rn.dataset.dlnm;render();const inp=document.querySelector('[data-dlnamed]');if(inp){inp.focus();try{inp.select()}catch(_){}}return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
@@ -7033,11 +7119,23 @@ async function aiCall(payload){
    title. v69: ONE tree only — the big one in the empty state (the
    small header tree is gone); it stays on screen while a request
    is in flight, and then its wrapper gets .work and the tree does
-   a small busy sway (off under reduced-motion). */
+   a small busy sway (off under reduced-motion).
+   v73 item 1: the small header tree is BACK, but only once the
+   chat has messages — the big tree then leaves the middle and the
+   mini (aiTreeSVG(40)) sits in the header's centre cell, swaying
+   while busy (.work), cheering when a reply lands (aiTreeCheer)
+   and bursting small stars when tapped. Still exactly ONE tree
+   on the page at any moment. */
 function aiTreeSVG(sz){
   return `<svg class="aitree" width="${sz}" viewBox="0 0 100 118" aria-hidden="true"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#86C756"/><circle class="teye" cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle class="teye" cx="60" cy="54" r="3.4" fill="#3E5A2A"/><path class="teyeh" d="M33.5 56a6.5 6.5 0 0 1 13 0" stroke="#3E5A2A" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="teyeh" d="M53.5 56a6.5 6.5 0 0 1 13 0" stroke="#3E5A2A" stroke-width="3.2" fill="none" stroke-linecap="round"/><path class="tmth" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><path class="tmthh" d="M41.5 64a8.5 8.5 0 0 0 17 0z" fill="#3E5A2A"/><circle cx="30" cy="64" r="5" fill="#EF7D9B" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#EF7D9B" opacity=".55"/></svg>`;
 }
+/* v73 item 1: remembers whether the header mini tree was already
+   on screen at the last render, so its shrink-in (.enter) plays
+   only on the empty -> conversation transition, never on the
+   re-renders in between (no flicker). */
+let _aiMiniWas=false;
 function aiHTML(){
+  const miniIn=!!aiMsgs.length&&!_aiMiniWas;_aiMiniWas=!!aiMsgs.length;
   const lastUi=aiMsgs.reduce((acc,x,j)=>x.r==='u'?j:acc,-1);
   const rows=aiMsgs.map((m,i)=>{
     if(m.r==='u'){
@@ -7060,9 +7158,9 @@ function aiHTML(){
   }).join('');
   const srOk=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   const panel=aiPanel?`<div class="aihistbk" data-a="aihistx"></div><aside class="aihist" aria-label="${t('aiHist')}"><div class="aihisthd"><button class="pri" data-a="aihistnew">${lic('plus',15)} ${t('aiNewChat')}</button><button class="sec ic" data-a="aihistx" aria-label="✕">${lic('x',16)}</button></div><input id="ai-hq" class="aihq" type="search" placeholder="${esc(t('aiHistSearch'))}" aria-label="${esc(t('aiHistSearch'))}" value="${esc(aiHistQ)}"><div class="aihistlist" id="ai-histlist">${aiHistListHTML()}</div></aside>`:'';
-  return `<div class="aiwrap${aiMsgs.length?'':' aiempty'}"><div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="aihist" aria-label="${t('aiHist')}">${lic('menu',18)}</button><button class="sec ic" data-a="ainew" aria-label="${t('aiNew')}">${lic('plus',18)}</button></span><span class="habbtns">${aiMsgs.length?`<button class="sec ic" data-a="aiclear" aria-label="${t('del')}">${lic('trash',18)}</button>`:''}</span></div>`
+  return `<div class="aiwrap${aiMsgs.length?'':' aiempty'}"><div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="aihist" aria-label="${t('aiHist')}">${lic('menu',18)}</button><button class="sec ic" data-a="ainew" aria-label="${t('aiNew')}">${lic('plus',18)}</button></span><span class="aitreecell">${aiMsgs.length?`<span class="aitreewrap mini${aiBusy?' work':''}${miniIn?' enter':''}">${aiTreeSVG(40)}</span>`:''}</span><span class="habbtns">${aiMsgs.length?`<button class="sec ic" data-a="aiclear" aria-label="${t('del')}">${lic('trash',18)}</button>`:''}</span></div>`
   +`<div class="aimeta" id="ai-meta">${aiLeft!=null?esc(t('aiLeft').replace('{n}',aiLeft)):''}</div>`
-  +`<div class="aimsgs" id="ai-msgs">${aiMsgs.length?rows:''}${(!aiMsgs.length||aiBusy)?`<div class="aiempty"><span class="aitreewrap big${aiBusy?' work':''}">${aiTreeSVG(92)}</span></div>`:''}${aiBusy?`<div class="abub a think">${t('aiThinking')}</div>`:''}</div>`
+  +`<div class="aimsgs" id="ai-msgs">${aiMsgs.length?rows:''}${!aiMsgs.length?`<div class="aiempty"><span class="aitreewrap big${aiBusy?' work':''}">${aiTreeSVG(92)}</span></div>`:''}${aiBusy?`<div class="abub a think">${t('aiThinking')}</div>`:''}</div>`
   +(aiImg?`<div class="aiimgbar"><img src="${aiImg}" alt=""><button class="sec ic" data-a="aiimgx" aria-label="✕">${lic('x',13)}</button></div>`:'')
   +`<div class="aibar"><button class="sec ic" data-a="aiattach" aria-label="${t('aiAttach')}">${lic('img',18)}</button><textarea id="ai-in" rows="1" placeholder="${esc(t('aiPh'))}" aria-label="${t('aiChat')}">${esc(aiDraft)}</textarea>${srOk?`<button class="sec ic" id="ai-mic" data-a="aimic" aria-label="${t('aiMic')}">${lic('mic',18)}</button>`:''}<button class="pri snd" data-a="aisend" aria-label="send">↑</button></div><input type="file" id="ai-file" accept="image/*" hidden></div>`+panel;
 }
@@ -7096,23 +7194,47 @@ function aiTreeLife(){
 }
 /* Tapping the tree: a burst of ✦ stars plus a happy bounce. The
    star spans remove themselves; nothing is stored anywhere. */
-function aiTreeTap(wrap){
-  if(_aiRM())return;
-  const svg=wrap.querySelector('.aitree');
-  if(svg){svg.classList.add('happy');setTimeout(()=>svg.classList.remove('happy'),950)}
-  for(let i=0;i<9;i++){
+function aiStarBurst(wrap,n,dMin,dVar,fMin,fVar){
+  for(let i=0;i<n;i++){
     const s=document.createElement('span');s.className='aistar';s.textContent='✦';
-    const ang=(i/9)*Math.PI*2+Math.random()*0.5,dist=44+Math.random()*30;
+    const ang=(i/n)*Math.PI*2+Math.random()*0.5,dist=dMin+Math.random()*dVar;
     s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
     s.style.setProperty('--dy',(Math.sin(ang)*dist-14)+'px');
-    s.style.fontSize=(11+Math.random()*9)+'px';
+    s.style.fontSize=(fMin+Math.random()*fVar)+'px';
     wrap.appendChild(s);
     setTimeout(()=>s.remove(),900);
   }
 }
+function aiTreeTap(wrap){
+  if(_aiRM())return;
+  const svg=wrap.querySelector('.aitree');
+  if(svg){svg.classList.add('happy');setTimeout(()=>svg.classList.remove('happy'),950)}
+  /* v73 item 1: the mini tree bursts fewer, tighter stars. */
+  if(wrap.classList.contains('mini'))aiStarBurst(wrap,6,20,18,9,5);
+  else aiStarBurst(wrap,9,44,30,11,9);
+}
+/* v73 item 1: when a reply LANDS, the tree cheers — happy face
+   (which also plays the aiHappy bounce) plus a few small stars,
+   held ~1.5s, then the face returns to its ambient blink cycle.
+   aiSendText sets aiCheerT on the success path only (never for
+   error bubbles); bindAI consumes it after the reply's render. */
+let aiCheerT=false;
+function aiTreeCheer(){
+  if(_aiRM())return;
+  const wrap=document.querySelector('.aiwrap .aitreewrap');if(!wrap)return;
+  const svg=wrap.querySelector('.aitree');if(!svg)return;
+  svg.classList.add('happy');
+  aiStarBurst(wrap,5,18,16,9,5);
+  setTimeout(()=>svg.classList.remove('happy'),1500);
+}
 function bindAI(){
   const tw=document.querySelector('.aitreewrap.big');
   if(tw)tw.addEventListener('click',()=>aiTreeTap(tw));
+  /* v73 item 1: the header mini tree is tappable too, and a reply
+     that landed with this render gets its cheer now. */
+  const twm=document.querySelector('.aitreewrap.mini');
+  if(twm)twm.addEventListener('click',()=>aiTreeTap(twm));
+  if(aiCheerT){aiCheerT=false;setTimeout(aiTreeCheer,80)}
   aiTreeLife();
   const inp=$('ai-in');
   if(inp){
@@ -7195,6 +7317,7 @@ async function aiSendText(text,img){
     const acts=aiMarkDups((Array.isArray(res.actions)?res.actions:[]).map(aiSanitize).filter(Boolean));
     const srcs=(Array.isArray(res.sources)?res.sources:[]).filter(s=>s&&typeof s.url==='string'&&/^https?:\/\//i.test(s.url)).slice(0,6).map(s=>({title:String(s.title||s.url).slice(0,120),url:String(s.url).slice(0,500)}));
     aiMsgs.push({r:'a',text:String(res.reply||''),...(acts.length?{actions:acts,astate:'pending'}:{}),...(srcs.length?{sources:srcs}:{})});
+    aiCheerT=true; /* v73 item 1: a real reply landed — the tree cheers after this render */
   }catch(e){
     const c=e&&e.code;
     aiMsgs.push({r:'a',text:c==='setup'?t('aiSetup'):c==='quota'?t('aiQuotaOut'):c==='searchfail'?t('aiSearchFail'):c==='imgfail'?t('aiImgFail'):c==='net'?t('aiNeedNet'):c==='auth'?t('aiAuth'):t('aiErr')});
