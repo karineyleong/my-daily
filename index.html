@@ -2406,7 +2406,7 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
       :(myInvites.length?myInvites.map(invRow).join(''):`<p class="meta">${t('invNone')}</p>`)
         /* v74 item 2b: 所屬日曆 + 共享頁面 wrapped as ONE group
            (.invgrp) directly above the generate button. */
-        +``<div class="row"><button class="pri" data-a="invgen" data-scope="cal">${t('invGenCal')}</button></div><div class="row"><button class="pri" data-a="invgen" data-scope="comm">${t('invGenComm')}</button></div>`)
+        +`<div class="row"><button class="pri" data-a="invgen" data-scope="cal">${t('invGenCal')}</button></div><div class="row"><button class="pri" data-a="invgen" data-scope="comm">${t('invGenComm')}</button></div>`)
     +(inviteV56?`<label for="inv-join">${t('joinCal')}</label><div class="tbar"><input id="inv-join" type="text" maxlength="12" placeholder="CODE" style="text-transform:uppercase"><button class="pri" data-a="invjoin">${t('joinBtn')}</button></div>`:'')
     +`</div>`;
   /* v69 item 7: the AI-memory management card no longer lives in
