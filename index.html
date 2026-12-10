@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
    is neutralised for input / textarea / select only. Buttons keep
    their focus indicator; desktop keeps everything; a field's
    resting border is never touched. */
-@media (max-width:1023px){input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible{outline:none}}
+input:focus,input:focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible{outline:none}
 input[type=range]{width:100%;accent-color:var(--ac)}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}.ic{padding:8px 12px;font-size:18px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
@@ -1453,6 +1453,11 @@ input.ined[type="date"]{font-weight:600}
   .hdesk-l .tt{min-width:118px}
   .hdesk-l .tt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:break-word}
   .hdesk-l .stk{margin-left:auto}
+  .hdesk{align-items:stretch}.hdesk-l .calhd,.hdesk-r .hd{min-height:52px;align-items:center}
+  .hdesk-r .hd{margin:0}
+  dialog .tbar{gap:10px;align-items:center}dialog .tbar>*{margin:0}
+  dialog label{display:block;margin:14px 0 6px}
+  dialog .acts{gap:10px;align-items:center}
   .pdesk-l .pttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:break-word}
   .ptool{flex-wrap:nowrap}
   .ptool .prail{flex:1 1 auto;min-width:0}
@@ -2287,8 +2292,8 @@ function listFor(vw){
   else{
     let p=pool();
     if(vw==='today')p=p.filter(todayP);else if(vw==='tomorrow')p=p.filter(tmrP);else if(vw==='inbox')p=p.filter(x=>!x.category_id);else if(vw!=='all')p=p.filter(x=>x.category_id===vw);
-    if(vw==='all'||vw==='today'){ov=p.filter(isOv).sort(cmpDue);p=p.filter(x=>!isOv(x))}
-    items=p.sort(cmpDue);
+    if(vw==='all'||vw==='today'){ov=p.filter(isOv).sort((a,b)=>(b.importance-a.importance)||cmpDue(a,b));p=p.filter(x=>!isOv(x))}
+    items=p.sort((a,b)=>(b.importance-a.importance)||cmpDue(a,b));
   }
   const sec=ov.length?`<div class="card"><div class="ovh"><b>${t('overdue')}</b><button class="lnk" data-a="pst">${t('postpone')}</button><button class="lnk" data-a="ovt">${ov.length} ${ovOpen?'▾':'▸'}</button></div>${ovOpen?ov.map(x=>row(x)).join(''):''}</div>`:'';
   // v41: an empty task view renders NOTHING (the old "還沒有待辦…" hint card
@@ -5616,7 +5621,7 @@ function habitHTML(){
     const dots=`<span class="hwdots">${wkD.map(d=>{const ds=ymd(d),av=amt(h,ds);return `<i class="hwd${av>=(h.goal||1)?' on':av>0?' part':''}${ds===today?' td':''}"></i>`}).join('')}</span>`;
     return hswpWrap(h.id,`<div class="task" style="--hc:${esc(h.color||'#1E88E5')}">
 <div class="tt" data-a="hview" data-id="${h.id}"><b>${hIconHTML(h.icon,20)} ${esc(h.name)}</b><div class="meta rw">${h.goal?`<span>${a}/${h.goal}${h.unit?' '+esc(h.unit):''}</span>`:''}${h.target_days?`<span>${lic('target',13)} ${new Set(hlogs.filter(l=>l.habit_id===h.id).map(l=>l.log_date)).size}/${h.target_days}</span>`:''}</div></div>
-${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" aria-label="focus">${lic('play',14)}</button>`:''}${h.goal&&h.goal>1?`<button class="sec ic" data-a="hminus" data-id="${h.id}" aria-label="-1">−</button><b>${a}/${h.goal}${h.unit?' '+esc(h.unit):''}</b>`:''}${h.goal?`<button class="sec ic" data-a="hplus" data-id="${h.id}" aria-label="+1">${lic('plus',16)}</button>`:''}${dots}<div class="stk"><b>${streak(h)}${t('days')}</b><span>${t('streak')}</span></div></div>`)};
+${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" aria-label="focus">${lic('play',14)}</button>`:''}${h.goal&&h.goal>1?`<button class="sec ic" data-a="hminus" data-id="${h.id}" aria-label="-1">−</button><span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;min-width:34px"><b>${a}/${h.goal}</b>${h.unit?`<small style="font-size:11px;color:var(--mut)">${esc(h.unit)}</small>`:''}</span>`:''}${h.goal?`<button class="sec ic" data-a="hplus" data-id="${h.id}" aria-label="+1">${lic('plus',16)}</button>`:''}${dots}<div class="stk"><b>${streak(h)}${t('days')}</b><span>${t('streak')}</span></div></div>`)};
   const wdays=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d});
   const strip=act.length?`<div class="card wstrip">${wdays.map(d=>{const ds=ymd(d),sc=act.filter(h=>hSched(h,d)),cnt=sc.filter(h=>amt(h,ds)>0).length,pct=sc.length?cnt/sc.length:0,isT=ds===today;
     return `<div class="wd"><span>${WK[lang][(d.getDay()+6)%7]}</span>${pct>=1?`<span class="hd2 full${isT?' tdy':''}" style="background:var(--ac)">${d.getDate()}</span>`:`<span class="hd2${isT?' tdy':''}">${ringPct(pct,'#1E88E5')}<b>${d.getDate()}</b></span>`}</div>`}).join('')}</div>`:'';
@@ -5629,7 +5634,7 @@ ${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" 
      only while non-empty. Phone list and desktop left pane share
      this markup, so both get the behaviour. */
   const doneT=actT.filter(done),openT=actT.filter(h=>!done(h));
-  const groups=(openT.length?`<div class="ghd"><b>${t('hOpenGrp')}</b><span class="meta">${openT.length}</span></div><div class="card hcard" style="background:#EEF1F4">${openT.map(rowH).join('')}</div>`:'')+(rest.length?`<div class="ghd"><b>${t('restToday')}</b><span class="meta">${rest.length}</span></div><div class="card hcard">${rest.map(h=>`<div class="task" style="--hc:${esc(h.color||'#1E88E5')};opacity:.55"><div class="tt" data-a="hview" data-id="${h.id}"><b>${hIconHTML(h.icon,20)} ${esc(h.name)}</b></div>${h.goal&&h.goal>1?`<button class="sec ic" data-a="hminus" data-id="${h.id}" aria-label="-1">−</button><b>${amt(h,today)}/${h.goal}${h.unit?' '+esc(h.unit):''}</b><button class="sec ic" data-a="hplus" data-id="${h.id}" aria-label="+1">${lic('plus',16)}</button>`:''}${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" aria-label="focus">${lic('play',14)}</button>`:''}<div class="stk"><b>${streak(h)}${t('days')}</b><span>${t('streak')}</span></div></div>`).join('')}</div>`:'')+(doneT.length?`<div class="ghd"><b>${t('hDoneGrp')}</b><span class="meta">${doneT.length}</span></div><div class="card hcard">${doneT.map(rowH).join('')}</div>`:'');
+  const groups=['am','pm','night','any'].map(k=>{const gs=openT.filter(h=>(h.slot||'any')===k);return gs.length?`<div class="ghd"><b>${t('slot_'+k)}</b><span class="meta">${gs.length}</span></div><div class="card hcard">${gs.map(rowH).join('')}</div>`:''}).join('')+(rest.length?`<div class="ghd"><b>${t('restToday')}</b><span class="meta">${rest.length}</span></div><div class="card hcard">${rest.map(h=>`<div class="task" style="--hc:${esc(h.color||'#1E88E5')};opacity:.55"><div class="tt" data-a="hview" data-id="${h.id}"><b>${hIconHTML(h.icon,20)} ${esc(h.name)}</b></div>${h.goal&&h.goal>1?`<button class="sec ic" data-a="hminus" data-id="${h.id}" aria-label="-1">−</button><span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;min-width:34px"><b>${amt(h,today)}/${h.goal}</b>${h.unit?`<small style="font-size:11px;color:var(--mut)">${esc(h.unit)}</small>`:''}</span><button class="sec ic" data-a="hplus" data-id="${h.id}" aria-label="+1">${lic('plus',16)}</button>`:''}${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" aria-label="focus">${lic('play',14)}</button>`:''}<div class="stk"><b>${streak(h)}${t('days')}</b><span>${t('streak')}</span></div></div>`).join('')}</div>`:'')+(doneT.length?`<div class="ghd"><b>${t('hDoneGrp')}</b><span class="meta">${doneT.length}</span></div><div class="card hcard">${doneT.map(rowH).join('')}</div>`:'')+(openT.length?`<div class="ghd"><b>${t('hOpenGrp')}</b><span class="meta">${openT.length}</span></div><div class="card hcard" style="background:#EEF1F4">${openT.map(rowH).join('')}</div>`:'');
   // v39: header mirrors the calendar top row (.calhd): square drawer button
   // left, page title centred, square slot on the right.
   // v40: the right slot holds two symbol buttons (stats panel / list page)
@@ -5660,7 +5665,7 @@ function habitDetail(hid,bare){
   const maxV=Math.max(goal||0,...mLogs.map(l=>+l.amount||1),1);
   const bars=[...Array(isCurM?new Date().getDate():n)].map((_,i)=>{const a=amtD(ymd(new Date(y,mo,i+1)));return `<span class="bcol"><span class="bval">${a>0?a+(h.unit?' '+esc(h.unit):''):''}</span><span class="bstem"><i style="height:${a?Math.max(4,Math.round(a/maxV*100)):0}%"></i></span><span class="bdate">${i+1}</span></span>`}).join(''); // v61 item 8: value above each bar, date below; columns scroll sideways when the month is long
   const a0=amtD(today),tile=(lb,v)=>`<div class="stat"><span>${lb}</span><b>${v}</b></div>`;
-  return (bare?'':drawer())+`<div class="hd"><span>${deskMQ()?'':`<button class="sec ic" data-a="hback" aria-label="‹">‹</button> `}<button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button></span><span></span></div>
+  return (bare?'':drawer())+`<div class="hd"><span>${deskMQ()?'':`<button class="sec ic" data-a="hback" aria-label="‹">‹</button> <button class="sec ic" data-a="dr" aria-label="${t('menu')}">${lic('menu',18)}</button>`}</span><span></span></div>
 ${bare?`<div class="hdname">${hIconHTML(h.icon,22)} <b>${esc(h.name)}</b></div>`:''}<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>${t('ctoday')}：${goal?a0+' / '+goal+(h.unit?' '+esc(h.unit):''):(a0?'✓':'—')}</b><span>${goal?`<button class="sec ic" data-a="hamt" data-v="-1" data-id="${h.id}" aria-label="−">${lic('minus',16)}</button> <button class="sec ic" data-a="hamt" data-v="1" data-id="${h.id}" aria-label="＋">${lic('plus',16)}</button>`:`<button class="sec" data-a="htog" data-id="${h.id}">${a0?t('cancel'):t('chk')}</button>`}</span></div></div>
 <div class="card"><div class="cm"><button class="sec ic" data-a="hmo" data-v="-1" aria-label="‹">‹</button><b>${new Date(y,mo,1).toLocaleDateString(LOC[lang],{year:'numeric',month:'long'})}</b><button class="sec ic" data-a="hmo" data-v="1" aria-label="›">›</button></div>
 <div class="cw">${[...WK[lang]].map(w=>`<span>${w}</span>`).join('')}</div><div class="hcg">${cells}</div></div>
