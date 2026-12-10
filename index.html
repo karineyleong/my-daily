@@ -1453,6 +1453,12 @@ input.ined[type="date"]{font-weight:600}
   .hdesk-l .tt{min-width:118px}
   .hdesk-l .tt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal;overflow-wrap:break-word}
   .hdesk-l .stk{margin-left:auto}
+  .card .swp{border-bottom:.5px solid var(--ln)}.card .swp:last-child{border-bottom:0}
+  .card>.task{border-bottom:.5px solid var(--ln)}.card>.task:last-child{border-bottom:0}
+  .swp.open .swp-bg,.swp.swiping .swp-bg{background:transparent}
+  .swp-act{color:var(--ac)}.swp-del{color:var(--del)}
+  @media(min-width:1024px){.swp-bg{display:none!important}.swp-in{transform:none!important}
+  .pdesk{position:relative}.pdesk-r .hd{position:absolute;top:-58px;right:0;margin:0}}
   .hdesk{align-items:stretch}.hdesk-l .calhd,.hdesk-r .hd{min-height:52px;align-items:center}
   .hdesk-r .hd{margin:0}
   dialog .tbar{gap:10px;align-items:center}dialog .tbar>*{margin:0}
@@ -3615,7 +3621,7 @@ function planTaskRow(x){
      delete buttons, so plan tasks are fully manageable in place. */
   const noteH=x.note?(safeLink(x.note)&&/^https?:\/\//i.test(String(x.note).trim())?`<a href="${esc(safeLink(x.note))}" target="_blank" rel="noopener">${esc(x.note)}</a>`:esc(x.note)):'';
   const det=[x.due_at?`<span data-a="tdate" data-id="${x.id}">${esc(fmtDue(x.due_at))}</span>`:'',noteH].filter(Boolean).join(' · ');
-  return `<div class="task"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="ptask" data-id="${x.id}"${x.done?' checked':''}><div class="tt">${ttl}${det?`<div class="pdet">${det}</div>`:''}</div><button type="button" class="sec ic" data-a="ptedit2" data-id="${x.id}" aria-label="${t('edit')}">${lic('edit',14)}</button><button type="button" class="sec ic" data-a="ptdel2" data-id="${x.id}" aria-label="${t('del')}">${lic('trash',14)}</button></div>`;
+  return `<div class="task"><input type="checkbox" class="pc" style="--pc:#8A96A0" data-a="ptask" data-id="${x.id}"${x.done?' checked':''}><div class="tt" data-a="ptedit2" data-id="${x.id}">${ttl}${det?`<div class="pdet">${det}</div>`:''}</div></div>`;
 }
 function planDetailHTML(p,bare){
   // v46 (item 6): the detail task list uses the SAME cmpDue order as the
@@ -3630,7 +3636,7 @@ function planDetailHTML(p,bare){
 <div class="card tap" data-a="pedit" data-id="${p.id}" role="button" tabindex="0" aria-label="${t('edit')}"><b style="font-size:19px">${esc(p.title)}</b>${info}${p.image?`<img class="pimg" src="${p.image}" alt="">`:''}${pr.ts.length?`<div class="pbar"><i style="width:${pr.pct}%"></i></div>`:''}</div>
 ${M.tasks?`<div class="card"><b>${t('pTasks')}</b>${ts.length?ts.map(planTaskRow).join(''):`<p class="meta">—</p>`}</div>`:''}
 ${M.funds?`<div class="card"><b>${t('pFunds')}</b>${fes.length?fes.map(f=>`<div class="task"><span class="tag" style="background:${f.kind==='in'?'#E3F2E6':'#FDE8E8'}">${f.kind==='in'?t('pIn'):t('pOut')}</span><div class="tt"><b>${esc(f.content||'')}</b><div class="meta">${esc(f.entry_date||'')}</div></div><b>${(+f.amount||0).toLocaleString()} ${esc(f.currency||'JPY')}</b></div>`).join(''):`<p class="meta">—</p>`}</div>${curs.map(c=>finPie(fes.filter(f=>(f.currency||'JPY')===c).map(f=>({...f,_k:f.content||'—'})),t('pOut')+' · '+c,'out')).join('')}`:''}
-<div class="card"><div class="row"><button class="sec ic" data-a="pedit" data-id="${p.id}" aria-label="${t('edit')}">${lic('edit',18)}</button><button class="sec ic" data-a="pdel" data-id="${p.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div></div>`;
+<div class="row" style="margin:4px 2px"><button class="sec ic" data-a="pedit" data-id="${p.id}" aria-label="${t('edit')}">${lic('edit',18)}</button><button class="sec ic" data-a="pdel" data-id="${p.id}" aria-label="${t('del')}">${lic('trash',18)}</button></div>`;
 }
 function finHTML(){
   if(planErr)return drawer()+`<div class="card"><p class="meta">${t('planSql')}</p></div>`;
@@ -5853,7 +5859,7 @@ function openSheet(id,pid){
 <div class="tbar"><input id="f-dd" type="date" value="${x.due_at?toL(x.due_at).slice(0,10):''}" aria-label="${t('due')}"><input id="f-dt" type="time" value="${x.due_at?toL(x.due_at).slice(11,16):'00:00'}" aria-label="${t('due')}"><select id="f-i" aria-label="${t('imp')}">${[3,2,1,0].map(v=>`<option value="${v}"${x.importance===v?' selected':''}>🚩 ${t(['impN0','impL','impM','impH'][v])}</option>`).join('')}</select></div>
 <div class="tbar"><select id="f-c" aria-label="${t('cat')}"><option value="">${t('inbox')}</option>${cats.map(c=>`<option value="${c.id}"${x.category_id===c.id?' selected':''}>${esc((c.icon||'')+' '+c.name)}</option>`).join('')}</select><button class="pri snd" id="f-s" aria-label="${t('save')}">↑</button></div>
 ${id&&!hasK?`<label for="f-p">${t('prog')}：<span id="pv">${x.progress||0}</span>%</label><input id="f-p" type="range" min="0" max="100" step="5" value="${x.progress||0}" oninput="document.getElementById('pv').textContent=this.value">`:''}
-${id?`<div class="row">${x.parent_id?'':`<button class="sec" id="f-sub">＋ ${t('sub')}</button>`}${x.done?`<button class="sec" id="f-share">${lic('share',14)} ${t('shareToComm')}</button>`:''}<button class="sec ic" id="f-del" aria-label="${t('del')}">${lic('trash',18)}</button></div>`:''}`;
+${id?`<div class="row"><button class="sec" id="f-copy">${lic('copy',14)} ${t('copy')}</button>${x.parent_id?'':`<button class="sec" id="f-sub">＋ ${t('sub')}</button>`}${x.done?`<button class="sec" id="f-share">${lic('share',14)} ${t('shareToComm')}</button>`:''}<button class="sec ic" id="f-del" aria-label="${t('del')}">${lic('trash',18)}</button></div>`:''}`;
   let tic=x.icon||'';
   dlg.querySelectorAll('[data-tic]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();tic=tic===b.dataset.tic?'':b.dataset.tic;dlg.querySelectorAll('[data-tic]').forEach(z=>z.classList.toggle('on',z.dataset.tic===tic));const lb=dlg.querySelector('#f-igv');if(lb)lb.textContent=t('iconL')+'：'+(tic||'—')}));
   $('f-s').onclick=async()=>{
@@ -5872,6 +5878,7 @@ ${id?`<div class="row">${x.parent_id?'':`<button class="sec" id="f-sub">＋ ${t(
     dlg.close();render();
   };
   if($('f-del'))$('f-del').onclick=async()=>{if(!confirm(t('confirmDel')))return;const{error}=await sb.from('tasks').delete().eq('id',id);if(error)return alert(error.message);const gone=[id,...kids(id).map(k=>k.id)];tasks=tasks.filter(y=>!gone.includes(y.id));dlg.close();render()};
+  if($('f-copy'))$('f-copy').onclick=async()=>{try{await navigator.clipboard.writeText(($('f-t').value||'')+($('f-n').value?'\n'+$('f-n').value:''));say(t('copied2'))}catch(e){}};
   if($('f-sub'))$('f-sub').onclick=()=>{dlg.close();openSheet(null,id)};
   if($('f-share'))$('f-share').onclick=()=>{const z=tasks.find(y=>y.id===id);dlg.close();if(z)openCommShare({kind:'task',payload:{title:z.title,due:z.due_at?toL(z.due_at).slice(0,10):null}})};
   dlg.showModal();$('f-t').focus();
@@ -6878,12 +6885,11 @@ function commListHTML(){
       return `<button class="rchip${mine?' on':''}" data-creact="${e}" data-id="${p.id}">${e}${rs.length?` ${rs.length}`:''}</button>`};
     return `<div class="card cpost"><div class="rw"><b>${esc(dispAuthor(p.author_name,p.user_id))}</b><span class="meta">${actTime(p.created_at)}</span>${p.user_id===me?`<button class="sec ic" data-cpdel="${p.id}" aria-label="${t('del')}">${lic('trash',14)}</button>`:''}</div>`
     +commCardHTML(p)
-    +`<div class="rrow">${REACTS.map(rBtn).join('')}</div>`
     /* v72 item 4: the comment area is ALWAYS open — existing comments
        first (oldest → newest, as loaded), then the input box + send
        button at the bottom of every post card. No tap-to-open. The
        send/delete bindings in bindCommList are unchanged. */
-    +`<div class="cmtlist">${cmts.length?cmts.map(c=>`<div class="cmt"><div class="tt"><b>${esc(dispAuthor(c.author_name,c.user_id))}</b> <span class="meta">${actTime(c.created_at)}</span><div class="cmtb">${esc(c.body||'')}</div></div>${c.user_id===me?`<button class="sec ic" data-cedit="${c.id}" aria-label="${t('edit')}">${lic('edit',14)}</button><button class="sec ic" data-cdel2="${c.id}" aria-label="${t('del')}">${lic('trash',14)}</button>`:''}</div>`).join(''):`<p class="meta">${t('cmtEmpty')}</p>`}<div class="tbar"><input type="text" maxlength="300" placeholder="${t('cmtPh')}" data-cin="${p.id}"><button class="pri" data-csend="${p.id}">${t('cmtSend')}</button></div></div>`
+    +`<div class="cmtlist">${cmts.length?cmts.map(c=>`<div class="cmt"><div class="tt"><b>${esc(dispAuthor(c.author_name,c.user_id))}</b> <span class="meta">${actTime(c.created_at)}</span><div class="cmtb">${esc(c.body||'')}</div></div>${c.user_id===me?`<button class="sec ic" data-cedit="${c.id}" aria-label="${t('edit')}">${lic('edit',14)}</button><button class="sec ic" data-cdel2="${c.id}" aria-label="${t('del')}">${lic('trash',14)}</button>`:''}</div>`).join(''):`<p class="meta">${t('cmtEmpty')}</p>`}<div class="rrow">${REACTS.map(rBtn).join('')}</div><div class="tbar"><input type="text" maxlength="300" placeholder="${t('cmtPh')}" data-cin="${p.id}"><button class="pri" data-csend="${p.id}">${t('cmtSend')}</button></div></div>`
     +`</div>`;
   }).join('');
 }
