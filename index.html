@@ -676,7 +676,7 @@ dialog .dassign{margin:var(--sp3) 0}
    action buttons on the right edge, no painted backdrop. */
 .swp-bg.swpl-bg{justify-content:flex-end;align-items:stretch;background:transparent}
 .swp.open .swpl-bg,.swp.swiping .swpl-bg{background:transparent}
-.swp-act span{display:none}.swp-act{width:56px}.dlswp .swp-act span{display:none}
+.swp-act span{display:none}.swp-act{width:44px}.swp-act svg{width:16px;height:16px}.swp-del{padding:12px 10px}.swlbl{display:none}.dlswp .swp-act span{display:none}
 .swp-act{flex:none;width:76px;border:0;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0 4px}
 .swp-copy{background:var(--ac)}
 .swp-del2{background:var(--del)}
@@ -1359,7 +1359,7 @@ input.ined[type="date"]{font-weight:600}
   dialog.sheet .dlg-handle{display:none}
 }
 @media (hover:hover){
-  .swp.swpl:hover .swp-in{transform:translateX(-152px)}
+  .swp.swpl:hover .swp-in{transform:translateX(-112px)}
 }
 /* ===== v66: AI page full Gemini pass — soft gradient backdrop scoped
    to the AI page (a fixed ::before layer that only exists while the
@@ -1713,7 +1713,7 @@ Object.assign(T.en,{pickListT:'Add to which list?',addedTo:'Added to the list �
 Object.assign(T.zh,{diaTitlePh:'標題（選填）',diaSort:'排序',chooseDate:'選擇日期',pickDateHint:'請先選擇日期，便會顯示該日的預購清單。',manage:'管理',manageLists:'清單管理',schedWhen:'何時購買？',selN:'已選',shareChoose:'分享哪一份內容？',dupDayList:'這一天已有同名清單',notSaved:'無法儲存，請再試一次',planT:'預購',habitReport:'今日習慣報告',allDone:'今日全部完成 🎉',repForm:'報告形式',repCount:'次數',repWeek:'周數',repStreak:'連續統計',repTotal:'累計',pageVis:'頁面顯示',pageVisHint:'關閉的頁面會在底部導覽列隱藏，設定頁永遠保留。',lastPage:'最少要留一個頁面顯示',repGen:'生成報告',repNone:'今日未有已完成或進行中的習慣',shareEmpty:'沒有內容可分享',pcatTitle:'分類管理',pcatNew:'新分類',dupName:'這個名稱已存在',ntfTitle:'通知',ntfEmpty:'暫時沒有通知',ntfAllRead:'全部標為已讀',actNew:'新增了行程',actEdit:'修改了行程',actDel:'刪除了行程',actPost:'發佈了新帖文',actCmt:'留了言',actReact:'給了反應',actShare:'分享了',cmtPh:'寫留言…',cmtSend:'送出',cmtEmpty:'未有留言',socSql:'留言、反應與通知需要先在 Supabase 執行 sql-v56.sql',invTitle:'共享邀請碼',invSql:'個人邀請碼需要先在 Supabase 執行 sql-v56.sql',invNone:'尚未生成',invGen:'生成邀請碼',invRegen:'重新生成',invAuto:'生成時會自動建立一個共享日曆',invRoleNote:'使用這個邀請碼加入的人會成為檢視者',invReady:'邀請碼已生成 ✓',invOwn:'這是你自己的邀請碼',defCalName:'我的共享日曆',confirmDelQ:'確定要刪除嗎？',userName:'用戶名',userNamePh:'在社群和共享日曆顯示的名字'});
 Object.assign(T.ja,{diaTitlePh:'タイトル（任意）',diaSort:'並び替え',chooseDate:'日付を選択',pickDateHint:'まず日付を選ぶと、その日の予約購入リストが表示されます。',manage:'管理',manageLists:'リスト管理',schedWhen:'いつ買う？',selN:'選択中',shareChoose:'何を共有しますか？',dupDayList:'その日には同名のリストがあります',notSaved:'保存できませんでした。もう一度お試しください',planT:'予約購入',habitReport:'今日の習慣レポート',allDone:'今日は全部完了 🎉',repForm:'レポート形式',repCount:'回数',repWeek:'週回数',repStreak:'連続記録',repTotal:'累計',pageVis:'ページ表示',pageVisHint:'オフにしたページは下のナビから隠れます。設定ページは常に表示されます。',lastPage:'最低1ページは表示が必要です',repGen:'レポートを作成',repNone:'今日は完了・進行中の習慣がまだありません',shareEmpty:'共有できる内容がありません',pcatTitle:'カテゴリ管理',pcatNew:'新しいカテゴリ',dupName:'その名前はすでにあります',ntfTitle:'通知',ntfEmpty:'通知はまだありません',ntfAllRead:'すべて既読にする',actNew:'予定を追加しました',actEdit:'予定を変更しました',actDel:'予定を削除しました',actPost:'新しい投稿をしました',actCmt:'コメントしました',actReact:'リアクションしました',actShare:'共有しました',cmtPh:'コメントを書く…',cmtSend:'送信',cmtEmpty:'コメントはまだありません',socSql:'コメント・リアクション・通知には、先に Supabase で sql-v56.sql の実行が必要です',invTitle:'共有招待コード',invSql:'個人招待コードには、先に Supabase で sql-v56.sql の実行が必要です',invNone:'未生成',invGen:'コードを作成',invRegen:'再作成',invAuto:'作成時に共有カレンダーを自動で作ります',invRoleNote:'このコードで参加した人は閲覧者になります',invReady:'招待コードを作成しました ✓',invOwn:'これはあなた自身の招待コードです',defCalName:'私の共有カレンダー',confirmDelQ:'削除しますか？',userName:'ユーザー名',userNamePh:'コミュニティや共有カレンダーで表示される名前'});
 Object.assign(T.en,{diaTitlePh:'Title (optional)',diaSort:'Sort',chooseDate:'Choose a date',pickDateHint:'Pick a date first — that day’s pre-order lists will show here.',manage:'Manage',manageLists:'Manage lists',schedWhen:'When to buy?',selN:'Selected',shareChoose:'Share which content?',dupDayList:'A list with that name already exists for that day',notSaved:'Could not save. Please try again.',planT:'Pre-order',habitReport:"Today's habit report",allDone:'All done today 🎉',repForm:'Report format',repCount:'Count',repWeek:'Weekly',repStreak:'Streak',repTotal:'Total',pageVis:'Pages shown',pageVisHint:'Hidden pages disappear from the bottom bar. Settings always stays.',lastPage:'Keep at least one page visible',repGen:'Create report',repNone:'No habits completed or in progress today yet',shareEmpty:'Nothing to share yet',pcatTitle:'Manage categories',pcatNew:'New category',dupName:'That name already exists',ntfTitle:'Notifications',ntfEmpty:'No notifications yet',ntfAllRead:'Mark all read',actNew:'added an event',actEdit:'edited an event',actDel:'deleted an event',actPost:'made a new post',actCmt:'commented',actReact:'reacted',actShare:'shared',cmtPh:'Write a comment…',cmtSend:'Send',cmtEmpty:'No comments yet',socSql:'Comments, reactions and notifications need sql-v56.sql to be run in Supabase first',invTitle:'Share invite code',invSql:'Personal invite codes need sql-v56.sql to be run in Supabase first',invNone:'Not generated yet',invGen:'Create code',invRegen:'Regenerate',invAuto:'A shared calendar will be created for you automatically',invRoleNote:'People joining with this code become Viewers',invReady:'Invite code ready ✓',invOwn:'This is your own invite code',defCalName:'My shared calendar',confirmDelQ:'Delete this?',userName:'Username',userNamePh:'Shown in Community and shared calendars'});
-Object.assign(T.zh,{hDoneGrp:'完成'});
+Object.assign(T.zh,{hDoneGrp:'完成',hOpenGrp:'未完成'});Object.assign(T.ja,{hOpenGrp:'未完了'});Object.assign(T.en,{hOpenGrp:'Not done'});
 Object.assign(T.zh,{dlRename:'改名',dlPin:'頂置'});
 Object.assign(T.zh,{commSearchPh:'搜尋帖文或作者',commNoHit:'找不到符合的帖文'});
 Object.assign(T.zh,{invGenCal:'生成日曆邀請碼',invGenComm:'生成社群邀請碼',invScCal:'日曆',invScopeLbl:'共享頁面',invNeedScope:'請至少選擇一個要共享的頁面',invSql71:'揀頁邀請碼需要先在 Supabase 執行 sql-v71.sql。執行之前，現有邀請碼與成員維持不變。'});
@@ -2398,7 +2398,7 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
      is run it is a one-line hint and nothing else changes. */
   const ownedCals=shareCals.filter(c=>c.role==='owner');
   const invSel=ownedCals.length?`<label for="inv-cal">${t('whichCal')}</label><select id="inv-cal" data-invcal="1">${ownedCals.map(c=>`<option value="${c.id}"${myInvites[0]&&myInvites[0].calendar_id===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}</select>`:`<p class="meta">${t('invAuto')}</p>`;
-  const invRow=v=>`<div class="invrow"><div class="invcode">${esc(v.code)}</div><p class="meta" style="text-align:center">${invScopeName(v.scope)}${ownedCals.length>1?' · '+esc(calName(v.calendar_id)||''):''}</p><div class="row"><button class="sec" data-a="invcopy" data-code="${esc(v.code)}">${t('copy')}</button><button class="sec" data-a="invshare" data-code="${esc(v.code)}">${t('shareBtn')}</button><button class="sec" data-a="invregen" data-code="${esc(v.code)}">${t('invRegen')}</button><button class="sec" data-a="invdel" data-code="${esc(v.code)}">${lic('trash',14)} ${t('del')}</button></div></div>`;
+  const invRow=v=>`<div class="invrow"><div class="invcode">${esc(v.code)}</div><p class="meta" style="text-align:center">${invScopeName(v.scope)}${ownedCals.length>1?' · '+esc(calName(v.calendar_id)||''):''}</p><div class="row"><button class="sec" data-a="invcopy" data-code="${esc(v.code)}">${t('copy')}</button><button class="sec" data-a="invshare" data-code="${esc(v.code)}">${t('shareBtn')}</button><button class="sec" data-a="invregen" data-code="${esc(v.code)}">${t('invRegen')}</button></div></div>`;
   const invCard=`<div class="card set-inv"><b>${lic('users',15)} ${t('invTitle')}</b>`
     +(!inviteV56?`<p class="meta">${t('invSql')}</p>`
       :!invV71?(myInvites.length?`<div class="invcode">${esc(myInvites[0].code)}</div><p class="meta" style="text-align:center">${t('invRoleNote')}</p>${invSel}<div class="row"><button class="sec" data-a="invcopy">${t('copy')}</button><button class="sec" data-a="invshare">${t('shareBtn')}</button><button class="sec" data-a="invregen">${t('invRegen')}</button></div>`
@@ -2406,7 +2406,7 @@ const setHTML0=()=>{const sup='Notification'in window,st=sup?Notification.permis
       :(myInvites.length?myInvites.map(invRow).join(''):`<p class="meta">${t('invNone')}</p>`)
         /* v74 item 2b: 所屬日曆 + 共享頁面 wrapped as ONE group
            (.invgrp) directly above the generate button. */
-        +`<div class="invgrp">${invSel}<p class="meta">${t('invRoleNote')}</p></div><div class="row"><button class="pri" data-a="invgen" data-scope="cal">${t('invGenCal')}</button></div><div class="row"><button class="pri" data-a="invgen" data-scope="comm">${t('invGenComm')}</button></div>`)
+        +``<div class="row"><button class="pri" data-a="invgen" data-scope="cal">${t('invGenCal')}</button></div><div class="row"><button class="pri" data-a="invgen" data-scope="comm">${t('invGenComm')}</button></div>`)
     +(inviteV56?`<label for="inv-join">${t('joinCal')}</label><div class="tbar"><input id="inv-join" type="text" maxlength="12" placeholder="CODE" style="text-transform:uppercase"><button class="pri" data-a="invjoin">${t('joinBtn')}</button></div>`:'')
     +`</div>`;
   /* v69 item 7: the AI-memory management card no longer lives in
@@ -2780,7 +2780,7 @@ function scopeFilterEvents(){
    section, and the calendar behaves exactly as in v55. In-app
    notifications only (no Web Push — that needs a server). ===== */
 let shareV56=false,evActs=[],actReads=new Set(),evSoc={cmts:[],reacts:[]};
-const REACTS=['👍','❤️','😮','😂','🙏'];
+const REACTS=['👍','❤️','😮','😂','🙏','🎉','👏','🔥','😢','😡','🥰','💪'];
 const actTime=ts=>{const d=new Date(ts);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const myName=cid=>{const m=calMembers.find(m=>m.calendar_id===cid&&session&&m.user_id===session.user.id);const dn=(m&&m.display_name)||'';/* v72 item 5 prep: a member-row display_name that is just an e-mail address (stored at create/join time when no name was set) must not shadow a username the user has since set — prefer uname in that case, so future posts/comments carry the name, never the address. */if(dn&&!/@/.test(dn))return dn;return uname||dn||(session?session.user.email:'')||''};
 /* v72 item 5 prep (display only, no data touched): how an author
@@ -2791,7 +2791,6 @@ const myName=cid=>{const m=calMembers.find(m=>m.calendar_id===cid&&session&&m.us
 const dispAuthor=(name,uid)=>{if(uid&&profNames[uid])return profNames[uid];const n=String(name||'');if(n&&!/@/.test(n))return n;if(!n&&uid){const m=calMembers.find(x=>x.user_id===uid);if(m&&m.display_name&&!/@/.test(m.display_name))return m.display_name;if(m&&m.display_name)return m.display_name.split('@')[0];return '—'}if(uid&&session&&uid===session.user.id&&uname)return uname;return n.split('@')[0]};
 const actUnread=()=>session?evActs.filter(a=>a.actor_id!==session.user.id&&!actReads.has(a.id)).length:0;
 async function loadShareSocial(){
-  shareV56=false;evActs=[];actReads=new Set();
   if(!shareCals.length)return;
   try{
     const pa=await sb.from('event_activity').select('id').limit(1);
@@ -2799,7 +2798,7 @@ async function loadShareSocial(){
     const pr=await sb.from('event_reactions').select('id').limit(1);
     if(pa.error||pc.error||pr.error)return; // sql-v56.sql not run yet — stay silent
     shareV56=true;
-    const a=await sb.from('event_activity').select('*').in('calendar_id',shareCals.filter(calScoped).map(c=>c.id)).order('created_at',{ascending:false}).limit(60);
+    const a=await sb.from('event_activity').select('*').in('calendar_id',shareCals.map(c=>c.id)).order('created_at',{ascending:false}).limit(60);
     if(!a.error)evActs=a.data||[];
     const r=await sb.from('event_activity_reads').select('activity_id').eq('user_id',session.user.id);
     if(!r.error)actReads=new Set((r.data||[]).map(x=>x.activity_id));
@@ -5637,7 +5636,7 @@ ${habV21&&h.timer_min?`<button class="sec ic" data-a="hfocus" data-id="${h.id}" 
   // instead of the done/total count; rows no longer carry a check box —
   // check-in lives on the swipe gestures (right = complete, left = undo).
   // Archived habits surface only in the list page's archived tab.
-  return drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="hreport" aria-label="${t('habitReport')}">${lic('note',20)}</button></span><span class="habttl">${t('habits')}</span><span class="habbtns"><button class="sec ic" data-a="hstats" aria-label="${t('stats')}">${lic('chart',20)}</button><button class="sec ic" data-a="hlistp" aria-label="${t('hListT')}">${lic('layout',20)}</button></span></div>`+(habitErr?`<div class="card"><p class="meta">${t('habitSql')}</p></div>`:act.length?strip+groups:`<div class="card"><p class="meta">${t('habitEmpty')}</p><b>${t('presets')}</b><div class="pchips">${PRESETS().map((p,i)=>`<button class="pchip" data-a="hpreset" data-v="${i}">${hIconHTML(p.icon,18)} ${esc(p.name)}${p.goal?' · '+p.goal+p.unit:''}</button>`).join('')}</div></div>`)+(habitErr?'':`<button class="fab" data-a="nhabit" aria-label="${t('newHabit')}">${lic('plus',26)}</button><button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`);
+  return drawer()+`<div class="calhd habhd"><span class="habbtns"><button class="sec ic" data-a="hreport" aria-label="${t('habitReport')}">${lic('note',20)}</button></span><span class="habttl">${t('habits')}</span><span class="habbtns"><button class="sec ic" data-a="hstats" aria-label="${t('stats')}">${lic('chart',20)}</button><button class="sec ic" data-a="hlistp" aria-label="${t('hListT')}">${lic('layout',20)}</button></span></div>`+(habitErr?`<div class="card"><p class="meta">${t('habitSql')}</p></div>`:act.length?strip+`<div class="card"><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:6px 8px">✓ ${t('hDoneGrp')} (${doneT.length})</th><th style="text-align:left;padding:6px 8px">○ ${t('hOpenGrp')} (${openT.length})</th></tr><tr><td style="vertical-align:top;padding:6px 8px">${doneT.map(h=>esc(h.name)).join('<br>')||'—'}</td><td style="vertical-align:top;padding:6px 8px">${openT.map(h=>esc(h.name)).join('<br>')||'—'}</td></tr></table></div>`+groups:`<div class="card"><p class="meta">${t('habitEmpty')}</p><b>${t('presets')}</b><div class="pchips">${PRESETS().map((p,i)=>`<button class="pchip" data-a="hpreset" data-v="${i}">${hIconHTML(p.icon,18)} ${esc(p.name)}${p.goal?' · '+p.goal+p.unit:''}</button>`).join('')}</div></div>`)+(habitErr?'':`<button class="fab" data-a="nhabit" aria-label="${t('newHabit')}">${lic('plus',26)}</button><button class="fab2" data-a="focus" aria-label="${t('focus')}">${lic('stopw',22)}</button>`);
 }
 function habitDetail(hid,bare){
   const h=habits.find(x=>x.id===hid);if(!h){hview=null;return habitHTML()}
@@ -5916,7 +5915,7 @@ const swpWrap=(kind,id,inner)=>`<div class="swp${kind==='task'?' tswp':''}" data
    pointer system below, direction-aware via the .swpl class; the
    page-back gesture is a RIGHT swipe and skips .swp zones anyway,
    so the two never fight. */
-const SWPL_W=152;
+const SWPL_W=112;
 const swpWrapEv=(id,inner)=>`<div class="swp swpl" data-kind="event" data-id="${id}"><div class="swp-bg swpl-bg"><button class="swp-act swp-copy" data-a="swcopy" data-id="${id}" tabindex="-1">${lic('copy',14)} ${t('copy')}</button><button class="swp-act swp-del2" data-a="swdel" data-kind="event" data-id="${id}" tabindex="-1">${lic('trash',14)} ${t('del')}</button></div><div class="swp-in">${inner}</div></div>`;
 /* v71: the pre-order list ROW (planRow) gets the same left-swipe
    treatment as event rows — a SIX-action tray （編輯標題 dlrename /
@@ -6064,7 +6063,7 @@ async function undoDelete(kind,snaps){
     // v73 item 2: on PHONE widths a TASK row also opens leftward,
     // onto its two bare icons (2×60px); desktop task rows keep the
     // original rightward strip, geometry untouched.
-    const wrap=inn.parentElement,mobT=wrap.dataset.kind==='task'&&_mobMQ(),lf=wrap.classList.contains('swpl')||mobT,W=mobT?120:lf?(wrap.classList.contains('dlswp')?(wrap.querySelector('.swp-bg')||{}).offsetWidth||360:(+wrap.dataset.swpw||SWPL_W)):(wrap.dataset.kind==='task'?152:96),sgn=lf?-1:1;
+    const wrap=inn.parentElement,mobT=wrap.dataset.kind==='task'&&_mobMQ(),lf=wrap.classList.contains('swpl')||mobT,W=mobT?88:lf?(wrap.classList.contains('dlswp')?(wrap.querySelector('.swp-bg')||{}).offsetWidth||360:(+wrap.dataset.swpw||SWPL_W)):(wrap.dataset.kind==='task'?152:96),sgn=lf?-1:1;
     const was=wrap.classList.contains('open');
     st={inn,wrap,lf,W,sgn,x0:e.clientX,y0:e.clientY,dx:was?sgn*W:0,base:was?sgn*W:0,lock:false,was};
   },{passive:true});
@@ -6878,7 +6877,7 @@ function commListHTML(){
        first (oldest → newest, as loaded), then the input box + send
        button at the bottom of every post card. No tap-to-open. The
        send/delete bindings in bindCommList are unchanged. */
-    +`<div class="cmtlist">${cmts.length?cmts.map(c=>`<div class="cmt"><div class="tt"><b>${esc(dispAuthor(c.author_name,c.user_id))}</b> <span class="meta">${actTime(c.created_at)}</span><div class="cmtb">${esc(c.body||'')}</div></div>${c.user_id===me?`<button class="sec ic" data-cdel2="${c.id}" aria-label="${t('del')}">${lic('trash',14)}</button>`:''}</div>`).join(''):`<p class="meta">${t('cmtEmpty')}</p>`}<div class="tbar"><input type="text" maxlength="300" placeholder="${t('cmtPh')}" data-cin="${p.id}"><button class="pri" data-csend="${p.id}">${t('cmtSend')}</button></div></div>`
+    +`<div class="cmtlist">${cmts.length?cmts.map(c=>`<div class="cmt"><div class="tt"><b>${esc(dispAuthor(c.author_name,c.user_id))}</b> <span class="meta">${actTime(c.created_at)}</span><div class="cmtb">${esc(c.body||'')}</div></div>${c.user_id===me?`<button class="sec ic" data-cedit="${c.id}" aria-label="${t('edit')}">${lic('edit',14)}</button><button class="sec ic" data-cdel2="${c.id}" aria-label="${t('del')}">${lic('trash',14)}</button>`:''}</div>`).join(''):`<p class="meta">${t('cmtEmpty')}</p>`}<div class="tbar"><input type="text" maxlength="300" placeholder="${t('cmtPh')}" data-cin="${p.id}"><button class="pri" data-csend="${p.id}">${t('cmtSend')}</button></div></div>`
     +`</div>`;
   }).join('');
 }
@@ -6888,7 +6887,7 @@ function commHTML(){
      same silent degradation: it renders only when the v56 social
      layer is on AND the user holds at least one calendar-scoped
      membership. */
-  const head=`<div class="calhd habhd"><span class="habbtns"></span><span class="habttl">${t('community')}</span><span class="habbtns">${shareV56&&shareCals.some(calScoped)?`<button class="sec ic ntfbtn" data-a="ntf" aria-label="${t('ntfTitle')}">${lic('bell',20)}${actUnread()?`<span class="ntbdg">${actUnread()>9?'9+':actUnread()}</span>`:''}</button>`:''}</span></div>`;
+  const head=`<div class="calhd habhd"><span class="habbtns"></span><span class="habttl">${t('community')}</span><span class="habbtns">${shareCals.length?`<button class="sec ic ntfbtn" data-a="ntf" aria-label="${t('ntfTitle')}">${lic('bell',20)}${actUnread()?`<span class="ntbdg">${actUnread()>9?'9+':actUnread()}</span>`:''}</button>`:''}</span></div>`;
   if(!commCircles().length)return `<div class="commwrap">${head}<div class="card"><p class="meta" style="line-height:1.7">${t('commNoCircle')}</p></div></div>`;
   if(!commV64)return `<div class="commwrap">${head}<div class="card"><p class="meta" style="line-height:1.7">${t('commSql')}</p></div></div>`;
   const cal=commCurCal();
@@ -6909,7 +6908,7 @@ function bindComm(){
   loadCommFeed();
   /* v75: bell badge refresh — reload activity (throttled) so new
      posts/comments/reactions show their unread count on the bell. */
-  if(Date.now()-(window._ntfAt||0)>30000){window._ntfAt=Date.now();const before=actUnread();loadShareSocial().then(()=>{if(tab==='comm'&&actUnread()!==before)render()})}
+  if(Date.now()-(window._ntfAt||0)>30000){window._ntfAt=Date.now();const before=actUnread();loadShareSocial().then(()=>{if(tab==='comm')render()})}
 }
 /* The post-list bindings, split out so the search filter's
    in-place repaint can rebind the fresh rows (v71 item 9). */
@@ -6921,7 +6920,7 @@ function bindCommList(){
   document.querySelectorAll('[data-csend]').forEach(b=>b.onclick=async()=>{const pid=b.dataset.csend,inp=document.querySelector(`[data-cin="${pid}"]`),body=inp?inp.value.trim():'';if(!body)return;
     const{data,error}=await sb.from('community_comments').insert({post_id:pid,calendar_id:commCal,user_id:session.user.id,author_name:myName(commCal),body}).select().single();if(error)return alert(error.message);commCmts.push(data);logCommAct(commCal,'comment',body);render()});
   document.querySelectorAll('[data-cpdel]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDelQ')))return;const{error}=await sb.from('community_posts').delete().eq('id',b.dataset.cpdel);if(error)return alert(error.message);commPosts=commPosts.filter(x=>x.id!==b.dataset.cpdel);render()});
-  document.querySelectorAll('[data-cdel2]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDelQ')))return;const{error}=await sb.from('community_comments').delete().eq('id',b.dataset.cdel2);if(error)return alert(error.message);commCmts=commCmts.filter(x=>x.id!==b.dataset.cdel2);render()});
+  document.querySelectorAll('[data-cedit]').forEach(b=>b.onclick=async()=>{const c=commCmts.find(x=>x.id===b.dataset.cedit);if(!c)return;const v=prompt(t('edit'),c.body||'');if(v===null||!v.trim())return;const{error}=await sb.from('community_comments').update({body:v.trim()}).eq('id',c.id);if(error)return alert(error.message);c.body=v.trim();render()});document.querySelectorAll('[data-cdel2]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDelQ')))return;const{error}=await sb.from('community_comments').delete().eq('id',b.dataset.cdel2);if(error)return alert(error.message);commCmts=commCmts.filter(x=>x.id!==b.dataset.cdel2);render()});
 }
 /* The ONE door into the feed for app content. Always a confirmation
    sheet first; nothing publishes without the tap. */
