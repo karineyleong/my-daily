@@ -5903,7 +5903,7 @@ function openList(kind){kind=kind||'task';
 let lastDone=null,undoT=null;
 function showUndo(){hideUndo();const b=document.createElement('button');b.id='undobtn';b.innerHTML='↩';b.title='Undo';b.style.cssText='position:fixed;left:16px;bottom:104px;z-index:60;width:52px;height:52px;border-radius:50%;background:var(--card,#fff);color:var(--ac,#0a84c6);border:1px solid var(--ln,#dde);font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,.15);cursor:pointer';b.onclick=async()=>{if(lastDone){await setDone(lastDone,false);lastDone=null}hideUndo()};document.body.appendChild(b);undoT=setTimeout(hideUndo,8000)}
 function hideUndo(){const b=document.getElementById('undobtn');if(b)b.remove();if(undoT)clearTimeout(undoT)}
-const VAPID_PUBLIC_KEY=''; /* TODO: fill after generating VAPID keys */
+const VAPID_PUBLIC_KEY='BA_CJNwtnlk44mNLeKH0iY1VYR7RubTAf4FOTjS5mQdW15j3wNITljClyliDMZIl39a8fiXrroCSThueoh2E2vQ';
 function b64u(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function enablePush(){
   if(!('serviceWorker'in navigator)||!('PushManager'in window)){alert(t('notifNo'));return}
