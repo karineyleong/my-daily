@@ -1624,11 +1624,11 @@ input.ined[type="date"]{font-weight:600}
 .homedate2{text-align:center;color:#6E8CA0;font-size:13px;font-weight:800;letter-spacing:.16em;margin-top:6px}
 .homeyou{display:block;border-bottom:0;font-family:inherit;margin:7px 0 17px;text-align:center;font-size:27px;line-height:1.25;letter-spacing:.02em;color:#333D45;font-weight:800}
 .daycard-wrap{perspective:1400px;margin-bottom:14px}
-.daycard{position:relative;height:548px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.3,1);cursor:pointer;user-select:none;-webkit-user-select:none}
+.daycard{position:relative;height:548px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;transition:transform .75s cubic-bezier(.3,.7,.3,1);cursor:pointer;user-select:none;-webkit-user-select:none}
 .daycard.flipped{transform:rotateY(180deg)}
-.dc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:rgba(253,252,249,.96);border:1.5px solid rgba(203,214,220,.72);border-radius:30px;padding:14px;box-shadow:0 18px 42px rgba(86,105,116,.16);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.dc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);-webkit-transform:translateZ(0);background:rgba(253,252,249,.96);border:1.5px solid rgba(203,214,220,.72);border-radius:30px;padding:14px;box-shadow:0 18px 42px rgba(86,105,116,.16);display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
 .dc-face:before{content:"";position:absolute;inset:7px;border:1px solid rgba(196,160,106,.22);border-radius:24px;pointer-events:none;z-index:4}
-.dc-back{transform:rotateY(180deg)}
+.dc-back{transform:rotateY(180deg) translateZ(0);-webkit-transform:rotateY(180deg) translateZ(0);visibility:hidden}
 .dc-art{flex:1;min-height:0;border-radius:22px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.88) 0 20%,rgba(244,236,222,.72) 42%,transparent 68%),linear-gradient(155deg,#EAF0E8 0%,#F4ECDE 52%,#EFDCD8 100%)}
 .dc-art:after{content:"";position:absolute;left:58px;right:58px;bottom:31px;height:24px;border-radius:50%;background:rgba(122,105,82,.13);filter:blur(2px)}
 .dc-art .aitree{position:absolute;left:50%;bottom:31px;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 8px 8px rgba(91,116,78,.14))}
@@ -1660,9 +1660,9 @@ input.ined[type="date"]{font-weight:600}
 .dc-nodata{color:#8B9299;font-size:13px;font-weight:700}
 .dc-summary{margin:16px 8px 0;padding:13px 15px;border-radius:16px;background:#F4ECDE;color:#6F5C42;font-size:14px;line-height:1.6}
 .dc-summary b{color:#8A6D4A}
-.mdcard-pop{position:relative;width:min(92vw,400px);height:min(82dvh,620px);perspective:1400px;animation:cardIn .95s cubic-bezier(.2,.9,.3,1.12)}
+.mdcard-pop{position:relative;width:min(92vw,400px);height:min(82dvh,620px);perspective:1400px;-webkit-perspective:1400px;animation:cardIn .8s cubic-bezier(.2,.9,.3,1.12)}
 .mdcard-pop .daycard{height:calc(100% - 34px)}
-@keyframes cardIn{0%{transform:perspective(900px) rotateY(100deg) rotate(-10deg) scale(.78) translateY(30px);opacity:0}55%{opacity:1}78%{transform:perspective(900px) rotateY(-9deg) rotate(2deg) scale(1.02)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1);opacity:1}}
+@keyframes cardIn{0%{transform:perspective(900px) rotateY(105deg) rotate(-12deg) scale(.68) translateY(46px);opacity:0}52%{opacity:1;transform:perspective(900px) rotateY(-16deg) rotate(3deg) scale(1.07) translateY(-10px)}76%{transform:perspective(900px) rotateY(7deg) rotate(-1deg) scale(.985) translateY(2px)}100%{transform:perspective(900px) rotateY(0) rotate(0) scale(1) translateY(0);opacity:1}}
 .mdcard-x{position:absolute;top:10px;right:10px;z-index:6;width:34px;height:34px;border-radius:50%;border:1px solid rgba(203,214,220,.8);background:rgba(253,252,249,.92);color:#66727C;font-size:15px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(86,105,116,.18)}
 .mdcard-under{margin-top:10px;text-align:center;color:rgba(255,255,255,.92);font-size:12.5px;font-weight:700;letter-spacing:.04em}
 #cardstar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:12px;z-index:25;width:36px;height:36px;border-radius:50%;border:1px solid rgba(196,160,106,.4);background:rgba(253,252,249,.92);color:#C4A06A;font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(86,105,116,.18);padding:0}
@@ -1670,7 +1670,20 @@ input.ined[type="date"]{font-weight:600}
 @media (max-width:1023px){.calhd{padding-right:44px}}
 @media (min-width:1024px){.daycard{height:560px}}
 @media (prefers-reduced-motion:reduce){.daycard{transition:none}.mdcard-pop{animation:none}.dc-bar i{transition:none}}
-</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#D9BE8C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#D9BE8C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B9CFA8"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#9DBA9B"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#D9BE8C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#8AA48C"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#DDB4B8"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#D8A79B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v80)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v80)</p></main><dialog id="dlg"></dialog>
+
+/* v81: English home/card tracking tightened (CJK spacing looked
+   stretched in en); ja moderated. Headings keep a little air. */
+:lang(en) .hsec h3{letter-spacing:.02em}
+:lang(en) .homedate .habttl{letter-spacing:0}
+:lang(en) .dc-metric .name{letter-spacing:.02em}
+:lang(en) .dc-backhead .eyebrow{letter-spacing:.08em}
+:lang(en) .dc-chip{letter-spacing:.06em}
+:lang(en) .mdcard-under{letter-spacing:.01em}
+:lang(en) .dc-persona h2{letter-spacing:0}
+:lang(ja) .hsec h3{letter-spacing:.06em}
+:lang(ja) .dc-metric .name{letter-spacing:.05em}
+:lang(ja) .dc-backhead .eyebrow{letter-spacing:.1em}
+</style></head><body><div id="splash" role="presentation" aria-hidden="true"><span class="spstar" style="top:20%;left:14%"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#D9BE8C"/></svg></span><span class="spstar" style="top:26%;right:13%;animation-delay:-1s"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#D9BE8C"/></svg></span><div class="sprow"><span class="spwrap" style="animation-delay:-.2s"><svg class="sptree" style="animation-delay:-.2s" width="58" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#B9CFA8"/><g class="teyes" style="animation-duration:4.6s;animation-delay:-1.3s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:7.3s;animation-delay:-2.1s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.1s"><svg class="sptree" style="animation-delay:-1.1s;animation-duration:3.1s" width="76" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#9DBA9B"/><g class="teyes" style="animation-duration:5.2s;animation-delay:-0.4s"><circle cx="40" cy="54" r="3.4" fill="#3E5A2A"/><circle cx="60" cy="54" r="3.4" fill="#3E5A2A"/></g><path class="tmouth" style="animation-duration:8.1s;animation-delay:-3.7s" d="M42 66a9 7 0 0 0 16 0" stroke="#3E5A2A" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.6s"><svg class="sptree" style="animation-delay:-.6s;animation-duration:2.5s" width="64" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#D9BE8C"/><g class="teyes" style="animation-duration:4.1s;animation-delay:-2.8s"><circle cx="40" cy="54" r="3.4" fill="#6B5320"/><circle cx="60" cy="54" r="3.4" fill="#6B5320"/></g><path class="tmouth" style="animation-duration:6.7s;animation-delay:-1.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6B5320" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.6s"><svg class="sptree" style="animation-delay:-1.6s;animation-duration:3s" width="84" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#8AA48C"/><g class="teyes" style="animation-duration:5.6s;animation-delay:-1.9s"><circle cx="40" cy="54" r="3.4" fill="#2F4A24"/><circle cx="60" cy="54" r="3.4" fill="#2F4A24"/></g><path class="tmouth" style="animation-duration:7.9s;animation-delay:-4.4s" d="M42 66a9 7 0 0 0 16 0" stroke="#2F4A24" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-.9s"><svg class="sptree" style="animation-delay:-.9s;animation-duration:2.7s" width="62" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#DDB4B8"/><g class="teyes" style="animation-duration:4.9s;animation-delay:-3.3s"><circle cx="40" cy="54" r="3.4" fill="#7A3B4F"/><circle cx="60" cy="54" r="3.4" fill="#7A3B4F"/></g><path class="tmouth" style="animation-duration:8.6s;animation-delay:-0.8s" d="M42 66a9 7 0 0 0 16 0" stroke="#7A3B4F" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span><span class="spwrap" style="animation-delay:-1.9s"><svg class="sptree" style="animation-delay:-1.9s;animation-duration:2.9s" width="54" viewBox="0 0 100 118"><rect x="45" y="90" width="10" height="20" rx="4" fill="#9A6B4F"/><path d="M50 4C73 4 89 32 89 60 89 83 71 97 50 97 29 97 11 83 11 60 11 32 27 4 50 4Z" fill="#D8A79B"/><g class="teyes" style="animation-duration:4.3s;animation-delay:-0.9s"><circle cx="40" cy="54" r="3.4" fill="#6E3527"/><circle cx="60" cy="54" r="3.4" fill="#6E3527"/></g><path class="tmouth" style="animation-duration:7.1s;animation-delay:-5.2s" d="M42 66a9 7 0 0 0 16 0" stroke="#6E3527" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="30" cy="64" r="5" fill="#C48A94" opacity=".55"/><circle cx="70" cy="64" r="5" fill="#C48A94" opacity=".55"/></svg></span></div><p class="spcap">Loading… (v81)</p></div><div id="authhead" style="display:none"></div><div id="authsky" aria-hidden="true"><span class="acloud c1" style="top:3%;opacity:.92;animation-duration:150s;animation-delay:-30s"><svg width="150" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c2" style="top:11%;opacity:.75;animation-duration:115s;animation-delay:-80s"><svg width="100" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c3" style="top:17%;opacity:.85;animation-duration:185s;animation-delay:-120s"><svg width="185" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span><span class="acloud c4" style="top:24%;opacity:.7;animation-duration:95s;animation-delay:-55s"><svg width="82" viewBox="0 0 220 110"><g fill="#FFFFFF"><ellipse cx="112" cy="80" rx="90" ry="24"/><circle cx="66" cy="66" r="28"/><circle cx="110" cy="50" r="36"/><circle cx="154" cy="66" r="25"/></g></svg></span></div><main id="app"><p style="padding:16px;color:var(--mut)">Loading… (v81)</p></main><dialog id="dlg"></dialog>
 <script src="supabase.js"></script>
 <script src="course-it.js"></script>
 <script>
@@ -1875,9 +1888,9 @@ Object.assign(T.ja,{diary:'日記',diarySql:'日記のテーブルが未作成�
 Object.assign(T.zh,{homeT:'主頁',homeMood:'前 7 日心情',homeHab:'習慣記錄',homePct:'執行任務',homePctNote:'近 7 日到期任務的完成比例',homePctNone:'近 7 日沒有到期任務',homeToday:'今日行程',homeTodo:'今日待辦',homeNoEv:'今日沒有行程',homeNoTodo:'今日沒有待辦，輕鬆一下',homeNoHab:'還沒有習慣',homeNoMood:'這 7 日還沒有心情記錄，寫日記時選一個表情吧',cardHint:'輕觸或掃走收起',homeMore:'還有 {n} 項'});
 Object.assign(T.ja,{homeT:'ホーム',homeMood:'過去7日の気分',homeHab:'習慣の記録',homePct:'タスク達成',homePctNote:'過去7日に期限を迎えたタスクの完了率',homePctNone:'過去7日に期限のタスクはありません',homeToday:'今日の予定',homeTodo:'今日のTo Do',homeNoEv:'今日の予定はありません',homeNoTodo:'今日のTo Doはありません',homeNoHab:'習慣はまだありません',homeNoMood:'この7日間の気分の記録はまだありません',cardHint:'タップかスワイプで閉じる',homeMore:'他 {n} 件'});
 Object.assign(T.en,{homeT:'Home',homeMood:'Mood — last 7 days',homeHab:'Habits',homePct:'Tasks done',homePctNote:'Share of tasks due in the last 7 days that are done',homePctNone:'No tasks due in the last 7 days',homeToday:"Today's schedule",homeTodo:"Today's to-do",homeNoEv:'Nothing scheduled today',homeNoTodo:'No to-dos today — take it easy',homeNoHab:'No habits yet',homeNoMood:'No mood recorded in the last 7 days yet',cardHint:'Tap or swipe to put it away',homeMore:'{n} more'});
-Object.assign(T.zh,{homeYou:'今日的你……',cardFlipData:'輕觸卡片，查看數據',cardFlipFront:'輕觸卡片，返回正面',cardBack:'數據背面',cardClose:'收起卡片',cardStar:'今日卡片',cardHint2:'輕觸翻卡・掃走收起',mTask:'任務執行・近 7 日',mTaskDone:'已完成',mTaskUndone:'未完成',mHab:'習慣達成・本週',mHabDone:'已達成',mHabRest:'休息／未做',mMood:'心情傾向・近 30 日',mMoodPos:'正面',mMoodNeg:'低落',mDia:'記錄習慣・近 30 日',mDiaYes:'有寫日記',mDiaNo:'未記錄',cardNoData:'尚無記錄',cardSum:'小結'});
-Object.assign(T.ja,{homeYou:'今日のあなたは……',cardFlipData:'タップしてデータを見る',cardFlipFront:'タップして表に戻る',cardBack:'データの裏面',cardClose:'カードを閉じる',cardStar:'今日のカード',cardHint2:'タップで反転・スワイプで閉じる',mTask:'タスク達成・過去7日',mTaskDone:'完了',mTaskUndone:'未完了',mHab:'習慣の達成・今週',mHabDone:'達成',mHabRest:'お休み／未実施',mMood:'気分の傾向・過去30日',mMoodPos:'ポジティブ',mMoodNeg:'落ち込み',mDia:'記録の習慣・過去30日',mDiaYes:'日記を書いた',mDiaNo:'未記録',cardNoData:'まだ記録がありません',cardSum:'まとめ'});
-Object.assign(T.en,{homeYou:'You, today…',cardFlipData:'Tap the card to see your data',cardFlipFront:'Tap the card to flip back',cardBack:'THE DATA SIDE',cardClose:'Put the card away',cardStar:"Today's card",cardHint2:'Tap to flip · swipe to put away',mTask:'Tasks · last 7 days',mTaskDone:'done',mTaskUndone:'not done',mHab:'Habits · this week',mHabDone:'done',mHabRest:'rest / not done',mMood:'Mood · last 30 days',mMoodPos:'positive',mMoodNeg:'low',mDia:'Journaling · last 30 days',mDiaYes:'wrote',mDiaNo:'no entry',cardNoData:'No records yet',cardSum:'In short'});
+Object.assign(T.zh,{homeYou:'今日的你……',cardFlipData:'輕觸卡片，查看數據',cardFlipFront:'輕觸卡片，返回正面',cardBack:'數據背面',cardClose:'收起卡片',cardStar:'今日卡片',cardHint2:'左右滑或輕觸翻卡・✕ 收起',mTask:'任務執行・近 7 日',mTaskDone:'已完成',mTaskUndone:'未完成',mHab:'習慣達成・本週',mHabDone:'已達成',mHabRest:'休息／未做',mMood:'心情傾向・近 30 日',mMoodPos:'正面',mMoodNeg:'低落',mDia:'記錄習慣・近 30 日',mDiaYes:'有寫日記',mDiaNo:'未記錄',cardNoData:'尚無記錄',cardSum:'小結'});
+Object.assign(T.ja,{homeYou:'今日のあなたは……',cardFlipData:'タップしてデータを見る',cardFlipFront:'タップして表に戻る',cardBack:'データの裏面',cardClose:'カードを閉じる',cardStar:'今日のカード',cardHint2:'左右スワイプ／タップで反転・✕で閉じる',mTask:'タスク達成・過去7日',mTaskDone:'完了',mTaskUndone:'未完了',mHab:'習慣の達成・今週',mHabDone:'達成',mHabRest:'お休み／未実施',mMood:'気分の傾向・過去30日',mMoodPos:'ポジティブ',mMoodNeg:'落ち込み',mDia:'記録の習慣・過去30日',mDiaYes:'日記を書いた',mDiaNo:'未記録',cardNoData:'まだ記録がありません',cardSum:'まとめ'});
+Object.assign(T.en,{homeYou:'You, today…',cardFlipData:'Tap the card to see your data',cardFlipFront:'Tap the card to flip back',cardBack:'THE DATA SIDE',cardClose:'Put the card away',cardStar:"Today's card",cardHint2:'Swipe or tap to flip · ✕ to put away',mTask:'Tasks · last 7 days',mTaskDone:'done',mTaskUndone:'not done',mHab:'Habits · this week',mHabDone:'done',mHabRest:'rest / not done',mMood:'Mood · last 30 days',mMoodPos:'positive',mMoodNeg:'low',mDia:'Journaling · last 30 days',mDiaYes:'wrote',mDiaNo:'no entry',cardNoData:'No records yet',cardSum:'In short'});
 Object.assign(T.en,{diary:'Diary',diarySql:'The diary table is missing. Run sql-v51.sql in Supabase first.',diaMonth:'Calendar',diaList:'List',diaSearchPh:'Search diary…',diaEmpty:'No diary entry for this day yet.',diaWrite:'Write',diaMood:'Mood',diaPaper:'Paper',diaNone:'None',diaPh:'How was your day?…',diaClear:'Clear formatting',diaNoRes:'No matching entries.',paper_white:'White',paper_lines:'Lined',paper_dark:'Dark',mood_happy:'Happy',mood_laugh:'Laughing',mood_calm:'Calm',mood_love:'Loved',mood_tired:'Tired',mood_sleep:'Sleepy',mood_cry:'Sad',mood_angry:'Angry',mood_surprise:'Surprised',mood_meh:'Meh',mood_sick:'Unwell',mood_normal:'Normal'});
 Object.assign(T.zh,{pw2:'確認密碼',backLogin:'返回登入',errEmail:'電子郵件格式不正確。',errPwShort:'密碼太短，最少 6 個字元。',errPwMatch:'兩次輸入的密碼不一致。',errTaken:'此電子郵件已經註冊，請直接登入。',errNet:'網絡連接失敗，請檢查網絡後再試。'});
 Object.assign(T.ja,{pw2:'パスワード（確認）',backLogin:'ログインに戻る',errEmail:'メールアドレスの形式が正しくありません。',errPwShort:'パスワードが短すぎます（6文字以上）。',errPwMatch:'パスワードが一致しません。',errTaken:'このメールは登録済みです。ログインしてください。',errNet:'ネットワークエラーです。接続を確認して再試行してください。'});
@@ -5560,6 +5573,11 @@ function ensureStar(){
 /* v80: the daily card pops on first open (rotating fade-in), tap
    flips to the data back, swipe / ✕ / tap outside puts it away —
    then a small ✦ stays at the top-right to bring it back anytime. */
+/* v81: card is a popup only. Entrance rotates+bounces+fades in;
+   swipe left/right (drag-follow) or tap flips it; ✕ / tap outside
+   puts it away; the ✦ star brings it back. Face visibility is
+   toggled by angle in JS because Safari ignores backface-visibility
+   on some compositing paths (front bled through the back in v80). */
 function showCard(force){
   if(_cardOn||!session||recovering)return;
   if(typeof _spHidden!=='undefined'&&!_spHidden)return;
@@ -5570,47 +5588,102 @@ function showCard(force){
   ov.innerHTML=`<div class="mdcard-pop"><button class="mdcard-x" type="button" aria-label="${esc(t('cardClose'))}">✕</button>${dayCardHTML()}<div class="mdcard-under">${esc(t('cardHint2'))}</div></div>`;
   document.body.appendChild(ov);
   const pop=ov.querySelector('.mdcard-pop'),card=ov.querySelector('.daycard');
-  let sx=null,dx=0,gone=false;
-  const dismiss=dir=>{
-    if(gone)return;gone=true;
+  const front=ov.querySelector('.dc-front'),back=ov.querySelector('.dc-back');
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle=0,flipped=false,gone=false,raf=0;
+  const paint=a=>{
+    card.style.transform=`rotateY(${a}deg)`;
+    const m=((a%360)+360)%360,showBack=m>90&&m<270;
+    front.style.visibility=showBack?'hidden':'visible';
+    back.style.visibility=showBack?'visible':'hidden';
+  };
+  paint(0);
+  const tween=to=>{
+    cancelAnimationFrame(raf);
+    if(reduced){angle=to;paint(angle);return}
+    const from=angle,t0=performance.now(),dur=Math.max(180,Math.min(560,Math.abs(to-from)*3.2));
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+      angle=from+(to-from)*e;paint(angle);
+      if(k<1)raf=requestAnimationFrame(step);
+      else{angle=((to%360)+360)%360;paint(angle)}
+    };
+    raf=requestAnimationFrame(step);
+  };
+  const flip=dir=>{flipped=!flipped;tween(angle+(dir||1)*180)};
+  const dismiss=()=>{
+    if(gone)return;gone=true;cancelAnimationFrame(raf);
     const swallow=e=>{e.stopPropagation();e.preventDefault()};
     document.addEventListener('click',swallow,true);
     setTimeout(()=>document.removeEventListener('click',swallow,true),600);
     try{localStorage.mdcard=td}catch(_){}
-    pop.style.transition='transform .32s ease,opacity .32s ease';
-    pop.style.transform=`translateX(${(dir||1)*120}vw) rotate(${(dir||1)*14}deg)`;
+    pop.style.transition='transform .3s ease,opacity .3s ease';
+    pop.style.transform='scale(.92) translateY(18px)';
     pop.style.opacity='0';ov.classList.add('bye');
-    setTimeout(()=>{ov.remove();_cardOn=false;ensureStar()},340);
+    setTimeout(()=>{ov.remove();_cardOn=false;ensureStar()},320);
   };
-  ov.querySelector('.mdcard-x').addEventListener('pointerup',e=>{e.stopPropagation();dismiss(1)});
-  ov.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;pop.style.transition='none';try{ov.setPointerCapture(e.pointerId)}catch(_){}});
-  ov.addEventListener('pointermove',e=>{if(sx==null||gone)return;dx=e.clientX-sx;
-    if(Math.abs(dx)>6)pop.style.transform=`translateX(${dx}px) rotate(${dx/28}deg)`});
-  ov.addEventListener('pointerup',e=>{if(sx==null||gone)return;const d=dx;sx=null;
-    if(Math.abs(d)>70)dismiss(d>0?1:-1);
+  let sx=null,dx=0,startAngle=0;
+  ov.addEventListener('pointerdown',e=>{
+    if(gone)return;sx=e.clientX;dx=0;startAngle=angle;cancelAnimationFrame(raf);
+    try{ov.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  ov.addEventListener('pointermove',e=>{
+    if(sx==null||gone)return;dx=e.clientX-sx;
+    if(Math.abs(dx)>6){angle=startAngle+Math.max(-200,Math.min(200,dx*0.9));paint(angle)}
+  });
+  ov.addEventListener('pointerup',e=>{
+    if(sx==null||gone)return;const d=dx;sx=null;
+    if(Math.abs(d)>50){flipped=!flipped;tween(startAngle+(d>0?180:-180))}
     else if(Math.abs(d)<8){
       const el=document.elementFromPoint(e.clientX,e.clientY);
-      if(el&&el.closest('.mdcard-x')){dismiss(1);return}
-      if(el&&el.closest('.daycard')){pop.style.transform='';card.classList.toggle('flipped')}
-      else dismiss(1);
-    }else{pop.style.transition='transform .25s ease';pop.style.transform=''}});
-  ov.addEventListener('pointercancel',()=>{sx=null;pop.style.transition='transform .25s ease';pop.style.transform=''});
+      if(el&&el.closest('.mdcard-x'))dismiss();
+      else if(el&&el.closest('.daycard'))flip(1);
+      else dismiss();
+    }else tween(startAngle);
+  });
+  ov.addEventListener('pointercancel',()=>{if(sx!=null){sx=null;tween(startAngle)}});
   ov.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){e.preventDefault();dismiss(1)}
-    else if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flipped')}});
+    if(e.key==='Escape'){e.preventDefault();dismiss()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();flip(-1)}
+    else if(e.key==='ArrowRight'){e.preventDefault();flip(1)}});
   card.focus&&card.focus({preventScroll:true});
 }
 function maybeShowCard(){showCard(false)}
 function homeHTML(){
   const now=new Date(),td=ymd(now);
-  const w1=nextDay(now);
+  const days7=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);return d});
+  /* mood: diary_entries.mood (one entry per day); no entry or no
+     mood chosen = a faint dashed circle, never invented data */
+  const moodCells=days7.map(d=>{const ds=ymd(d),e=diary.find(x=>x.entry_date===ds);
+    return `<div class="md${ds===td?' today':''}"><span class="mw">${WK[lang][(d.getDay()+6)%7]}</span>${e&&e.mood?moodSVGHome(e.mood,32):'<span class="mnone">·</span>'}<span class="mn">${d.getDate()}</span></div>`}).join('');
+  const anyMood=days7.some(d=>{const e=diary.find(x=>x.entry_date===ymd(d));return e&&e.mood});
+  /* habits: today's amount + a 7-day dot strip (done / partial /
+     scheduled-but-none / not scheduled) */
+  const act=habits.filter(h=>!h.archived);
+  const habRows=act.map(h=>{
+    const a=hAmtOf(h,td),goal=h.goal||1,done=a>=goal;
+    const dots=days7.map(d=>{const ds=ymd(d);if(!hSched(h,d))return '<i class="off"></i>';
+      const v=hAmtOf(h,ds);return v>=goal?`<i class="done" style="background:${esc(h.color||'#6E8CA0')}"></i>`:v>0?`<i class="part" style="background:${esc(h.color||'#6E8CA0')}"></i>`:'<i></i>'}).join('');
+    return `<div class="habrow2"><span class="hbic">${hIconHTML(h.icon,20)}</span><span class="hbnm">${esc(h.name)}</span><span class="hdots">${dots}</span><span class="ha">${done?'✓ ':''}${h.goal?`${a}/${h.goal}${h.unit?' '+esc(h.unit):''}`:a}</span></div>`}).join('');
+  /* task %: top-level tasks due in the last 7 days (today included) */
+  const w0=sod(days7[0]),w1=nextDay(now);
+  const due7=tasks.filter(x=>!x.parent_id&&x.due_at&&new Date(x.due_at)>=w0&&new Date(x.due_at)<w1);
+  const done7=due7.filter(x=>x.done).length;
+  const pct=due7.length?Math.round(done7/due7.length*100):null;
+  /* today's schedule: the calendar's own expansion (repeats,
+     multi-day, visibility, plan spans); plan TASKS are left to the
+     to-do section so nothing shows twice */
   const evs=dayParts(calBy(now,now),now).evs.filter(e=>!e._ptask);
   const evRows=evs.map(e=>`<div class="hrow3"><span class="ht">${e.all_day?esc(t('allDay')):(e.no_time?'':esc(hm(e.start_at)))}</span><span class="hb">${esc(e.title||'')}</span></div>`).join('');
+  /* today's to-dos: undone, due today or overdue */
   const tds=tasks.filter(x=>!x.parent_id&&!x.done&&x.due_at&&new Date(x.due_at)<w1).sort(cmpDue);
   const tdRows=tds.slice(0,10).map(x=>`<div class="hrow3"><span class="tbox"></span><span class="ht">${esc(fmtDue(x.due_at))}</span><span class="hb">${esc(x.title||'')}</span>${new Date(x.due_at)<sod(now)?`<span class="hov">${esc(t('overdue'))}</span>`:''}</div>`).join('')
     +(tds.length>10?`<div class="hrow3"><span class="tbox" style="visibility:hidden"></span><span class="hb" style="color:#8B9299">${esc(t('homeMore').replace('{n}',tds.length-10))}</span></div>`:'');
-  return `<div class="homewrap"><div class="homedate2">${esc(fmtDay(td))}</div><h1 class="homeyou">${esc(t('homeYou'))}</h1>`
-    +`<div class="daycard-wrap" data-a="dcflip">${dayCardHTML()}</div>`
+  return `<div class="calhd habhd homedate"><span></span><span class="habttl">${esc(fmtDay(td))}</span><span></span></div><div class="homewrap">`
+    +`<div class="hsec hmood" data-a="hgo" data-v="diary" role="button" aria-label="${esc(t('homeMood'))}"><h3>${esc(t('homeMood'))}</h3><div class="mood7">${moodCells}</div>${anyMood?'':`<p class="meta" style="margin:8px 0 0">${esc(t('homeNoMood'))}</p>`}</div>`
+    +`<div class="hsec hhab" data-a="hgo" data-v="habit" role="button" aria-label="${esc(t('homeHab'))}"><h3>${esc(t('homeHab'))}</h3>${act.length?habRows:`<p class="meta" style="margin:0">${esc(t('homeNoHab'))}</p>`}</div>`
+    +`<div class="hsec hpct" data-a="hgo" data-v="todo" role="button" aria-label="${esc(t('homePct'))}"><h3>${esc(t('homePct'))}</h3>${pct==null?`<p class="meta" style="margin:0">${esc(t('homePctNone'))}</p>`:`<div class="pcttop"><span class="pctnum">${pct}%</span><span class="meta">${done7}/${due7.length}</span></div><div class="pctbar"><i style="width:${pct}%"></i></div><p class="meta" style="margin:0">${esc(t('homePctNote'))}</p>`}</div>`
     +`<div class="hsec hcal" data-a="hgo" data-v="cal" role="button" aria-label="${esc(t('homeToday'))}"><h3>${esc(t('homeToday'))}</h3>${evs.length?`<div class="htl">${evRows}</div>`:`<p class="meta" style="margin:0">${esc(t('homeNoEv'))}</p>`}</div>`
     +`<div class="hsec htodo" data-a="hgo" data-v="todo" role="button" aria-label="${esc(t('homeTodo'))}"><h3>${esc(t('homeTodo'))}</h3>${tds.length?tdRows:`<p class="meta" style="margin:0 0 6px 24px">${esc(t('homeNoTodo'))}</p>`}</div>`
     +`</div>`;
@@ -6660,7 +6733,6 @@ $('app').addEventListener('click',async e=>{
   else if(a==='invcopy'){const cd=b.dataset.code||(myInvites[0]&&myInvites[0].code);if(cd&&navigator.clipboard)navigator.clipboard.writeText(cd).then(()=>say(t('copied')))}
   else if(a==='invshare'){const cd=b.dataset.code||(myInvites[0]&&myInvites[0].code);if(cd){if(navigator.share)navigator.share({text:cd}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(cd).then(()=>say(t('copied')))}}
   else if(a==='invjoin'){const inp=$('inv-join');if(inp&&inp.value.trim()){const ok=await joinByAnyCode(inp.value);if(ok==='own')alert(t('invOwn'));else if(!ok)alert(t('codeNotFound'));else{await loadData();render();say(t('joined'))}}}
-  else if(a==='dcflip'){const c=b.querySelector('.daycard');if(c)c.classList.toggle('flipped')}
   else if(a==='hgo'){tab=b.dataset.v;dr=false;render()}
   else if(a==='tab'){tab=b.dataset.v;dr=false;drEdit=false;poolSel.clear();schedPick=false;schedName='';shopManage=false;if(tab==='lists'){shopDate=null;shopPick=false;shopPickUnset=false}if(tab==='todo')shopSecOpen=false;render();loadShareSocial().then(()=>{if(tab==='comm')render()}).catch(()=>{})} /* v77 item 10: fresh unread count on every tab switch */
   else if(a==='shoptab'){shopTab=b.dataset.v;shopQ='';shopHi=null;shopForm=null;poolSel.clear();schedPick=false;schedName='';shopManage=false;render()}
